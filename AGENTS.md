@@ -6,3 +6,4 @@
 - Keep pack and bundle quantities in a shared tested module so customer guidance stays consistent.
 - Preserve former texture and curl-comparison URLs as redirects to Shop and the mission page so existing links remain usable.
 - Use the Node test API for shared quantity tests so they run under Bun without requiring Bun-only application types.
+- Serve private storage media (reviews, site-media) through server-signed URLs; buckets stay private and have no public read rules.

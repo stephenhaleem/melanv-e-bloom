@@ -27,6 +27,7 @@ export type Database = {
           title: string | null
           video_urls: string[]
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -59,6 +60,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string

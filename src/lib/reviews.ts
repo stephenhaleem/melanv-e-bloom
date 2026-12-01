@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { signMediaUrls } from "./media.functions";
 
 export type Review = {
   id: string;
@@ -58,7 +59,21 @@ export async function fetchReviews(productId: string): Promise<Review[]> {
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  return (data ?? []).map(mapRow);
+  const reviews = (data ?? []).map(mapRow);
+  const all = reviews.flatMap((r) => [...r.photoUrls, ...r.videoUrls]);
+  if (all.length === 0) return reviews;
+  try {
+    const { urls } = await signMediaUrls({ data: { urls: all } });
+    let i = 0;
+    return reviews.map((r) => ({
+      ...r,
+      photoUrls: r.photoUrls.map(() => urls[i++]!),
+      videoUrls: r.videoUrls.map(() => urls[i++]!),
+    }));
+  } catch (e) {
+    console.error("[reviews] Could not load review media:", e);
+    return reviews;
+  }
 }
 
 /** Compute count / average / star breakdown from a list of reviews already in memory. */

@@ -43,6 +43,13 @@
       "when": 1796087764528,
       "tag": "0005_protect_review_emails_and_files",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796126485105,
+      "tag": "0006_private_media_reads",
+      "breakpoints": true
     }
   ]
 }

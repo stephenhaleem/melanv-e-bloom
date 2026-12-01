@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { signMediaUrls } from "./media.functions";
 import homeHero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import founderPortrait from "@/assets/founder.jpg";
 import textureCloseup from "@/assets/texture-closeup.jpg";
@@ -998,7 +999,17 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
       console.error("[site-content] Could not load published content:", error.message);
       return;
     }
-    setValues(Object.fromEntries(data.map(({ key, value }) => [key, value])));
+    const entries = data.map(({ key, value }) => [key, value] as [string, string]);
+    const mediaIdx = entries.flatMap(([, v], i) => (/\/storage\/v1\/object\/(public|sign)\/site-media\//.test(v) ? [i] : []));
+    if (mediaIdx.length) {
+      try {
+        const { urls } = await signMediaUrls({ data: { urls: mediaIdx.map((i) => entries[i]![1]) } });
+        mediaIdx.forEach((idx, n) => { entries[idx]![1] = urls[n]!; });
+      } catch (e) {
+        console.error("[site-content] Could not load site images:", e);
+      }
+    }
+    setValues(Object.fromEntries(entries));
   };
 
   useEffect(() => {
