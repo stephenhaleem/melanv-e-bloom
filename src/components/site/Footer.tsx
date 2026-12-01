@@ -3,6 +3,8 @@ import { Instagram, Music2, ShieldCheck, Youtube } from "lucide-react";
 import { NewsletterSignup } from "./NewsletterSignup";
 import { COLLAB_URL } from "@/lib/site";
 import { useSiteContent } from "@/lib/site-content";
+import { CurrencySwitcher } from "./CurrencySwitcher";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Footer() {
   const { text } = useSiteContent();
@@ -47,6 +49,12 @@ export function Footer() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+      <section aria-label="Currency and language" className="border-b border-cocoa/10 bg-ivory">
+        <div className="container-luxe flex flex-wrap items-center justify-center gap-x-10 gap-y-4 py-6">
+          <div className="flex items-center gap-3 text-sm text-espresso"><span className="font-medium">Currency</span><CurrencySwitcher size="lg" /></div>
+          <div className="flex items-center gap-3 text-sm text-espresso"><span className="font-medium">Language</span><LanguageSwitcher /></div>
         </div>
       </section>
       <footer className="bg-cocoa text-cream">

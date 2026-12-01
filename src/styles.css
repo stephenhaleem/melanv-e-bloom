@@ -203,3 +203,7 @@
 }
 /* Keep typography stable without oversized tracking on narrow screens. */
 [class*="tracking-"] { letter-spacing: 0; }
+
+/* Hide Google translate banner */
+.skiptranslate iframe, body > .skiptranslate { display: none !important; }
+body { top: 0 !important; }

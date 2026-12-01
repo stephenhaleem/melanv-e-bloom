@@ -23,8 +23,12 @@ import {
   ChevronDown,
   ArrowRight,
   Play,
+  Leaf,
+  Truck,
+  Droplets,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import film from "@/assets/melanvee-texture-film.mp4.asset.json";
 import hero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import colUpart from "@/assets/collection-upart.jpg";
 import colTextured from "@/assets/collection-textured.jpg";
@@ -86,13 +90,15 @@ function HomePage() {
       <Collections />
       <ValueProps />
       <Bestsellers items={bestsellers} />
+      <CommunityFilms />
+      <PerfectionPersonified product={bestsellers[0]?.product} />
+      <MuseStrip />
       <Marquee />
       <WhyMelanvee />
-      <BeforeAfter />
-      <Community />
       <Testimonials />
       <HowItWorks />
       <FAQSection />
+      <Promises />
       <Newsletter />
     </SiteLayout>
   );
@@ -454,10 +460,7 @@ function WhyMelanvee() {
             {text("home.why.title", "Hair that feels like you wrote it.")}
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed max-w-lg">
-            {text(
-              "home.why.description",
-              "We make textured hair for the woman who's done compromising. The kind of softness that doesn't announce itself. The kind of realism your sister second-guesses. The kind of confidence that lives in your shoulders before it ever reaches your face.",
-            )}
+            Growing up, she witnessed firsthand how hair could transform not just how a woman looked, but how she felt. The confidence that came with beautiful hair, the way it could light up a room. What started as a passion project has grown into Melanvée — a name trusted by thousands of women across the globe for premium, ethically sourced luxury hair.
           </p>
           <ul className="space-y-3 text-cream/85">
             {[
@@ -482,34 +485,82 @@ function WhyMelanvee() {
   );
 }
 
-/* -------------------- BEFORE & AFTER -------------------- */
-function BeforeAfter() {
-  const { text, image } = useSiteContent();
+/* -------------------- COMMUNITY FILMS -------------------- */
+function CommunityFilms() {
+  const { image } = useSiteContent();
+  const posters = [
+    image("image.home.customer.1", ugc1),
+    image("image.home.customer.2", ugc2),
+    image("image.home.customer.3", ugc3),
+    image("image.home.customer.4", ugc4),
+    image("image.home.customer.2", ugc2),
+  ];
   return (
-    <section className="container-luxe py-24 md:py-32">
-      <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
-        <div className="eyebrow">{text("home.before-after.eyebrow", "Real installs")}</div>
-        <h2 className="font-serif text-4xl md:text-5xl text-espresso text-balance">
-          {text("home.before-after.title", "Worn by her. Filmed in her bathroom.")}
+    <section className="bg-cream py-24 md:py-32">
+      <div className="container-luxe mx-auto max-w-2xl space-y-5 text-center">
+        <div className="eyebrow">The community</div>
+        <h2 className="font-serif text-4xl text-espresso text-balance md:text-5xl">
+          Join Thousands of Melanvée Women Worldwide
         </h2>
-        <p className="text-muted-foreground">
-          {text(
-            "home.before-after.description",
-            "Customer transformations — unedited, unfiltered, on real schedules.",
-          )}
+        <p className="text-muted-foreground">Tag us on Instagram &amp; TikTok for a chance to be featured.</p>
+        <div className="flex justify-center gap-4 text-[0.7rem] uppercase tracking-[0.25em]">
+          <a href="https://instagram.com/melanveeofficial" target="_blank" rel="noopener noreferrer" className="border-b border-cocoa pb-1 text-cocoa">Instagram</a>
+          <a href="https://tiktok.com/@melanvee" target="_blank" rel="noopener noreferrer" className="border-b border-cocoa pb-1 text-cocoa">TikTok</a>
+        </div>
+      </div>
+      <div className="mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:gap-5 md:px-10" aria-label="Community videos, swipe to see more">
+        {posters.map((poster, i) => (
+          <div key={i} className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72">
+            <video src={film.url} poster={poster} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-center text-xs uppercase tracking-[0.25em] text-muted-foreground">Swipe to see more →</p>
+    </section>
+  );
+}
+
+/* -------------------- PERFECTION PERSONIFIED -------------------- */
+function PerfectionPersonified({ product }: { product: ShopifyProduct | undefined }) {
+  const img = product ? getProductImage(product) : ugc2;
+  return (
+    <section className="container-luxe grid items-center gap-12 py-24 md:grid-cols-2 md:py-32">
+      <div className="aspect-[4/5] overflow-hidden bg-sand">
+        <img src={img} alt="Kimi Curl" loading="lazy" className="h-full w-full object-cover" />
+      </div>
+      <div className="space-y-6">
+        <div className="eyebrow">Kimi Curl</div>
+        <h2 className="font-serif text-5xl leading-[1.05] text-espresso md:text-6xl">Perfection personified.</h2>
+        <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
+          Soft, defined curls that move like your own — the texture everyone asks about, and no one can tell apart.
         </p>
+        <Button asChild className="h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light">
+          <Link to="/shop/$slug" params={{ slug: product?.handle ?? "kimi-curl" }}>Check now <ArrowRight /></Link>
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------- MUSE STRIP -------------------- */
+function MuseStrip() {
+  const { image } = useSiteContent();
+  return (
+    <section className="py-24 md:py-32">
+      <div className="mb-12 text-center">
+        <h2 className="font-serif text-4xl text-espresso md:text-5xl">#MelanveeDoesItBetter</h2>
       </div>
       <div className="overflow-hidden">
-        <div className="flex w-max marquee gap-3 md:gap-5">
+        <div className="marquee flex w-max gap-3 md:gap-5">
           {[...Array(4)].flatMap(() => [
             image("image.home.customer.1", ugc1),
             image("image.home.customer.2", ugc2),
             image("image.home.customer.3", ugc3),
             image("image.home.customer.4", ugc4),
           ]).map((src, i) => (
-            <div key={i} className="relative aspect-[3/4] w-48 md:w-72 shrink-0 overflow-hidden bg-sand">
-              <img src={src} alt="Customer wearing Melanvée" loading="lazy" width={900} height={1100} className="w-full h-full object-cover" />
-              <div className="absolute bottom-3 left-3 text-cream text-xs font-serif italic">@melanvee.muse</div>
+            <div key={i} className="relative aspect-[3/4] w-48 shrink-0 overflow-hidden bg-sand md:w-72">
+              <img src={src} alt="Customer wearing Melanvée" loading="lazy" className="h-full w-full object-cover" />
+              <div className="absolute bottom-3 left-3 font-serif text-xs italic text-cream">@melanvee.muse</div>
             </div>
           ))}
         </div>
@@ -518,55 +569,43 @@ function BeforeAfter() {
   );
 }
 
-/* -------------------- COMMUNITY -------------------- */
-function Community() {
-  const { text, image } = useSiteContent();
+/* -------------------- PROMISES -------------------- */
+const PROMISES = [
+  { icon: Gem, t: "100% Human Hair", d: "Only the finest, ethically sourced virgin hair. 100% natural human hair." },
+  { icon: Truck, t: "Fast and Reliable Delivery", d: "From our shelves to your crown, speedy worldwide shipping you can count on." },
+  { icon: Leaf, t: "Eco Friendly Packaging", d: "All packaging is recyclable and eco conscious." },
+  { icon: Droplets, t: "No Harsh Chemicals", d: "Never chemically processed, so your hair stays soft, healthy and true to its natural texture." },
+];
+
+function Promises() {
+  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  function onScroll() {
+    const el = track.current;
+    if (el) setActive(Math.round(el.scrollLeft / el.clientWidth));
+  }
+  function go(i: number) {
+    const el = track.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  }
   return (
-    <section className="bg-cream py-24 md:py-32">
-      <div className="container-luxe text-center max-w-2xl mx-auto space-y-5">
-        <div className="eyebrow">{text("home.community.eyebrow", "#MelanveeMuse")}</div>
-        <h2 className="font-serif text-4xl md:text-5xl text-espresso text-balance">
-          {text("home.community.title", "Styled by the Melanvée community.")}
-        </h2>
-        <p className="text-muted-foreground">
-          {text(
-            "home.community.description",
-            "Tag us on Instagram & TikTok for a chance to be featured.",
-          )}
-        </p>
-        <div className="flex gap-4 justify-center pt-2 text-[0.7rem] tracking-[0.25em] uppercase">
-          <a
-            href="https://instagram.com/melanveeofficial"
-            className="border-b border-cocoa pb-1 text-cocoa hover:text-espresso"
-          >
-            Instagram
-          </a>
-          <a
-            href="https://tiktok.com/@melanvee"
-            className="border-b border-cocoa pb-1 text-cocoa hover:text-espresso"
-          >
-            TikTok
-          </a>
+    <section className="bg-cream py-20 md:py-28">
+      <div className="container-luxe mx-auto max-w-3xl">
+        <div ref={track} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
+          {PROMISES.map(({ icon: Icon, t, d }) => (
+            <div key={t} className="w-full shrink-0 snap-center space-y-4 px-4 text-center">
+              <Icon strokeWidth={1.2} size={34} className="mx-auto text-cocoa" />
+              <h3 className="font-serif text-3xl text-espresso md:text-4xl">{t}</h3>
+              <p className="mx-auto max-w-md text-muted-foreground">{d}</p>
+            </div>
+          ))}
         </div>
-      </div>
-      <div className="mt-14 grid grid-cols-2 md:grid-cols-6 gap-2">
-        {[
-          image("image.home.customer.2", ugc2),
-          image("image.home.customer.3", ugc3),
-          image("image.home.customer.1", ugc1),
-          image("image.home.customer.4", ugc4),
-          image("image.home.customer.3", ugc3),
-          image("image.home.customer.2", ugc2),
-        ].map((src, i) => (
-          <div key={i} className="aspect-square overflow-hidden">
-            <img
-              src={src}
-              alt=""
-              loading="lazy"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-            />
-          </div>
-        ))}
+        <div className="mt-8 flex justify-center gap-3">
+          {PROMISES.map((p, i) => (
+            <button key={p.t} type="button" onClick={() => go(i)} aria-label={`Show ${p.t}`}
+              className={`h-2.5 rounded-full transition-all ${active === i ? "w-8 bg-cocoa" : "w-2.5 bg-cocoa/30"}`} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -705,10 +744,7 @@ function FAQSection() {
             {text("home.faq.title", "The things she always asks.")}
           </h2>
           <p className="text-muted-foreground text-sm">
-            {text(
-              "home.faq.description",
-              "Can't find what you need? Reach our concierge — we usually reply within an hour.",
-            )}
+            Can't find what you need? Reach our customer care team — we usually reply within an hour.
           </p>
           <Link
             to="/contact"
