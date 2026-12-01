@@ -36,6 +36,13 @@
       "when": 1793708384413,
       "tag": "0004_review_media_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796087764528,
+      "tag": "0005_protect_review_emails_and_files",
+      "breakpoints": true
     }
   ]
 }

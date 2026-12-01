@@ -27,7 +27,7 @@ function mapRow(row: {
   id: string;
   product_id: string;
   name: string;
-  email: string | null;
+  email?: string | null;
   rating: number;
   title: string | null;
   body: string;
@@ -39,7 +39,7 @@ function mapRow(row: {
     id: row.id,
     productId: row.product_id,
     name: row.name,
-    email: row.email,
+    email: row.email ?? null,
     rating: row.rating,
     title: row.title,
     body: row.body,
@@ -53,7 +53,7 @@ function mapRow(row: {
 export async function fetchReviews(productId: string): Promise<Review[]> {
   const { data, error } = await supabase
     .from("reviews")
-    .select("*")
+    .select("id, product_id, name, rating, title, body, photo_urls, video_urls, created_at")
     .eq("product_id", productId)
     .order("created_at", { ascending: false });
 
@@ -188,7 +188,7 @@ export async function submitReview(input: SubmitReviewInput): Promise<Review> {
       photo_urls: photoUrls,
       video_urls: videoUrls,
     })
-    .select()
+    .select("id, product_id, name, rating, title, body, photo_urls, video_urls, created_at")
     .single();
 
   if (error) throw error;
