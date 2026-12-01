@@ -1,5 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { signMediaUrls } from "./media.functions";
+import { getReviewUploadSlots, signMediaUrls } from "./media.functions";
 
 export type Review = {
   id: string;
@@ -93,6 +93,20 @@ export function getReviewStats(reviews: Review[]): ReviewStats {
   return { count, average, breakdown };
 }
 
+async function uploadViaSlots(bucket: "review-photos" | "review-videos", productId: string, files: File[], fallbackExt: string) {
+  const exts = files.map((f) => f.name.split(".").pop()?.toLowerCase() || fallbackExt);
+  const { slots } = await getReviewUploadSlots({ data: { bucket, productId, extensions: exts } });
+  const urls: string[] = [];
+  for (let i = 0; i < files.length; i++) {
+    const slot = slots[i];
+    if (!slot) continue;
+    const { error } = await supabase.storage.from(bucket).uploadToSignedUrl(slot.path, slot.token, files[i]!, { cacheControl: "31536000" });
+    if (error) { console.error("[reviews] Upload failed:", error); continue; }
+    urls.push(slot.url);
+  }
+  return urls;
+}
+
 /**
  * Upload review photos to the public `review-photos` Supabase Storage bucket.
  * Returns the public URLs in the same order as the input files.
@@ -104,27 +118,7 @@ export async function uploadReviewPhotos(productId: string, files: File[]): Prom
     .filter((f) => f.size <= MAX_PHOTO_BYTES)
     .slice(0, MAX_MEDIA_ITEMS);
 
-  const urls: string[] = [];
-
-  for (const file of usable) {
-    const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
-    const path = `${productId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-
-    const { error } = await supabase.storage.from("review-photos").upload(path, file, {
-      cacheControl: "31536000",
-      upsert: false,
-    });
-
-    if (error) {
-      console.error("[reviews] Photo upload failed:", error);
-      continue;
-    }
-
-    const { data } = supabase.storage.from("review-photos").getPublicUrl(path);
-    urls.push(data.publicUrl);
-  }
-
-  return urls;
+  return uploadViaSlots("review-photos", productId, usable, "jpg");
 }
 
 /**
@@ -138,27 +132,7 @@ export async function uploadReviewVideos(productId: string, files: File[]): Prom
     .filter((f) => f.size <= MAX_VIDEO_BYTES)
     .slice(0, MAX_MEDIA_ITEMS);
 
-  const urls: string[] = [];
-
-  for (const file of usable) {
-    const extension = file.name.split(".").pop()?.toLowerCase() || "mp4";
-    const path = `${productId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-
-    const { error } = await supabase.storage.from("review-videos").upload(path, file, {
-      cacheControl: "31536000",
-      upsert: false,
-    });
-
-    if (error) {
-      console.error("[reviews] Video upload failed:", error);
-      continue;
-    }
-
-    const { data } = supabase.storage.from("review-videos").getPublicUrl(path);
-    urls.push(data.publicUrl);
-  }
-
-  return urls;
+  return uploadViaSlots("review-videos", productId, usable, "mp4");
 }
 
 export type SubmitReviewInput = {
