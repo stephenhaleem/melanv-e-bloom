@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 
 const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"],
-  ["it", "Italiano"], ["nl", "Nederlands"], ["ar", "العربية"], ["zh-CN", "中文"], ["yo", "Yorùbá"],
-  ["ig", "Igbo"], ["ha", "Hausa"], ["sw", "Kiswahili"],
+  ["it", "Italiano"], ["nl", "Nederlands"], ["ar", "العربية"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
+  ["ja", "日本語"], ["ko", "한국어"], ["hi", "हिन्दी"], ["ur", "اردو"], ["ru", "Русский"],
+  ["pl", "Polski"], ["tr", "Türkçe"], ["el", "Ελληνικά"], ["sv", "Svenska"], ["da", "Dansk"],
+  ["no", "Norsk"], ["fi", "Suomi"], ["th", "ไทย"], ["vi", "Tiếng Việt"], ["ha", "Hausa"], ["sw", "Kiswahili"],
 ] as const;
 
 declare global {
@@ -44,9 +46,9 @@ export function LanguageSwitcher() {
         aria-label="Change language"
         value={lang}
         onChange={(e) => { setCookie(e.target.value); location.reload(); }}
-        className="border border-cocoa/30 bg-cream px-4 py-2 text-sm text-espresso focus:border-cocoa focus:outline-none"
+        className="max-w-full border border-cocoa/30 bg-cream px-4 py-2 text-sm font-medium text-espresso focus:border-cocoa focus:outline-none"
       >
-        {LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+        {LANGUAGES.map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
       </select>
     </>
   );

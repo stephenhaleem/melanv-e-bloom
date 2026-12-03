@@ -1,5 +1,6 @@
 # Current work
-- [ ] Simplify navigation and combine texture/style shopping in Shop.
-- [ ] Refine typography and page compositions; replace the opening photo with a silent film.
-- [ ] Put hair selection first in FAQ and correct pack/bundle guidance.
-- [ ] Verify shopping, video and FAQ on desktop and mobile.
+- [x] Remove protective-styling content from the homepage.
+- [x] Add a clear next arrow to the community video row.
+- [x] Expand currencies and languages; remove Yorùbá and Igbo and improve selector legibility.
+- [x] Link Clip-Ins to its Shop view and mark 4C Edges Wigs as coming soon.
+- [x] Verify the homepage and selectors on desktop and mobile.

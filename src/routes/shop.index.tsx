@@ -48,9 +48,12 @@ function ShopPage() {
     ).values(),
   );
 
-  const groups = view === "texture"
+  const baseGroups = view === "texture"
     ? TEXTURE_GROUPS.map((texture) => ({ id: texture.handle, handle: texture.handle, title: texture.title, description: "", products: products.filter((product) => product.productType !== "Hot Tools" && texture.match.some((match) => product.title.toLowerCase().includes(match))) }))
     : collections;
+  const groups = view === "style" && group === "Clip-Ins" && !baseGroups.some((item) => item.title === "Clip-Ins")
+    ? [...baseGroups, { id: "clip-ins", handle: "clip-ins", title: "Clip-Ins", description: "Textured clip-in pieces for a seamless switch-up.", products: [] }]
+    : baseGroups;
   const visibleGroups = group ? groups.filter((item) => item.handle === group || item.title === group) : groups;
   const spotlight = products.filter((product) => /zuri|lielle|isi bouncy/i.test(product.title)).slice(0, 3);
 

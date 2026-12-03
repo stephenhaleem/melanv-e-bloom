@@ -14,7 +14,6 @@ import {
   Sparkles,
   Feather,
   HandHeart,
-  Shield,
   Wand2,
   Gem,
   Star,
@@ -115,7 +114,7 @@ function Hero() {
         <div className="mx-auto mt-8 max-w-2xl pointer-events-auto md:mt-24">
           <p className="text-xs uppercase font-medium">Textured hair, considered differently.</p>
           <h2 className="mt-4 font-serif text-3xl leading-tight text-balance md:text-5xl">The texture you love.<br /><em>The freedom to wear it your way.</em></h2>
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-cream/90">Discover textured wigs and protective styles designed for natural-looking blends, versatile styling and more freedom in your hair routine.</p>
+          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-cream/90">Discover textured wigs, crochet hair and bundles designed for natural-looking blends and more freedom in your hair routine.</p>
           <Button asChild className="mt-7 h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light">
             <Link to="/shop">Shop textured hair <ArrowRight /></Link>
           </Button>
@@ -211,11 +210,6 @@ function ValueProps() {
       d: text("home.value.3.description", "Simple constructions — U/V part, half wig, crochet and bundles — easy to learn and wear."),
     },
     {
-      icon: Shield,
-      t: text("home.value.4.title", "Protective styling"),
-      d: text("home.value.4.description", "Looks like your own hair while you grow your own."),
-    },
-    {
       icon: Wand2,
       t: text("home.value.5.title", "Freedom to switch"),
       d: text("home.value.5.description", "Wear it curly, stretched or straightened — style it your way, week to week."),
@@ -248,12 +242,13 @@ function ValueProps() {
 }
 
 /* -------------------- COLLECTIONS -------------------- */
-const HOME_COLLECTIONS = [
+const HOME_COLLECTIONS: { title: string; note: string; img: string; comingSoon?: boolean }[] = [
   { title: "U/V Part Wigs", note: "Seamless leave-out", img: colUpart },
   { title: "Half Wigs", note: "Half the install", img: colTextured },
-  { title: "Crochet Hair", note: "Your protective style", img: textureCloseup },
-  { title: "4C Edges Wigs", note: "Edges that match yours", img: colPonytail },
+  { title: "Crochet Hair", note: "Made for crochet installs", img: textureCloseup },
+  { title: "4C Edges Wigs", note: "Edges that match yours", img: colPonytail, comingSoon: true },
   { title: "Bundles", note: "Raw textured weft", img: colBundles },
+  { title: "Clip-Ins", note: "Texture, added your way", img: colTextured },
 ];
 
 function Collections() {
@@ -266,31 +261,48 @@ function Collections() {
             Find your kind of hair.
           </h2>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-5">
-          {HOME_COLLECTIONS.map((c) => (
-            <Link to="/shop" search={{ view: "style", group: c.title }} key={c.title} className="group block">
-              <div className="aspect-[4/5] overflow-hidden bg-sand">
-                <img
-                  src={c.img}
-                  alt={c.title}
-                  loading="lazy"
-                  width={1000}
-                  height={1300}
-                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1200ms] ease-out"
-                />
-              </div>
-              <div className="pt-4 flex items-end justify-between">
-                <div>
-                  <h3 className="font-serif text-lg md:text-xl text-espresso">{c.title}</h3>
-                  <p className="text-xs text-muted-foreground">{c.note}</p>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-6">
+          {HOME_COLLECTIONS.map((c) => {
+            const content = (
+              <>
+                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                  <img
+                    src={c.img}
+                    alt={c.title}
+                    loading="lazy"
+                    width={1000}
+                    height={1300}
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                  {c.comingSoon && (
+                    <span className="absolute inset-x-3 bottom-3 bg-ivory/95 px-2 py-2 text-center text-[0.65rem] font-medium uppercase text-burgundy">
+                      Coming soon
+                    </span>
+                  )}
                 </div>
-                <Plus
-                  size={16}
-                  className="text-cocoa group-hover:rotate-90 transition-transform duration-500"
-                />
-              </div>
-            </Link>
-          ))}
+                <div className="flex items-end justify-between pt-4">
+                  <div>
+                    <h3 className="font-serif text-lg text-espresso md:text-xl">{c.title}</h3>
+                    <p className="text-xs text-muted-foreground">{c.note}</p>
+                  </div>
+                  {!c.comingSoon && (
+                    <Plus
+                      size={16}
+                      className="text-cocoa transition-transform duration-500 group-hover:rotate-90"
+                    />
+                  )}
+                </div>
+              </>
+            );
+
+            return c.comingSoon ? (
+              <div key={c.title} aria-label={`${c.title}, coming soon`}>{content}</div>
+            ) : (
+              <Link to="/shop" search={{ view: "style", group: c.title }} key={c.title} className="group block">
+                {content}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -488,6 +500,8 @@ function WhyMelanvee() {
 /* -------------------- COMMUNITY FILMS -------------------- */
 function CommunityFilms() {
   const { image } = useSiteContent();
+  const track = useRef<HTMLDivElement>(null);
+  const showNext = () => track.current?.scrollBy({ left: track.current.clientWidth * 0.8, behavior: "smooth" });
   const posters = [
     image("image.home.customer.1", ugc1),
     image("image.home.customer.2", ugc2),
@@ -508,14 +522,24 @@ function CommunityFilms() {
           <a href="https://tiktok.com/@melanvee" target="_blank" rel="noopener noreferrer" className="border-b border-cocoa pb-1 text-cocoa">TikTok</a>
         </div>
       </div>
-      <div className="mt-14 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:gap-5 md:px-10" aria-label="Community videos, swipe to see more">
-        {posters.map((poster, i) => (
-          <div key={i} className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72">
-            <video src={film.url} poster={poster} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
-          </div>
-        ))}
+      <div className="relative mt-14">
+        <div ref={track} className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:gap-5 md:px-10" aria-label="Community videos, swipe left to see more">
+          {posters.map((poster, i) => (
+            <div key={i} className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72">
+              <video src={film.url} poster={poster} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={showNext}
+          aria-label="Show more community videos"
+          className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-cocoa/20 bg-ivory/95 text-burgundy shadow-lg transition-colors hover:bg-burgundy hover:text-cream md:right-6"
+        >
+          <ArrowRight size={20} aria-hidden="true" />
+        </button>
       </div>
-      <p className="mt-4 text-center text-xs uppercase tracking-[0.25em] text-muted-foreground">Swipe to see more →</p>
+      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs font-medium uppercase text-cocoa">Swipe left for more <ArrowRight size={14} aria-hidden="true" /></p>
     </section>
   );
 }
