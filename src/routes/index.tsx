@@ -107,21 +107,24 @@ function HomePage() {
 function Hero() {
   const { image } = useSiteContent();
   return (
-    <section className="film-opening relative isolate overflow-hidden bg-burgundy-deep text-cream">
-      <TextureFilm poster={image("image.home.hero", hero)} />
-      <div className="container-luxe relative z-[1] flex min-h-[inherit] flex-col items-center justify-between py-6 text-center md:py-12 pointer-events-none">
-        <h1 className="film-title">MELANVÉE</h1>
-        <div className="mx-auto mt-8 max-w-2xl pointer-events-auto md:mt-24">
-          <p className="text-xs uppercase font-medium">Textured hair, considered differently.</p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-balance md:text-5xl">The texture you love.<br /><em>The freedom to wear it your way.</em></h2>
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-cream/90">Discover textured wigs, crochet hair and bundles designed for natural-looking blends and more freedom in your hair routine.</p>
-          <Button asChild className="mt-7 h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light">
+    <>
+      <section className="film-opening relative isolate overflow-hidden bg-burgundy-deep" aria-label="MELANVÉE film">
+        <TextureFilm poster={image("image.home.hero", hero)} />
+      </section>
+      <section className="bg-cream text-burgundy-deep">
+        <div className="container-luxe mx-auto max-w-3xl py-16 text-center md:py-24">
+          <h1 className="sr-only">MELANVÉE — textured hair, considered differently</h1>
+          <p className="text-[11px] uppercase font-medium tracking-[0.28em] text-burgundy">Textured hair, considered differently.</p>
+          <span aria-hidden className="mx-auto mt-6 block h-px w-12 bg-burgundy/40" />
+          <h2 className="mt-6 font-display text-4xl leading-[1.1] text-balance md:text-6xl">The texture you love.<br /><em className="font-serif text-burgundy">The freedom to wear it your way.</em></h2>
+          <p className="mx-auto mt-6 max-w-lg text-[15px] leading-relaxed text-burgundy-deep/80">Discover textured wigs, crochet hair and bundles designed for natural-looking blends and more freedom in your hair routine.</p>
+          <Button asChild className="mt-9 h-12 rounded-none bg-burgundy px-9 text-xs uppercase text-cream hover:bg-burgundy-light">
             <Link to="/shop">Shop textured hair <ArrowRight /></Link>
           </Button>
-          <Link to="/shop" search={{ view: "style" }} className="mt-5 flex items-center justify-center gap-2 text-sm text-cream">Not sure where to start? Find your style <ArrowRight size={15} /></Link>
+          <Link to="/shop" search={{ view: "style" }} className="mt-6 flex items-center justify-center gap-2 text-sm text-burgundy underline-offset-4 hover:underline">Not sure where to start? Find your style <ArrowRight size={15} /></Link>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
