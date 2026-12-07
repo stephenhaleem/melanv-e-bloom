@@ -17,7 +17,6 @@ import {
   Wand2,
   Gem,
   Star,
-  Heart,
   Plus,
   ChevronDown,
   ArrowRight,
@@ -112,7 +111,7 @@ function Hero() {
         <TextureFilm poster={image("image.home.hero", hero)} />
       </section>
       <section className="bg-cream text-burgundy-deep">
-        <div className="container-luxe mx-auto max-w-3xl py-16 text-center md:py-24">
+        <div className="container-luxe mx-auto max-w-3xl pt-10 pb-8 text-center md:pt-14 md:pb-10">
           <h1 className="sr-only">MELANVÉE — textured hair, considered differently</h1>
           <p className="text-[11px] uppercase font-medium tracking-[0.28em] text-burgundy">Textured hair, considered differently.</p>
           <span aria-hidden className="mx-auto mt-6 block h-px w-12 bg-burgundy/40" />
@@ -133,7 +132,7 @@ function FilmSection() {
   const { text, image } = useSiteContent();
   const videoUrl = text("home.film.url", "");
   return (
-    <section className="container-luxe py-24 md:py-32">
+    <section className="container-luxe py-12 md:py-16">
       <div className="mb-10 text-center">
         <div className="eyebrow mb-3">The Film</div>
         <h2 className="font-serif text-4xl text-espresso md:text-5xl">See it move.</h2>
@@ -224,14 +223,14 @@ function ValueProps() {
     },
   ];
   return (
-    <section className="container-luxe py-24 md:py-32">
-      <div className="mb-14 text-center">
+    <section className="container-luxe py-12 md:py-16">
+      <div className="mb-8 text-center">
         <div className="eyebrow mb-3">Why it's different</div>
         <h2 className="font-serif text-4xl text-espresso md:text-5xl text-balance">
           Made with intention, down to the strand.
         </h2>
       </div>
-      <div className="grid md:grid-cols-3 gap-x-12 gap-y-14">
+      <div className="grid md:grid-cols-3 gap-x-10 gap-y-7">
         {props.map(({ icon: Icon, t, d }) => (
           <div key={t} className="space-y-3">
             <Icon strokeWidth={1.2} size={28} className="text-cocoa" />
@@ -256,9 +255,9 @@ const HOME_COLLECTIONS: { title: string; note: string; img: string; comingSoon?:
 
 function Collections() {
   return (
-    <section className="bg-cream py-24 md:py-32">
+    <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe">
-        <div className="mb-14 text-center">
+        <div className="mb-8 text-center">
           <div className="eyebrow mb-3">The collections</div>
           <h2 className="font-serif text-4xl md:text-5xl text-espresso text-balance">
             Find your kind of hair.
@@ -338,8 +337,8 @@ function Bestsellers({ items }: { items: { name: string; product: ShopifyProduct
   }
 
   return (
-    <section className="container-luxe py-24 md:py-32">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+    <section className="container-luxe py-12 md:py-16">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
           <div className="eyebrow mb-3">{text("home.bestsellers.eyebrow", "Bestsellers")}</div>
           <h2 className="font-serif text-4xl md:text-5xl text-espresso max-w-xl text-balance">
@@ -420,20 +419,14 @@ function ProductCard({
             {product.tags[0]}
           </span>
         )}
-        <button
-          aria-label="Wishlist"
-          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-ivory/90 backdrop-blur flex items-center justify-center text-cocoa hover:bg-cocoa hover:text-cream transition"
-        >
-          <Heart size={14} />
-        </button>
-        <button
+        <Button
           type="button"
           onClick={onQuickAdd}
           disabled={!variant || adding}
-          className="absolute inset-x-3 bottom-3 bg-cocoa text-cream py-3 text-[0.65rem] tracking-[0.25em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 hover:bg-espresso disabled:opacity-60"
+          className="absolute inset-x-3 bottom-3 h-10 rounded-none bg-cocoa text-cream text-[0.65rem] uppercase transition-all duration-300 hover:bg-espresso disabled:opacity-60 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
         >
           {adding ? "Adding…" : added ? "Added" : variant ? "Quick add" : "Sold out"}
-        </button>
+        </Button>
       </div>
       <div className="pt-4 space-y-1">
         <Link to="/shop/$slug" params={{ slug: product.handle }} className="block">
@@ -457,8 +450,8 @@ function ProductCard({
 function WhyMelanvee() {
   const { text, image } = useSiteContent();
   return (
-    <section className="bg-cocoa text-cream py-24 md:py-36 relative overflow-hidden">
-      <div className="container-luxe grid lg:grid-cols-2 gap-16 items-center">
+    <section className="bg-cocoa text-cream py-12 md:py-16 relative overflow-hidden">
+      <div className="container-luxe grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
         <div className="relative aspect-[4/5] overflow-hidden">
           <img
             src={image("image.home.texture", textureCloseup)}
@@ -513,7 +506,7 @@ function CommunityFilms() {
     image("image.home.customer.2", ugc2),
   ];
   return (
-    <section className="bg-cream py-24 md:py-32">
+    <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe mx-auto max-w-2xl space-y-5 text-center">
         <div className="eyebrow">The community</div>
         <h2 className="font-serif text-4xl text-espresso text-balance md:text-5xl">
@@ -525,7 +518,7 @@ function CommunityFilms() {
           <a href="https://tiktok.com/@melanvee" target="_blank" rel="noopener noreferrer" className="border-b border-cocoa pb-1 text-cocoa">TikTok</a>
         </div>
       </div>
-      <div className="relative mt-14">
+      <div className="relative mt-8">
         <div ref={track} className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:gap-5 md:px-10" aria-label="Community videos, swipe left to see more">
           {posters.map((poster, i) => (
             <div key={i} className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72">
@@ -551,7 +544,7 @@ function CommunityFilms() {
 function PerfectionPersonified({ product }: { product: ShopifyProduct | undefined }) {
   const img = product ? getProductImage(product) : ugc2;
   return (
-    <section className="container-luxe grid items-center gap-12 py-24 md:grid-cols-2 md:py-32">
+    <section className="container-luxe grid items-center gap-12 py-12 md:grid-cols-2 md:py-16">
       <div className="aspect-[4/5] overflow-hidden bg-sand">
         <img src={img} alt="Kimi Curl" loading="lazy" className="h-full w-full object-cover" />
       </div>
@@ -573,8 +566,8 @@ function PerfectionPersonified({ product }: { product: ShopifyProduct | undefine
 function MuseStrip() {
   const { image } = useSiteContent();
   return (
-    <section className="py-24 md:py-32">
-      <div className="mb-12 text-center">
+    <section className="py-12 md:py-16">
+      <div className="mb-8 text-center">
         <h2 className="font-serif text-4xl text-espresso md:text-5xl">#MelanveeDoesItBetter</h2>
       </div>
       <div className="overflow-hidden">
@@ -616,7 +609,7 @@ function Promises() {
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   }
   return (
-    <section className="bg-cream py-20 md:py-28">
+    <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe mx-auto max-w-3xl">
         <div ref={track} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
           {PROMISES.map(({ icon: Icon, t, d }) => (
@@ -668,7 +661,7 @@ function Testimonials() {
     },
   ];
   return (
-    <section className="container-luxe py-24 md:py-32">
+    <section className="container-luxe py-12 md:py-16">
       <div className="grid md:grid-cols-3 gap-10 md:gap-16">
         {reviews.map((r) => (
           <figure key={r.name} className="space-y-6">
@@ -728,9 +721,9 @@ function HowItWorks() {
     ],
   ];
   return (
-    <section className="bg-espresso text-cream py-24 md:py-32">
+    <section className="bg-espresso text-cream py-12 md:py-16">
       <div className="container-luxe">
-        <div className="text-center mb-16 space-y-4">
+        <div className="text-center mb-8 space-y-4">
           <div className="eyebrow text-blush">
             {text("home.how-it-works.eyebrow", "How it works")}
           </div>
@@ -763,7 +756,7 @@ function FAQSection() {
     return [text(`home.faq.q${number}`, ""), text(`home.faq.a${number}`, "")] as [string, string];
   }).filter(([question]) => question).map(([question, answer]) => [question, /packs|bundles/i.test(question) ? `For crochet hair, choose ${HAIR_QUANTITIES.crochet.standard} packs, or ${HAIR_QUANTITIES.crochet.extra} for extra fullness. For bundles, choose ${HAIR_QUANTITIES.bundles.standard} or ${HAIR_QUANTITIES.bundles.extra}.` : answer] as [string, string]);
   return (
-    <section className="container-luxe py-24 md:py-32">
+    <section className="container-luxe py-12 md:py-16">
       <div className="grid md:grid-cols-3 gap-12">
         <div className="space-y-4">
           <div className="eyebrow">{text("home.faq.eyebrow", "Answered")}</div>
@@ -817,7 +810,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 function Newsletter() {
   const { text } = useSiteContent();
   return (
-    <section className="bg-blush/40 py-24 md:py-32">
+    <section className="bg-blush/40 py-12 md:py-16">
       <div className="container-luxe text-center max-w-2xl mx-auto space-y-6">
         <div className="eyebrow">The List</div>
         <h2 className="font-serif text-4xl md:text-5xl text-espresso text-balance">

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { Button } from "@/components/ui/button";
-import community from "@/assets/ugc-1.jpg";
+import texture from "@/assets/texture-closeup.jpg";
 import { useSiteContent } from "@/lib/site-content";
 
 export const Route = createFileRoute("/why-we-exist")({
@@ -23,20 +23,28 @@ function MissionPage() {
   const { image } = useSiteContent();
   return (
     <SiteLayout>
-      <section className="bg-burgundy py-16 text-cream md:py-24">
-        <div className="container-luxe text-center">
-          <p className="mb-6 text-xs uppercase tracking-[0.2em]">MELANVÉE</p>
-          <h1 className="font-display text-5xl md:text-7xl">Why we exist</h1>
-          <p className="mx-auto mt-8 max-w-2xl font-serif text-2xl leading-snug md:text-4xl">Change your look.<br /><em>Not who you are.</em></p>
+      <section className="bg-burgundy py-10 text-cream md:py-14">
+        <div className="container-luxe">
+          <p className="mb-6 text-xs font-medium uppercase text-blush">MELANVÉE / Our purpose</p>
+          <div className="grid items-end gap-8 border-b border-cream/25 pb-8 md:grid-cols-[1.2fr_1fr] md:gap-16">
+            <h1 className="max-w-xl font-display text-6xl leading-[1.05] md:text-8xl">Why we<br /><em className="font-serif">exist.</em></h1>
+            <p className="font-serif text-3xl leading-snug md:pb-2 md:text-4xl">Change your look.<br /><em className="text-blush">Not who you are.</em></p>
+          </div>
         </div>
       </section>
-      <section className="container-luxe grid items-center gap-10 py-16 md:grid-cols-2 md:gap-20 md:py-24">
-        <div className="aspect-[4/5] overflow-hidden bg-sand">
-          <img src={image("image.community.1", community)} alt="A Black woman wearing her curls with confidence" className="h-full w-full object-cover" />
+      <section className="container-luxe py-10 md:py-14">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <p className="eyebrow mb-4">01 / The belief</p>
+          <h2 className="max-w-md font-display text-4xl leading-tight text-burgundy md:text-5xl">Your texture is not something <em className="font-serif">to hide.</em></h2>
+          <figure className="mt-7 flex max-w-sm items-center gap-5 border-y border-border py-5">
+            <img src={image("image.home.texture", texture)} alt="A close study of textured curls" loading="lazy" className="h-32 w-28 shrink-0 object-cover" />
+            <figcaption className="font-serif text-xl italic leading-snug text-burgundy">Your texture.<br />Your expression.<br />Your terms.</figcaption>
+          </figure>
         </div>
         <div className="space-y-6">
-          <h2 className="font-serif text-4xl leading-tight text-burgundy md:text-5xl">Your texture is not something to hide.</h2>
-          <div className="space-y-5 leading-relaxed text-muted-foreground">
+          <p className="eyebrow">02 / The purpose</p>
+          <div className="space-y-5 leading-[1.8] text-foreground/80">
             <p>Our curls, coils and kinks are part of us. They can be familiar, expressive, unpredictable and beautiful — sometimes all at once. Choosing a different hairstyle should never mean leaving that part of yourself behind.</p>
             <p>MELANVÉE exists for women who want more choice in how they wear their hair. More length, a fuller shape, a new look, or a protective style while their own hair rests. Hair that works with their texture, rather than asking them to change it.</p>
             <p>Through U/V part wigs, half wigs, crochet hair and bundles, we make room for different textures and different ways of being yourself. Whether you wear your natural hair every day or are finding your way back to it, you belong here.</p>
@@ -46,11 +54,12 @@ function MissionPage() {
             <Link to="/about">Our story <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>
+        </div>
       </section>
-      <section className="border-y border-border bg-cream py-16 text-center md:py-20">
-        <div className="container-luxe">
-          <p className="mx-auto max-w-3xl font-serif text-3xl leading-snug text-burgundy md:text-5xl">The texture you love.<br /><em>The freedom to wear it your way.</em></p>
-          <Button asChild className="mt-8 rounded-none px-8">
+      <section className="border-y border-border bg-cream py-10 md:py-12">
+        <div className="container-luxe flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <p className="max-w-3xl font-serif text-3xl leading-snug text-burgundy md:text-4xl">The texture you love.<br /><em>The freedom to wear it your way.</em></p>
+          <Button asChild className="h-12 shrink-0 rounded-none px-8">
             <Link to="/shop" search={{ view: "texture" }}>Find your texture <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>
