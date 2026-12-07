@@ -8,3 +8,4 @@
 - Use the Node test API for shared quantity tests so they run under Bun without requiring Bun-only application types.
 - Serve private storage media (reviews, site-media) through server-signed URLs; buckets stay private and have no public read rules.
 - Keep mission and founder pages as typography-led editorial layouts with restrained imagery; avoid portrait collages and oversized supporting photos.
+- Header search uses the storefront catalog and shared browser-safe matching logic, not a separate product list, so results link to real product pages.

@@ -23,20 +23,20 @@ function MissionPage() {
   const { image } = useSiteContent();
   return (
     <SiteLayout>
-      <section className="bg-burgundy py-10 text-cream md:py-14">
+      <section className="border-b border-burgundy/20 bg-cream py-7 text-burgundy md:py-9">
         <div className="container-luxe">
-          <p className="mb-6 text-xs font-medium uppercase text-blush">MELANVÉE / Our purpose</p>
-          <div className="grid items-end gap-8 border-b border-cream/25 pb-8 md:grid-cols-[1.2fr_1fr] md:gap-16">
-            <h1 className="max-w-xl font-display text-6xl leading-[1.05] md:text-8xl">Why we<br /><em className="font-serif">exist.</em></h1>
-            <p className="font-serif text-3xl leading-snug md:pb-2 md:text-4xl">Change your look.<br /><em className="text-blush">Not who you are.</em></p>
+          <p className="mb-4 text-[11px] font-medium uppercase text-muted-foreground">MELANVÉE / Our purpose</p>
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-10">
+            <h1 className="font-display text-4xl leading-tight md:text-5xl">Why we <em className="font-serif">exist.</em></h1>
+            <p className="font-serif text-xl leading-snug md:text-2xl">Change your look. <em>Not who you are.</em></p>
           </div>
         </div>
       </section>
-      <section className="container-luxe py-10 md:py-14">
-        <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <section className="container-luxe py-9 md:py-12">
+        <div className="grid items-start gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <p className="eyebrow mb-4">01 / The belief</p>
-          <h2 className="max-w-md font-display text-4xl leading-tight text-burgundy md:text-5xl">Your texture is not something <em className="font-serif">to hide.</em></h2>
+          <h2 className="max-w-sm font-display text-3xl leading-tight text-burgundy md:text-4xl">Your texture is not something <em className="font-serif">to hide.</em></h2>
           <figure className="mt-7 flex max-w-sm items-center gap-5 border-y border-border py-5">
             <img src={image("image.home.texture", texture)} alt="A close study of textured curls" loading="lazy" className="h-32 w-28 shrink-0 object-cover" />
             <figcaption className="font-serif text-xl italic leading-snug text-burgundy">Your texture.<br />Your expression.<br />Your terms.</figcaption>

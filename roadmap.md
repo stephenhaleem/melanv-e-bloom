@@ -1,5 +1,5 @@
 # Current work
-- [x] Tighten spacing throughout the homepage.
-- [x] Redesign Why We Exist with restrained imagery and editorial layout.
-- [x] Simplify Our Story around the founder letter and a single portrait.
-- [x] Review shopping clarity and verify desktop/mobile layouts and links.
+- [ ] Shorten the mission opening without changing its title.
+- [ ] Refine homepage typography and replace busy benefit symbols with an editorial layout.
+- [ ] Add catalog search and moving complimentary/worldwide shipping messages to the header.
+- [ ] Verify mobile/desktop pages and search, and recommend conversion priorities.

@@ -11,10 +11,6 @@ import {
   type ShopifyProduct,
 } from "@/lib/shopify";
 import {
-  Sparkles,
-  Feather,
-  HandHeart,
-  Wand2,
   Gem,
   Star,
   Plus,
@@ -84,6 +80,7 @@ function HomePage() {
 
   return (
     <SiteLayout>
+      <div className="home-editorial">
       <Hero />
       <Collections />
       <ValueProps />
@@ -98,6 +95,7 @@ function HomePage() {
       <FAQSection />
       <Promises />
       <Newsletter />
+      </div>
     </SiteLayout>
   );
 }
@@ -111,16 +109,19 @@ function Hero() {
         <TextureFilm poster={image("image.home.hero", hero)} />
       </section>
       <section className="bg-cream text-burgundy-deep">
-        <div className="container-luxe mx-auto max-w-3xl pt-10 pb-8 text-center md:pt-14 md:pb-10">
-          <h1 className="sr-only">MELANVÉE — textured hair, considered differently</h1>
-          <p className="text-[11px] uppercase font-medium tracking-[0.28em] text-burgundy">Textured hair, considered differently.</p>
-          <span aria-hidden className="mx-auto mt-6 block h-px w-12 bg-burgundy/40" />
-          <h2 className="mt-6 font-display text-4xl leading-[1.1] text-balance md:text-6xl">The texture you love.<br /><em className="font-serif text-burgundy">The freedom to wear it your way.</em></h2>
-          <p className="mx-auto mt-6 max-w-lg text-[15px] leading-relaxed text-burgundy-deep/80">Discover textured wigs, crochet hair and bundles designed for natural-looking blends and more freedom in your hair routine.</p>
-          <Button asChild className="mt-9 h-12 rounded-none bg-burgundy px-9 text-xs uppercase text-cream hover:bg-burgundy-light">
-            <Link to="/shop">Shop textured hair <ArrowRight /></Link>
-          </Button>
-          <Link to="/shop" search={{ view: "style" }} className="mt-6 flex items-center justify-center gap-2 text-sm text-burgundy underline-offset-4 hover:underline">Not sure where to start? Find your style <ArrowRight size={15} /></Link>
+        <div className="container-luxe grid gap-6 py-9 md:grid-cols-[1.25fr_0.75fr] md:items-end md:gap-16 md:py-12">
+          <div>
+            <h1 className="sr-only">MELANVÉE — textured hair, considered differently</h1>
+            <p className="eyebrow mb-4">Textured hair, considered differently.</p>
+            <h2 className="font-display text-4xl leading-[1.12] text-balance md:text-5xl">The texture you love.<br /><em className="font-serif">The freedom to wear it your way.</em></h2>
+          </div>
+          <div className="max-w-md">
+            <p className="text-sm leading-relaxed text-burgundy-deep/80">Discover textured wigs, crochet hair and bundles designed for natural-looking blends and more freedom in your hair routine.</p>
+            <Button asChild className="mt-6 h-12 rounded-none px-7 text-xs uppercase">
+              <Link to="/shop">Shop textured hair <ArrowRight size={16} /></Link>
+            </Button>
+            <Link to="/shop" search={{ view: "style" }} className="mt-4 flex items-center gap-2 text-xs text-burgundy underline-offset-4 hover:underline">Not sure where to start? Find your style <ArrowRight size={14} /></Link>
+          </div>
         </div>
       </section>
     </>
@@ -197,47 +198,43 @@ function ValueProps() {
   const { text } = useSiteContent();
   const props = [
     {
-      icon: Sparkles,
       t: text("home.value.1.title", "Natural-looking blends"),
       d: text("home.value.1.description", "Textures matched to real hair, so the blend with your leave-out looks like you."),
     },
     {
-      icon: Feather,
       t: text("home.value.2.title", "Your texture, honoured"),
       d: text("home.value.2.description", "Kinky, coily, curly and bouncy patterns that reflect the hair we actually grow."),
     },
     {
-      icon: HandHeart,
       t: text("home.value.3.title", "Beginner friendly"),
       d: text("home.value.3.description", "Simple constructions — U/V part, half wig, crochet and bundles — easy to learn and wear."),
     },
     {
-      icon: Wand2,
       t: text("home.value.5.title", "Freedom to switch"),
       d: text("home.value.5.description", "Wear it curly, stretched or straightened — style it your way, week to week."),
     },
     {
-      icon: Gem,
       t: text("home.value.6.title", "Made with care"),
       d: text("home.value.6.description", "Every piece is checked by us before it leaves, so what arrives is what you saw."),
     },
   ];
   return (
-    <section className="container-luxe py-12 md:py-16">
-      <div className="mb-8 text-center">
-        <div className="eyebrow mb-3">Why it's different</div>
-        <h2 className="font-serif text-4xl text-espresso md:text-5xl text-balance">
-          Made with intention, down to the strand.
-        </h2>
-      </div>
-      <div className="grid md:grid-cols-3 gap-x-10 gap-y-7">
-        {props.map(({ icon: Icon, t, d }) => (
-          <div key={t} className="space-y-3">
-            <Icon strokeWidth={1.2} size={28} className="text-cocoa" />
-            <h3 className="font-serif text-xl text-espresso">{t}</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
-          </div>
-        ))}
+    <section className="border-y border-burgundy/15 bg-ivory">
+      <div className="container-luxe grid gap-7 py-9 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:py-12">
+        <div className="md:pt-2">
+          <p className="eyebrow mb-4">Why it's different</p>
+          <h2 className="max-w-sm font-display text-3xl leading-tight text-burgundy md:text-4xl">Made with intention,<br /><em className="font-serif">down to the strand.</em></h2>
+          <Link to="/why-we-exist" className="mt-6 inline-flex items-center gap-2 border-b border-burgundy/40 pb-1 text-xs font-medium text-burgundy">Discover our purpose <ArrowRight size={14} /></Link>
+        </div>
+        <div className="divide-y divide-burgundy/15">
+          {props.map(({ t, d }, index) => (
+            <div key={t} className="grid grid-cols-[1.5rem_1fr] gap-3 py-4 first:pt-0 md:grid-cols-[1.5rem_0.85fr_1.15fr] md:gap-5 md:first:pt-4">
+              <span className="pt-1 text-[10px] font-medium text-muted-foreground">0{index + 1}</span>
+              <h3 className="font-serif text-2xl leading-tight text-burgundy">{t}</h3>
+              <p className="col-start-2 text-sm leading-relaxed text-muted-foreground md:col-start-auto">{d}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -257,8 +254,8 @@ function Collections() {
   return (
     <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe">
-        <div className="mb-8 text-center">
-          <div className="eyebrow mb-3">The collections</div>
+        <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="eyebrow">The collections</div>
           <h2 className="font-serif text-4xl md:text-5xl text-espresso text-balance">
             Find your kind of hair.
           </h2>
@@ -507,7 +504,7 @@ function CommunityFilms() {
   ];
   return (
     <section className="bg-cream py-10 md:py-14">
-      <div className="container-luxe mx-auto max-w-2xl space-y-5 text-center">
+      <div className="container-luxe mx-auto max-w-3xl space-y-4 text-center">
         <div className="eyebrow">The community</div>
         <h2 className="font-serif text-4xl text-espresso text-balance md:text-5xl">
           Join Thousands of Melanvée Women Worldwide

@@ -207,3 +207,16 @@
 /* Hide Google translate banner */
 .skiptranslate iframe, body > .skiptranslate { display: none !important; }
 body { top: 0 !important; }
+
+/* Restrained editorial hierarchy and seamless shipping ribbon. */
+.home-editorial h2 { font-family: var(--font-display); font-weight: 400; }
+.home-editorial h3 { font-family: var(--font-serif); font-weight: 500; }
+.home-editorial .eyebrow { font-size: 0.625rem; }
+.shipping-track { animation: shippingRibbon 38s linear infinite; }
+.shipping-window:hover .shipping-track { animation-play-state: paused; }
+@keyframes shippingRibbon { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .shipping-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .shipping-track > div { gap: 0.75rem; padding-right: 0; flex-wrap: wrap; justify-content: center; }
+  .shipping-track > div:not(:first-child) { display: none; }
+}

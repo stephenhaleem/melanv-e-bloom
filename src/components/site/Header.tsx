@@ -6,6 +6,7 @@ import { CurrencySwitcher } from "./CurrencySwitcher";
 import { useCart } from "@/lib/cart";
 import { COLLAB_URL } from "@/lib/site";
 import { useSiteContent } from "@/lib/site-content";
+import { CatalogSearch } from "./CatalogSearch";
 
 const DESKTOP_LEFT = [
   { to: "/", label: "Home" },
@@ -30,15 +31,14 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-ivory/95 backdrop-blur">
-      <div className="bg-cocoa py-2 text-[0.68rem] uppercase tracking-[0.2em] text-cream">
-        <div className="container-luxe flex items-center justify-between gap-4">
-          <span className="hidden sm:block opacity-70">
-            {text("header.promo.secondary", "Worldwide shipping · Klarna available")}
-          </span>
-          <span className="flex-1 text-center sm:flex-none">
-            {text("header.promo.primary", "Complimentary shipping on orders over £100")}
-          </span>
-          <div className="hidden sm:block">
+      <div className="bg-burgundy py-2 text-[0.68rem] font-medium uppercase text-cream">
+        <div className="container-luxe flex items-center gap-6">
+          <div className="shipping-window min-w-0 flex-1 overflow-hidden" aria-label="Complimentary shipping on orders over £100. Worldwide shipping.">
+            <div className="shipping-track flex w-max items-center" aria-hidden="true">
+              {[0, 1, 2, 3].map((copy) => <div key={copy} className="flex shrink-0 items-center gap-10 pr-10"><span>{text("header.promo.primary", "Complimentary shipping on orders over £100")}</span><span className="h-px w-6 bg-cream/40" /><span>Worldwide shipping</span><span className="h-px w-6 bg-cream/40" /></div>)}
+            </div>
+          </div>
+          <div className="hidden shrink-0 sm:block">
             <CurrencySwitcher tone="light" />
           </div>
         </div>
@@ -72,7 +72,7 @@ export function Header() {
           MELANVÉE
         </Link>
 
-        <div className="flex flex-1 items-center justify-end gap-5">
+        <div className="flex flex-1 items-center justify-end gap-1 sm:gap-3">
           <nav className="hidden items-center gap-5 whitespace-nowrap text-sm text-cocoa min-[1100px]:flex">
             {DESKTOP_RIGHT.map((item) => (
               <Link key={item.to} to={item.to} className="transition-colors hover:text-espresso">
@@ -88,6 +88,7 @@ export function Header() {
               {text("nav.collab", "Collab")}
             </a>
           </nav>
+          <CatalogSearch />
           <Button variant="ghost" size="icon"
             type="button"
             onClick={() => setCartOpen(true)}
