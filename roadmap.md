@@ -1,5 +1,4 @@
 # Current work
-- [x] Shorten the mission opening without changing its title.
-- [x] Refine homepage typography and replace busy benefit symbols with an editorial layout.
-- [x] Add catalog search and moving complimentary/worldwide shipping messages to the header.
-- [x] Verify mobile/desktop pages and search, and recommend conversion priorities.
+- [x] Remove ritual wording and long dashes from the hair care guide.
+- [x] Make language selection apply reliably with visible loading and failure states.
+- [x] Verify language changes and recommend store improvements.

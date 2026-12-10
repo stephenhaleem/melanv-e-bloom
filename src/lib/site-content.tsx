@@ -494,7 +494,7 @@ export const SITE_COPY_FIELDS = {
     label: "FAQ texture match answer",
     value: "Yes, free of charge. Message us a clear photo on WhatsApp and our team will recommend.",
   },
-  "hair-care.eyebrow": { page: "Hair care", label: "Hair care eyebrow", value: "The ritual" },
+  "hair-care.eyebrow": { page: "Hair care", label: "Hair care eyebrow", value: "Hair care" },
   "hair-care.title": {
     page: "Hair care",
     label: "Hair care heading",
@@ -504,7 +504,7 @@ export const SITE_COPY_FIELDS = {
     page: "Hair care",
     label: "Hair care paragraph",
     value:
-      "A simple, soft care ritual to keep your unit feeling like the day she arrived — for years, not weeks.",
+      "A simple care routine to keep your hair soft, defined and looking its best, wear after wear.",
   },
   "hair-care.install.eyebrow": {
     page: "Hair care",
@@ -586,7 +586,7 @@ export const SITE_COPY_FIELDS = {
   "hair-care.install.step2": {
     page: "Hair care",
     label: "Install step 2",
-    value: "Try the unit on — adjust the elastic band at the nape.",
+    value: "Try the unit on and adjust the elastic band at the nape.",
   },
   "hair-care.install.step3": {
     page: "Hair care",

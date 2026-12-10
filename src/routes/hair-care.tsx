@@ -7,11 +7,11 @@ import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/hair-care")({
   head: () => ({
     meta: [
-      { title: "Hair Care Guide — MELANVÉE" },
+      { title: "Hair Care Guide | MELANVÉE" },
       {
         name: "description",
         content:
-          "Wash, style, store and protect your Melanvée unit. A care ritual designed to extend the life of textured hair.",
+          "Wash, style, store and protect your Melanvée unit. A care routine designed to extend the life of textured hair.",
       },
       { property: "og:title", content: "Melanvée Hair Care Guide" },
       { property: "og:description", content: "Wash, style, store and protect your Melanvée unit." },
@@ -23,7 +23,10 @@ export const Route = createFileRoute("/hair-care")({
 });
 
 function HairCarePage() {
-  const { text, image } = useSiteContent();
+  const { text: siteText, image } = useSiteContent();
+  const text = (key: string, fallback: string) => siteText(key, fallback)
+    .replace(/\britual\b/gi, "care routine")
+    .replace(/\s*[—–]\s*/g, ", ");
   const tips = [
     {
       icon: Droplets,
@@ -81,14 +84,14 @@ function HairCarePage() {
     <SiteLayout>
       <section className="bg-cream py-20 md:py-28">
         <div className="container-luxe text-center max-w-2xl mx-auto space-y-5">
-          <div className="eyebrow">{text("hair-care.eyebrow", "The ritual")}</div>
+          <div className="eyebrow">{text("hair-care.eyebrow", "Hair care")}</div>
           <h1 className="font-serif text-5xl md:text-6xl text-espresso text-balance">
             {text("hair-care.title", "Care like she's yours. Because she is.")}
           </h1>
           <p className="text-muted-foreground text-lg">
             {text(
               "hair-care.description",
-              "A simple, soft care ritual to keep your unit feeling like the day she arrived — for years, not weeks.",
+              "A simple care routine to keep your hair soft, defined and looking its best, wear after wear.",
             )}
           </p>
         </div>
