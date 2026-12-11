@@ -1,4 +1,5 @@
 # Current work
-- [x] Remove ritual wording and long dashes from the hair care guide.
-- [x] Make language selection apply reliably with visible loading and failure states.
-- [x] Verify language changes and recommend store improvements.
+- [x] Make language changes reliable across reloads and show genuine translation failures.
+- [x] Remove Back to Work features and labels from the storefront.
+- [x] Show Hot Tools as coming soon without product images or purchase controls.
+- [x] Verify language switching and storefront changes on phone and desktop.

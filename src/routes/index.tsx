@@ -37,6 +37,7 @@ import { TextureFilm } from "@/components/site/TextureFilm";
 import { Button } from "@/components/ui/button";
 import { HAIR_QUANTITIES } from "@/lib/hair-quantity";
 import { useSiteContent } from "@/lib/site-content";
+import { visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -72,7 +73,8 @@ const BESTSELLER_NAMES = [
 ];
 
 function HomePage() {
-  const { products } = Route.useLoaderData();
+  const loaded = Route.useLoaderData();
+  const products = visibleCatalog(loaded.products);
   const bestsellers = BESTSELLER_NAMES.map((b) => ({
     name: b.name,
     product: products.find((p) => b.match.some((m) => p.title.toLowerCase().includes(m))),

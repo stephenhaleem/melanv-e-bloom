@@ -84,18 +84,18 @@ export function Footer() {
           <FooterCol
             title={text("footer.shop.title", "Shop")}
             labels={[
-              "footer.shop.1",
+              "footer.shop.all",
               "footer.shop.2",
               "footer.shop.3",
               "footer.shop.4",
-              "footer.shop.5",
+              "footer.shop.toolsSoon",
             ]}
             links={[
-              ["Back to Work", "/shop"],
+              ["Shop All Hair", "/shop"],
               ["Signature Wigs", "/shop"],
               ["Summer Edit", "/shop"],
               ["Crochet", "/shop"],
-              ["Hot Tools", "/shop"],
+              ["Hot Tools, coming soon", "/shop?view=style&group=hot-tools"],
             ]}
           />
 

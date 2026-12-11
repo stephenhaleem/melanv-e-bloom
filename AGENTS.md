@@ -9,4 +9,5 @@
 - Serve private storage media (reviews, site-media) through server-signed URLs; buckets stay private and have no public read rules.
 - Keep mission and founder pages as typography-led editorial layouts with restrained imagery; avoid portrait collages and oversized supporting photos.
 - Header search uses the storefront catalog and shared browser-safe matching logic, not a separate product list, so results link to real product pages.
-- Apply language selections through the loaded Google Translate control with visible loading and failure states; preserve the preference in a host-only cookie to avoid conflicting domain cookies.
+- Apply saved languages to fresh documents through Google Translate, verify translation before clearing loading, and offer retry on failure; host-only cookies plus local storage preserve preferences without translated DOM reconciliation.
+- Use the shared storefront presentation filter on browsing, search and product views to keep upcoming categories hidden and retired campaign labels out of customer copy without changing catalog records.

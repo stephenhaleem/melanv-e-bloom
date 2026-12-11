@@ -15,6 +15,7 @@ import {
   type ShopifyProduct,
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
+import { isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/shop/$slug")({
   loader: async ({ params }) => {
@@ -29,13 +30,13 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.product.title} — MELANVÉE` },
-          { name: "description", content: loaderData.product.description },
-          { property: "og:title", content: `${loaderData.product.title} — MELANVÉE` },
-          { property: "og:description", content: loaderData.product.description },
+          { title: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} — MELANVÉE` },
+          { name: "description", content: isHotTools(loaderData.product) ? "MELANVÉE Hot Tools are coming soon." : loaderData.product.description },
+          { property: "og:title", content: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} — MELANVÉE` },
+          { property: "og:description", content: isHotTools(loaderData.product) ? "MELANVÉE Hot Tools are coming soon." : loaderData.product.description },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
-          ...(getProductImage(loaderData.product).startsWith("https://") ? [
+          ...(!isHotTools(loaderData.product) && getProductImage(loaderData.product).startsWith("https://") ? [
             { property: "og:image", content: getProductImage(loaderData.product) },
             { name: "twitter:image", content: getProductImage(loaderData.product) },
           ] : []),
@@ -54,6 +55,12 @@ export const Route = createFileRoute("/shop/$slug")({
 });
 
 function ProductPage() {
+  const { product } = Route.useLoaderData();
+  if (isHotTools(product)) return <SiteLayout><section className="container-luxe py-16 md:py-24"><p className="eyebrow">Coming soon</p><h1 className="mt-4 font-display text-4xl text-burgundy md:text-5xl">Hot Tools</h1><p className="mt-5 text-muted-foreground">Coming soon.</p><Link to="/shop" className="mt-8 inline-block border-b border-burgundy pb-1 text-sm text-burgundy">Shop textured hair</Link></section></SiteLayout>;
+  return <AvailableProductPage />;
+}
+
+function AvailableProductPage() {
   const { text } = useSiteContent();
   const { product, related }: { product: ShopifyProduct; related: ShopifyProduct[] } =
     Route.useLoaderData();
@@ -304,7 +311,7 @@ function ProductPage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-            {related.map((p) => (
+            {visibleCatalog(related).map((p) => (
               <Link key={p.handle} to="/shop/$slug" params={{ slug: p.handle }} className="group">
                 <div className="aspect-[4/5] bg-sand overflow-hidden">
                   <img

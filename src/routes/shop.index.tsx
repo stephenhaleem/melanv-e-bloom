@@ -13,6 +13,7 @@ import {
   type ShopifyProduct,
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
+import { isBackToWork, isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: z.object({ view: z.enum(["style", "texture"]).optional().default("style"), group: z.string().optional() }),
@@ -39,9 +40,24 @@ export const Route = createFileRoute("/shop/")({
 function ShopPage() {
   const { text } = useSiteContent();
   const loadedCollections: ShopifyCollectionWithProducts[] = Route.useLoaderData();
-  const collections = loadedCollections.filter((collection) => collection.products.length > 0);
+  const collections = loadedCollections
+    .filter((collection) => !isBackToWork(`${collection.title} ${collection.handle}`))
+    .map((collection) => ({ ...collection, products: isHotTools(collection) ? [] : visibleCatalog(collection.products) }))
+    .filter((collection) => collection.products.length > 0 || isHotTools(collection));
+  if (!collections.some((collection) => isHotTools(collection))) {
+    collections.push({ id: "hot-tools", handle: "hot-tools", title: "Hot Tools", description: "", products: [] });
+  }
   const { view, group } = Route.useSearch();
   const navigate = Route.useNavigate();
+  function changeView(search: { view: "style" | "texture"; group?: string }) {
+    if (document.documentElement.lang !== "en") {
+      const params = new URLSearchParams({ view: search.view });
+      if (search.group) params.set("group", search.group);
+      location.assign(`/shop?${params.toString()}`);
+      return;
+    }
+    void navigate({ search });
+  }
   const products = Array.from(
     new Map(
       collections.flatMap((collection) => collection.products).map((p) => [p.id, p]),
@@ -55,7 +71,6 @@ function ShopPage() {
     ? [...baseGroups, { id: "clip-ins", handle: "clip-ins", title: "Clip-Ins", description: "Textured clip-in pieces for a seamless switch-up.", products: [] }]
     : baseGroups;
   const visibleGroups = group ? groups.filter((item) => item.handle === group || item.title === group) : groups;
-  const spotlight = products.filter((product) => /zuri|lielle|isi bouncy/i.test(product.title)).slice(0, 3);
 
   return (
     <SiteLayout>
@@ -77,66 +92,17 @@ function ShopPage() {
         <div className="container-luxe mt-9 flex justify-center gap-6" role="tablist" aria-label="Shop by">
           {(["style", "texture"] as const).map((mode) => (
             <Button key={mode} variant="ghost" role="tab" aria-selected={view === mode}
-              onClick={() => navigate({ search: { view: mode } })}
+              onClick={() => changeView({ view: mode })}
               className={`rounded-none border-b-2 px-2 text-sm ${view === mode ? "border-burgundy text-burgundy" : "border-transparent text-muted-foreground"}`}>
               Shop by {mode === "style" ? "Style" : "Texture"}
             </Button>
           ))}
         </div>
         <div className="container-luxe mt-6 flex flex-wrap justify-center gap-2">
-          <Button variant={!group ? "default" : "ghost"} className="rounded-none text-xs" onClick={() => navigate({ search: { view } })}>All {view === "style" ? "styles" : "textures"}</Button>
-          {groups.map((item) => <Button key={item.handle} variant={group === item.handle || group === item.title ? "default" : "ghost"} className="rounded-none text-xs" onClick={() => navigate({ search: { view, group: item.handle } })}>{item.title}</Button>)}
+          <Button variant={!group ? "default" : "ghost"} className="rounded-none text-xs" onClick={() => changeView({ view })}>All {view === "style" ? "styles" : "textures"}</Button>
+          {groups.map((item) => <Button key={item.handle} variant={group === item.handle || group === item.title ? "default" : "ghost"} className="rounded-none text-xs" onClick={() => changeView({ view, group: item.handle })}>{item.title}</Button>)}
         </div>
       </section>
-
-      {/* SPOTLIGHT — Back to Work */}
-      {!group && view === "style" && spotlight.length > 0 && <section className="bg-cocoa text-cream">
-        <div className="container-luxe py-16 md:py-24 grid md:grid-cols-12 gap-10 items-center">
-          <div className="md:col-span-5 space-y-6">
-            <div className="eyebrow text-blush">
-              {text("shop.spotlight.eyebrow", "The new collection")}
-            </div>
-            <h2 className="font-serif text-4xl md:text-5xl text-balance leading-[1.05]">
-              {text("home.shop-spotlight.title", "The Back to Work Edit.")}
-            </h2>
-            <p className="text-cream/75 max-w-md">
-              {text(
-                "home.shop-spotlight.description",
-                "Sleek, structured, quietly powerful. Three new textures built for boardrooms, school runs and the in-between.",
-              )}
-            </p>
-            <div className="flex flex-col gap-2 text-sm">
-              {spotlight.map((p) => (
-                <Link
-                  key={p.handle}
-                  to="/shop/$slug"
-                  params={{ slug: p.handle }}
-                  className="flex items-center justify-between border-b border-cream/15 pb-2 hover:text-blush transition"
-                >
-                  <span className="font-serif text-cream text-lg">{p.title}</span>
-                  <Price gbp={getStartingPrice(p)} className="text-blush" />
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="md:col-span-7 grid grid-cols-3 gap-3">
-            {spotlight.map((p, idx) => (
-              <Link
-                key={p.handle}
-                to="/shop/$slug"
-                params={{ slug: p.handle }}
-                className={`overflow-hidden block ${idx === 0 ? "col-span-2 row-span-2 aspect-square" : "aspect-[3/4]"}`}
-              >
-                <img
-                  src={getProductImage(p)}
-                  alt={p.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-[1500ms]"
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>}
 
       {/* SEGMENTS */}
       {visibleGroups.map((collection, idx) => {
@@ -153,12 +119,12 @@ function ShopPage() {
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14 border-b border-border pb-6">
                 <div className="space-y-2 max-w-xl">
                   <div className="eyebrow">
-                    No.0{idx + 1} · {items.length} {items.length === 1 ? "piece" : "pieces"}
+                    {isHotTools(collection) ? "Coming soon" : <>No.0{idx + 1} · {items.length} {items.length === 1 ? "piece" : "pieces"}</>}
                   </div>
                   <h2 className="font-serif text-4xl md:text-5xl text-espresso leading-[1.05]">
                     {collection.title}.
                   </h2>
-                  {collection.description && (
+                  {collection.description && !isHotTools(collection) && (
                     <p className="text-muted-foreground text-sm md:text-base">
                       {collection.description}
                     </p>
@@ -166,7 +132,7 @@ function ShopPage() {
                 </div>
               </div>
 
-              {items.length === 0 && <p className="text-muted-foreground">New pieces arriving soon.</p>}
+               {items.length === 0 && <p className="text-muted-foreground">{isHotTools(collection) ? "Coming soon." : "New pieces arriving soon."}</p>}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
                 {items.map((p) => (
                   <ProductCard key={p.handle} product={p} />

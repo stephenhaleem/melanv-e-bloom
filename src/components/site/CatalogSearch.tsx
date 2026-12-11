@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { getProducts, getProductImage, getStartingPrice, type ShopifyProduct } from "@/lib/shopify";
 import { Price } from "@/lib/currency";
 import { searchCatalog } from "@/lib/catalog-search";
+import { visibleCatalog } from "@/lib/storefront-presentation";
 
 export function CatalogSearch() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export function CatalogSearch() {
       .catch(() => { if (!cancelled) setError(true); });
     return () => { cancelled = true; };
   }, [open, products, attempt]);
-  const matches = searchCatalog(products ?? [], query);
+  const matches = searchCatalog(visibleCatalog(products ?? []), query);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <Button variant="ghost" size="icon" aria-label="Search products" title="Search products" onClick={() => setOpen(true)} className="text-burgundy">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"],
@@ -27,6 +28,7 @@ function setCookie(lang: string) {
 }
 
 async function translatorSelect(): Promise<HTMLSelectElement> {
+  let failed = false;
   const initialize = () => {
     const TranslateElement = window.google?.translate?.TranslateElement;
     if (TranslateElement && !document.querySelector(".goog-te-combo")) {
@@ -40,11 +42,13 @@ async function translatorSelect(): Promise<HTMLSelectElement> {
     script.id = "gt-script";
     script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
     script.async = true;
-    script.onerror = () => script.remove();
+    script.onerror = () => { failed = true; script.remove(); };
     document.body.appendChild(script);
   }
-  const deadline = Date.now() + 12000;
+  const deadline = Date.now() + 20000;
   while (Date.now() < deadline) {
+    if (failed) throw new Error("Translation unavailable");
+    initialize();
     const select = document.querySelector<HTMLSelectElement>(".goog-te-combo");
     if (select?.options.length) return select;
     await new Promise((resolve) => window.setTimeout(resolve, 100));
@@ -60,11 +64,14 @@ export function LanguageSwitcher() {
 
   async function changeLanguage(next: string) {
     setError("");
-    if (next === "en") {
-      setCookie("en");
-      location.reload();
-      return;
-    }
+    setCookie(next);
+    try { localStorage.setItem("melanvee-language", next); } catch { /* Cookies remain the fallback. */ }
+    // Start from an untouched document; Google's text replacement must not compete
+    // with React updates from the previous language.
+    location.reload();
+  }
+
+  async function applyLanguage(next: string) {
     setBusy(true);
     try {
       const select = await translatorSelect();
@@ -72,10 +79,14 @@ export function LanguageSwitcher() {
       setCookie(next);
       select.value = next;
       select.dispatchEvent(new Event("change", { bubbles: true }));
-      setLang(next);
+      const deadline = Date.now() + 20000;
+      while (!document.documentElement.matches(".translated-ltr, .translated-rtl")) {
+        if (Date.now() >= deadline) throw new Error("Translation did not apply");
+        await new Promise((resolve) => window.setTimeout(resolve, 100));
+      }
       document.documentElement.lang = next;
     } catch {
-      setError("Translation couldn’t load. Please try again or allow Google Translate in your browser.");
+      setError("Google Translate couldn’t load. Allow it in your browser or choose English, then try again.");
     } finally {
       setBusy(false);
     }
@@ -83,19 +94,37 @@ export function LanguageSwitcher() {
 
   useEffect(() => {
     const m = document.cookie.match(/googtrans=\/en\/([^;]+)/);
-    const saved = m?.[1];
-    if (saved && LANGUAGES.some(([code]) => code === saved)) {
-      void changeLanguage(saved);
+    let saved = m?.[1] ?? "en";
+    try { saved = localStorage.getItem("melanvee-language") ?? saved; } catch { /* Use the cookie. */ }
+    if (LANGUAGES.some(([code]) => code === saved)) {
+      setLang(saved);
+      if (saved !== "en") {
+        setCookie(saved);
+        void applyLanguage(saved);
+      }
     }
+    // A fresh document on each destination keeps translated text out of React's
+    // reconciliation and reapplies the saved language on every page.
+    const navigateTranslated = (event: MouseEvent) => {
+      if (saved === "en" || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!(target instanceof HTMLAnchorElement) || target.target || target.hasAttribute("download")) return;
+      const url = new URL(target.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      location.assign(url.href);
+    };
+    document.addEventListener("click", navigateTranslated, true);
+    return () => document.removeEventListener("click", navigateTranslated, true);
   }, []);
 
   return (
     <div className="notranslate max-w-64" translate="no">
-      <div id="gt-holder" className="hidden" />
+      <div id="gt-holder" className="sr-only" aria-hidden="true" />
       <select
         aria-label="Change language"
         value={lang}
-        disabled={busy}
         aria-busy={busy}
         aria-describedby={busy || error ? "language-status" : undefined}
         onChange={(e) => { void changeLanguage(e.target.value); }}
@@ -103,7 +132,8 @@ export function LanguageSwitcher() {
       >
         {LANGUAGES.map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
       </select>
-      {(busy || error) && <p id="language-status" role="status" className="mt-2 text-xs leading-relaxed text-espresso">{busy ? "Changing language…" : error}</p>}
+      {(busy || error) && <p id="language-status" role="status" className="mt-2 text-xs leading-relaxed text-espresso"><span>{busy ? "Changing language…" : error}</span></p>}
+      {error && <Button variant="link" className="h-auto px-0 py-2 text-xs" onClick={() => { setError(""); void applyLanguage(lang); }}>Try again</Button>}
     </div>
   );
 }
