@@ -27,7 +27,7 @@ export type Product = {
   tag: string | null;
   segment: Segment;
   drop: Drop;
-  /** Hair products: true (14–26"). Tools: false. */
+  /** Hair products: true (14 to 26"). Tools: false. */
   hasLengths: boolean;
   /** Short editorial description for PDP. */
   blurb: string;
@@ -36,7 +36,7 @@ export type Product = {
 export const LENGTHS = [14, 16, 18, 20, 22, 24, 26] as const;
 
 export const PRODUCTS: Product[] = [
-  // Back to Work — Autumn launch
+  // Back to Work, Autumn launch
   {
     slug: "zuri-kinky-straight",
     name: "Zuri Kinky Straight",
@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
     drop: "Back to Work",
     hasLengths: true,
     blurb:
-      "Layered, bouncy, lifted at the root. A signature silhouette for autumn — body without effort.",
+      "Layered, bouncy, lifted at the root. A signature silhouette for autumn, body without effort.",
   },
 
   // Signature
@@ -121,7 +121,7 @@ export const PRODUCTS: Product[] = [
     drop: "Signature",
     hasLengths: true,
     blurb:
-      "A layered bouncy blowout — the everyday hero. Soft volume, weightless feel, full glam in minutes.",
+      "A layered bouncy blowout, the everyday hero. Soft volume, weightless feel, full glam in minutes.",
   },
 
   // Summer Edit
@@ -151,7 +151,7 @@ export const PRODUCTS: Product[] = [
     drop: "Summer Edit",
     hasLengths: true,
     blurb:
-      "The chop, refined. A layered bob with sharp lines and soft movement — editorial without effort.",
+      "The chop, refined. A layered bob with sharp lines and soft movement, editorial without effort.",
   },
   {
     slug: "summer-water-wave",
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     drop: "Summer Edit",
     hasLengths: true,
     blurb:
-      "Loose, fluid water wave on a U-part. Wet-set or air-dry — both look unreal.",
+      "Loose, fluid water wave on a U-part. Wet-set or air-dry, both look unreal.",
   },
 
   // Crochet
@@ -239,7 +239,7 @@ export const PRODUCTS: Product[] = [
     drop: "Tools",
     hasLengths: false,
     blurb:
-      "One tool, two finishes. Silk-press or soft curl — flip the switch, change the look.",
+      "One tool, two finishes. Silk-press or soft curl, flip the switch, change the look.",
   },
   {
     slug: "automatic-curler",
@@ -280,7 +280,7 @@ export const SEGMENT_COPY: Record<Segment, { tagline: string; description: strin
   },
   "Layered Wigs": {
     tagline: "Sculpted shape, soft movement",
-    description: "Hand-cut layers for body, lift and silhouette — full wigs that look like a salon blowout.",
+    description: "Hand-cut layers for body, lift and silhouette, full wigs that look like a salon blowout.",
   },
   "Hot Tools": {
     tagline: "Salon-grade heat, kind to texture",

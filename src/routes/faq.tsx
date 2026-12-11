@@ -8,11 +8,11 @@ import { useState } from "react";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ — MELANVÉE" },
+      { title: "FAQ | MELANVÉE" },
       {
         name: "description",
         content:
-          "Shipping, care, returns, payment plans and texture matching — every answer the Melanvée community asks.",
+          "Shipping, care, returns, payment plans and texture matching, every answer the Melanvée community asks.",
       },
       { property: "og:title", content: "Melanvée FAQ" },
       {
@@ -33,10 +33,10 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
       ["Do you ship worldwide?", "Yes, we ship to the UK, USA, Canada, Europe and most of the rest of the world."],
       ["Can I change my delivery address after ordering?", "Email customercare@melanvee.com as soon as possible. If your order hasn't shipped yet, we'll update it."],
       ["My parcel is late. What should I do?", "Check your tracking link first. If it hasn't moved for a few days, email us with your order number and we'll chase it."],
-      ["How quickly will my order ship?", "All orders ship within 1–3 business days."],
+      ["How quickly will my order ship?", "All orders ship within 1 to 3 business days."],
       [
         "How long does delivery take?",
-        "After dispatch: UK 3–5 business days · USA & Canada 2–6 business days · Europe 3–7 business days · Rest of the world 3–8 business days.",
+        "After dispatch: UK 3 to 5 business days · USA & Canada 2 to 6 business days · Europe 3 to 7 business days · Rest of the world 3 to 8 business days.",
       ],
       ["Is shipping free?", "Complimentary shipping on all orders over £100."],
       [
@@ -76,7 +76,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
   {
     title: "Hair Care",
     items: [
-      ["How often should I wash my hair?", "Every 1–2 weeks with regular wear, or when you notice product build-up."],
+      ["How often should I wash my hair?", "Every 1 to 2 weeks with regular wear, or when you notice product build-up."],
       ["How do I store it?", "Detangled, dry and loosely in its bag or on a stand, away from direct heat and sunlight."],
       ["Will it tangle or shed?", "A little natural shedding is normal. Keep it moisturised and detangle gently to keep it at its best."],
       [
@@ -101,7 +101,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
     title: "Returns & Exchanges",
     items: [
       ["My order arrived damaged or wrong. What now?", "Email customercare@melanvee.com within 48 hours with photos and your order number and we'll put it right at no cost to you."],
-      ["How long do refunds take?", "Once your return passes inspection, refunds are issued to your original payment method, usually within 5–10 business days."],
+      ["How long do refunds take?", "Once your return passes inspection, refunds are issued to your original payment method, usually within 5 to 10 business days."],
       [
         "Can I return my order?",
         "Returns are accepted within 7 days of delivery on unopened, unworn pieces in original packaging.",
@@ -127,7 +127,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
       ["Is my payment secure?", "Yes. Payments are processed through a secure, encrypted checkout."],
       [
         "Can I pay in instalments?",
-        "Yes — Klarna and Clearpay are available at checkout.",
+        "Yes, Klarna and Clearpay are available at checkout.",
       ],
       [
         "Can I shop in my currency?",

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { storefrontCopy } from "./storefront-copy";
 import { signMediaUrls } from "./media.functions";
 import homeHero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import founderPortrait from "@/assets/founder.jpg";
@@ -21,7 +22,7 @@ export const SITE_COPY_FIELDS = {
     page: "Home",
     label: "Hero paragraph",
     value:
-      "Textured wigs and protective styles, crafted with quiet luxury in mind — designed for the woman who values her time as much as her aesthetic.",
+      "Textured wigs and protective styles, crafted with quiet luxury in mind, designed for the woman who values her time as much as her aesthetic.",
   },
   "home.collections.eyebrow": { page: "Home", label: "Collections eyebrow", value: "Edits" },
   "home.collections.title": {
@@ -56,7 +57,7 @@ export const SITE_COPY_FIELDS = {
   "home.value.3.description": {
     page: "Home",
     label: "Value 3 paragraph",
-    value: "Simple constructions — U/V part, half wig, crochet and bundles — easy to learn and wear.",
+    value: "Simple constructions, U/V part, half wig, crochet and bundles, easy to learn and wear.",
   },
   "home.value.4.title": { page: "Home", label: "Value 4 heading", value: "Protective styling" },
   "home.value.4.description": {
@@ -68,7 +69,7 @@ export const SITE_COPY_FIELDS = {
   "home.value.5.description": {
     page: "Home",
     label: "Value 5 paragraph",
-    value: "Wear it curly, stretched or straightened — style it your way, week to week.",
+    value: "Wear it curly, stretched or straightened, style it your way, week to week.",
   },
   "home.value.6.title": { page: "Home", label: "Value 6 heading", value: "Made with care" },
   "home.value.6.description": {
@@ -107,7 +108,7 @@ export const SITE_COPY_FIELDS = {
   "home.before-after.description": {
     page: "Home",
     label: "Customer installs paragraph",
-    value: "Customer transformations — unedited, unfiltered, on real schedules.",
+    value: "Customer transformations, unedited, unfiltered, on real schedules.",
   },
   "home.community.eyebrow": { page: "Home", label: "Community eyebrow", value: "#MelanveeMuse" },
   "home.community.title": {
@@ -172,7 +173,7 @@ export const SITE_COPY_FIELDS = {
   "home.how-it-works.step1.description": {
     page: "Home",
     label: "Step 1 paragraph",
-    value: "Match her natural pattern or try something new — coily, curly, wavy, sleek.",
+    value: "Match her natural pattern or try something new, coily, curly, wavy, sleek.",
   },
   "home.how-it-works.step2.title": {
     page: "Home",
@@ -205,7 +206,7 @@ export const SITE_COPY_FIELDS = {
   "home.faq.description": {
     page: "Home",
     label: "FAQ paragraph",
-    value: "Can't find what you need? Reach our concierge — we usually reply within an hour.",
+    value: "Can't find what you need? Reach our concierge, we usually reply within an hour.",
   },
   "home.faq.q1": {
     page: "Home",
@@ -216,7 +217,7 @@ export const SITE_COPY_FIELDS = {
     page: "Home",
     label: "Homepage FAQ 1 answer",
     value:
-      "UK orders arrive in 2–4 business days. International in 5–10. Express options at checkout.",
+      "UK orders arrive in 2 to 4 business days. International in 5 to 10. Express options at checkout.",
   },
   "home.faq.q2": {
     page: "Home",
@@ -268,7 +269,7 @@ export const SITE_COPY_FIELDS = {
   "home.faq.a6": {
     page: "Home",
     label: "Homepage FAQ 6 answer",
-    value: "We offer free texture matching with our concierge — message us on WhatsApp.",
+    value: "We offer free texture matching with our concierge, message us on WhatsApp.",
   },
   "home.newsletter.title": {
     page: "Home",
@@ -302,7 +303,7 @@ export const SITE_COPY_FIELDS = {
     page: "About",
     label: "Founder letter paragraph 1",
     value:
-      "I started Melanvée because I was tired. Tired of bulky installs. Tired of unrealistic hairlines. Tired of pretending heavy meant luxury. I wanted something that felt like my own hair — only easier.",
+      "I started Melanvée because I was tired. Tired of bulky installs. Tired of unrealistic hairlines. Tired of pretending heavy meant luxury. I wanted something that felt like my own hair, only easier.",
   },
   "about.founder.paragraph2": {
     page: "About",
@@ -365,7 +366,7 @@ export const SITE_COPY_FIELDS = {
     page: "FAQ",
     label: "FAQ shipping answer 1",
     value:
-      "Orders are processed within 1–2 business days. Pre-orders ship as stated on the product page.",
+      "Orders are processed within 1 to 2 business days. Pre-orders ship as stated on the product page.",
   },
   "faq.group.1.q2": {
     page: "FAQ",
@@ -375,7 +376,7 @@ export const SITE_COPY_FIELDS = {
   "faq.group.1.a2": {
     page: "FAQ",
     label: "FAQ shipping answer 2",
-    value: "Yes — we ship to 42+ countries, fully tracked and duty-clear where possible.",
+    value: "Yes, we ship to 42+ countries, fully tracked and duty-clear where possible.",
   },
   "faq.group.1.q3": {
     page: "FAQ",
@@ -385,7 +386,7 @@ export const SITE_COPY_FIELDS = {
   "faq.group.1.a3": {
     page: "FAQ",
     label: "FAQ shipping answer 3",
-    value: "UK: 2–4 business days. EU: 4–7. North America: 5–8. Rest of world: 7–10.",
+    value: "UK: 2 to 4 business days. EU: 4 to 7. North America: 5 to 8. Rest of world: 7 to 10.",
   },
   "faq.group.1.q4": { page: "FAQ", label: "FAQ shipping question 4", value: "Is shipping free?" },
   "faq.group.1.a4": {
@@ -408,7 +409,7 @@ export const SITE_COPY_FIELDS = {
   "faq.group.2.a2": {
     page: "FAQ",
     label: "FAQ hair care answer 2",
-    value: "Yes — we recommend 150°C max with heat protectant. All units are heat-friendly.",
+    value: "Yes, we recommend 150°C max with heat protectant. All units are heat-friendly.",
   },
   "faq.group.2.q3": {
     page: "FAQ",
@@ -428,7 +429,7 @@ export const SITE_COPY_FIELDS = {
   "faq.group.2.a4": {
     page: "FAQ",
     label: "FAQ hair care answer 4",
-    value: "With proper care, 12–24 months of regular wear.",
+    value: "With proper care, 12 to 24 months of regular wear.",
   },
   "faq.group.3.title": { page: "FAQ", label: "FAQ group 3 heading", value: "Returns & Exchanges" },
   "faq.group.3.q1": {
@@ -450,7 +451,7 @@ export const SITE_COPY_FIELDS = {
   "faq.group.3.a2": {
     page: "FAQ",
     label: "FAQ exchanges answer",
-    value: "Yes — within 14 days, subject to availability. Concierge will arrange.",
+    value: "Yes, within 14 days, subject to availability. Concierge will arrange.",
   },
   "faq.group.4.title": { page: "FAQ", label: "FAQ group 4 heading", value: "Payment & Plans" },
   "faq.group.4.q1": {
@@ -471,13 +472,13 @@ export const SITE_COPY_FIELDS = {
   "faq.group.4.a2": {
     page: "FAQ",
     label: "FAQ payment plans answer",
-    value: "Yes — Klarna and Clearpay are available at checkout in supported regions.",
+    value: "Yes, Klarna and Clearpay are available at checkout in supported regions.",
   },
   "faq.group.5.title": { page: "FAQ", label: "FAQ group 5 heading", value: "Texture & Beginners" },
   "faq.group.5.q1": {
     page: "FAQ",
     label: "FAQ texture question",
-    value: "I'm a beginner — which wig should I start with?",
+    value: "I'm a beginner, which wig should I start with?",
   },
   "faq.group.5.a1": {
     page: "FAQ",
@@ -609,7 +610,7 @@ export const SITE_COPY_FIELDS = {
     page: "Contact",
     label: "Contact paragraph",
     value:
-      "Texture matching, install help, returns, or just hello — our concierge replies within the hour, Mon–Sat.",
+      "Texture matching, install help, returns, or just hello, our concierge replies within the hour, Mon to Sat.",
   },
   "contact.matching.eyebrow": {
     page: "Contact",
@@ -625,13 +626,13 @@ export const SITE_COPY_FIELDS = {
     page: "Contact",
     label: "Texture matching paragraph",
     value:
-      "Send us a clear photo of your natural hair — we'll recommend the closest match from the house, free of charge.",
+      "Send us a clear photo of your natural hair, we'll recommend the closest match from the house, free of charge.",
   },
   "contact.form.title": { page: "Contact", label: "Contact form heading", value: "Send a note" },
   "contact.reply-time": {
     page: "Contact",
     label: "Contact reply time",
-    value: "Within 1 hour · Mon–Sat 9–6 GMT",
+    value: "Within 1 hour · Mon to Sat 9 to 6 GMT",
   },
   "contact.success": {
     page: "Contact",
@@ -657,7 +658,7 @@ export const SITE_COPY_FIELDS = {
     page: "Collaborations",
     label: "Partnerships paragraph",
     value:
-      "Creators, hair stylists, salons and complementary brands — we partner with people who share our taste for softness, realism and intention. Tell us about you.",
+      "Creators, hair stylists, salons and complementary brands, we partner with people who share our taste for softness, realism and intention. Tell us about you.",
   },
   "collab.form.title": {
     page: "Collaborations",
@@ -668,13 +669,13 @@ export const SITE_COPY_FIELDS = {
   "collab.success.title": {
     page: "Collaborations",
     label: "Success heading",
-    value: "Thank you — we'll be in touch.",
+    value: "Thank you, we'll be in touch.",
   },
   "collab.success.description": {
     page: "Collaborations",
     label: "Success paragraph",
     value:
-      "Our partnerships team reviews every application personally. Expect a reply within 5–7 business days.",
+      "Our partnerships team reviews every application personally. Expect a reply within 5 to 7 business days.",
   },
   "policies.eyebrow": { page: "Policies", label: "Policies eyebrow", value: "The details" },
   "policies.title": { page: "Policies", label: "Policies heading", value: "Policies" },
@@ -874,7 +875,7 @@ export const SITE_COPY_FIELDS = {
     value: "More from the collection",
   },
   "product.related.link": { page: "Shop", label: "Related products link", value: "View all" },
-  "about.founder.signature": { page: "About", label: "Founder sign-off", value: "— Vée, founder" },
+  "about.founder.signature": { page: "About", label: "Founder sign-off", value: "Vée, founder" },
   "faq.concierge.link": {
     page: "FAQ",
     label: "Concierge link label",
@@ -883,13 +884,11 @@ export const SITE_COPY_FIELDS = {
   "footer.shop.title": { page: "Footer", label: "Shop links heading", value: "Shop" },
   "footer.shop.1": { page: "Footer", label: "Shop link 1", value: "Back to Work" },
   "footer.shop.2": { page: "Footer", label: "Shop link 2", value: "Signature Wigs" },
-  "footer.shop.3": { page: "Footer", label: "Shop link 3", value: "Summer Edit" },
   "footer.shop.4": { page: "Footer", label: "Shop link 4", value: "Crochet" },
   "footer.shop.5": { page: "Footer", label: "Shop link 5", value: "Hot Tools" },
   "footer.care.title": { page: "Footer", label: "Care links heading", value: "Care" },
   "footer.care.1": { page: "Footer", label: "Care link 1", value: "Hair Care Guide" },
   "footer.care.2": { page: "Footer", label: "Care link 2", value: "FAQ" },
-  "footer.care.3": { page: "Footer", label: "Care link 3", value: "Track Order" },
   "footer.care.4": { page: "Footer", label: "Care link 4", value: "Shipping Policy" },
   "footer.care.5": { page: "Footer", label: "Care link 5", value: "Returns Policy" },
   "footer.care.6": { page: "Footer", label: "Care link 6", value: "Exchange Policy" },
@@ -1019,7 +1018,7 @@ export function SiteContentProvider({ children }: { children: ReactNode }) {
   const value = useMemo<SiteContentValue>(
     () => ({
       values,
-      text: (key, fallback = "") => values[key] ?? fallback,
+      text: (key, fallback = "") => storefrontCopy(values[key] ?? fallback),
       image: (key, fallback) => values[key] || fallback,
       refresh,
     }),

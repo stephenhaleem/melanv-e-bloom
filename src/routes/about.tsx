@@ -8,13 +8,13 @@ import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Our Story — MELANVÉE" },
+      { title: "Our Story | MELANVÉE" },
       {
         name: "description",
         content:
-          "The story behind Melanvée — textured hair made so women of colour can wear their own textures, beautifully blended.",
+          "The story behind Melanvée, textured hair made so women of colour can wear their own textures, beautifully blended.",
       },
-      { property: "og:title", content: "Our Story — MELANVÉE" },
+      { property: "og:title", content: "Our Story | MELANVÉE" },
       {
         property: "og:description",
         content: "Why Becca started Melanvée: textured hair that looks like the hair we grow.",
@@ -57,8 +57,8 @@ function AboutPage() {
           <h2 className="max-w-xl font-display text-4xl leading-tight text-burgundy md:text-5xl">It all started with <em className="font-serif">women like you</em></h2>
           <div className="space-y-5 text-foreground/80 leading-[1.8]">
             <p>As more women began embracing their natural hair, one thing became clear to me: we wanted choices that celebrated our texture, not styles that made us feel we had to hide it. Our curls and kinks deserved to be seen as beautiful, just as they are.</p>
-            <p>I wanted to create a way for women to explore protective styles without feeling they had to straighten or chemically change their own hair to fit in. I imagined a collection that reflected the textures we recognise in ourselves — hair that would celebrate, not conceal, our unique beauty.</p>
-            <p>That is the intention behind MELANVÉE. U/V part wigs and half wigs that blend with your own leave-out, alongside crochet hair and bundles that give you different ways to wear the textures you love. A change in length, a different shape, a new mood — while still looking and feeling like you.</p>
+            <p>I wanted to create a way for women to explore protective styles without feeling they had to straighten or chemically change their own hair to fit in. I imagined a collection that reflected the textures we recognise in ourselves, hair that would celebrate, not conceal, our unique beauty.</p>
+            <p>That is the intention behind MELANVÉE. U/V part wigs and half wigs that blend with your own leave-out, alongside crochet hair and bundles that give you different ways to wear the textures you love. A change in length, a different shape, a new mood, while still looking and feeling like you.</p>
             <p>Being natural does not mean being one thing. You can love your own hair and still want to change your look. You can choose a protective style and still want your texture to show. MELANVÉE is here to make room for all of that expression.</p>
             <p className="border-l-2 border-burgundy py-2 pl-5 font-serif text-2xl text-burgundy md:text-3xl"><strong className="block font-semibold leading-snug">Through all that we do as a brand,<br />our promise is to always champion<br />the boundless beauty in that expression.</strong></p>
             <p>Thank you for being part of this story. I hope every piece you wear gives you the freedom to feel more like yourself.</p>

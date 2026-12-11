@@ -35,15 +35,15 @@ export const Route = createFileRoute("/textures")({
   loader: async () => ({ products: await getProducts(50) }),
   head: () => ({
     meta: [
-      { title: "Shop by Texture — MELANVÉE" },
+      { title: "Shop by Texture | MELANVÉE" },
       {
         name: "description",
         content: "Find your style by texture: curly, straight, bouncy and coily textured wigs.",
       },
-      { property: "og:title", content: "Shop by Texture — MELANVÉE" },
+      { property: "og:title", content: "Shop by Texture | MELANVÉE" },
       {
         property: "og:description",
-        content: "Curly, straight, bouncy or coily — find the Melanvée texture that matches yours.",
+        content: "Curly, straight, bouncy or coily, find the Melanvée texture that matches yours.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

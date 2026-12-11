@@ -46,17 +46,17 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "MELANVÉE — Made to feel like yours" },
+      { title: "MELANVÉE | Made to feel like yours" },
       {
         name: "description",
         content:
           "Textured U/V part wigs, half wigs, crochet hair and bundles made to blend with your natural hair.",
       },
-      { property: "og:title", content: "MELANVÉE — Made to feel like yours" },
+      { property: "og:title", content: "MELANVÉE | Made to feel like yours" },
       {
         property: "og:description",
         content:
-          "Textured hair made to blend with your own — U/V part wigs, half wigs, crochet and bundles.",
+          "Textured hair made to blend with your own, U/V part wigs, half wigs, crochet and bundles.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
@@ -113,7 +113,7 @@ function Hero() {
       <section className="bg-cream text-burgundy-deep">
         <div className="container-luxe grid gap-6 py-9 md:grid-cols-[1.25fr_0.75fr] md:items-end md:gap-16 md:py-12">
           <div>
-            <h1 className="sr-only">MELANVÉE — textured hair, considered differently</h1>
+            <h1 className="sr-only">MELANVÉE | textured hair, considered differently</h1>
             <p className="eyebrow mb-4">Textured hair, considered differently.</p>
             <h2 className="font-display text-4xl leading-[1.12] text-balance md:text-5xl">The texture you love.<br /><em className="font-serif">The freedom to wear it your way.</em></h2>
           </div>
@@ -209,11 +209,11 @@ function ValueProps() {
     },
     {
       t: text("home.value.3.title", "Beginner friendly"),
-      d: text("home.value.3.description", "Simple constructions — U/V part, half wig, crochet and bundles — easy to learn and wear."),
+      d: text("home.value.3.description", "Simple constructions, U/V part, half wig, crochet and bundles, easy to learn and wear."),
     },
     {
       t: text("home.value.5.title", "Freedom to switch"),
-      d: text("home.value.5.description", "Wear it curly, stretched or straightened — style it your way, week to week."),
+      d: text("home.value.5.description", "Wear it curly, stretched or straightened, style it your way, week to week."),
     },
     {
       t: text("home.value.6.title", "Made with care"),
@@ -467,13 +467,13 @@ function WhyMelanvee() {
             {text("home.why.title", "Hair that feels like you wrote it.")}
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed max-w-lg">
-            Growing up, she witnessed firsthand how hair could transform not just how a woman looked, but how she felt. The confidence that came with beautiful hair, the way it could light up a room. What started as a passion project has grown into Melanvée — a name trusted by thousands of women across the globe for premium, ethically sourced luxury hair.
+            Growing up, she witnessed firsthand how hair could transform not just how a woman looked, but how she felt. The confidence that came with beautiful hair, the way it could light up a room. What started as a passion project has grown into Melanvée, a name trusted by thousands of women across the globe for premium, ethically sourced luxury hair.
           </p>
           <ul className="space-y-3 text-cream/85">
             {[
-              "Realism — blended to disappear at the hairline",
-              "Softness — feather-light, breathable, comfortable for hours",
-              "Confidence — quiet luxury you wear, not perform",
+              "Realism, blended to disappear at the hairline",
+              "Softness, feather-light, breathable, comfortable for hours",
+              "Confidence, quiet luxury you wear, not perform",
             ].map((s) => (
               <li key={s} className="flex gap-3 text-sm">
                 <span className="text-blush">✦</span> {s}
@@ -551,7 +551,7 @@ function PerfectionPersonified({ product }: { product: ShopifyProduct | undefine
         <div className="eyebrow">Kimi Curl</div>
         <h2 className="font-serif text-5xl leading-[1.05] text-espresso md:text-6xl">Perfection personified.</h2>
         <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
-          Soft, defined curls that move like your own — the texture everyone asks about, and no one can tell apart.
+          Soft, defined curls that move like your own, the texture everyone asks about, and no one can tell apart.
         </p>
         <Button asChild className="h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light">
           <Link to="/shop/$slug" params={{ slug: product?.handle ?? "kimi-curl" }}>Check now <ArrowRight /></Link>
@@ -691,7 +691,7 @@ function HowItWorks() {
       text("home.how-it-works.step1.title", "Choose your texture"),
       text(
         "home.how-it-works.step1.description",
-        "Match her natural pattern or try something new — coily, curly, wavy, sleek.",
+        "Match her natural pattern or try something new, coily, curly, wavy, sleek.",
       ),
     ],
     [
@@ -763,7 +763,7 @@ function FAQSection() {
             {text("home.faq.title", "The things she always asks.")}
           </h2>
           <p className="text-muted-foreground text-sm">
-            Can't find what you need? Reach our customer care team — we usually reply within an hour.
+            Can't find what you need? Reach our customer care team, we usually reply within an hour.
           </p>
           <Link
             to="/contact"

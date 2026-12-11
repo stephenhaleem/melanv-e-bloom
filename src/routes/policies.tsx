@@ -15,12 +15,12 @@ import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/policies")({
   head: () => ({
     meta: [
-      { title: "Policies — MELANVÉE" },
+      { title: "Policies | MELANVÉE" },
       {
         name: "description",
         content: "MELANVÉE shipping, returns, exchanges, privacy and terms of service policies.",
       },
-      { property: "og:title", content: "Policies — MELANVÉE" },
+      { property: "og:title", content: "Policies | MELANVÉE" },
       { property: "og:description", content: "MELANVÉE shipping, returns, exchanges, privacy and terms of service policies." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -315,17 +315,17 @@ function PolicySection({
 }
 
 const SHIP_ZONES = [
-  { region: "United Kingdom", time: "3–5 business days" },
-  { region: "USA & Canada", time: "2–6 business days" },
-  { region: "Europe", time: "3–7 business days" },
-  { region: "Rest of the world", time: "3–8 business days" },
+  { region: "United Kingdom", time: "3 to 5 business days" },
+  { region: "USA & Canada", time: "2 to 6 business days" },
+  { region: "Europe", time: "3 to 7 business days" },
+  { region: "Rest of the world", time: "3 to 8 business days" },
 ];
 
 function ShippingPolicy() {
   return (
     <PolicyTable
       rows={[
-        { topic: "Processing", detail: "All orders ship within 1–3 business days." },
+        { topic: "Processing", detail: "All orders ship within 1 to 3 business days." },
         ...SHIP_ZONES.map((z) => ({ topic: z.region, detail: `${z.time} after dispatch.` })),
         { topic: "Complimentary shipping", detail: "Free shipping on all orders over £100." },
         { topic: "Tracking", detail: "Every order is tracked. You'll receive a tracking link by email once it ships." },

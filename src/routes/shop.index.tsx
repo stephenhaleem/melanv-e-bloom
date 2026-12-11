@@ -13,17 +13,17 @@ import {
   type ShopifyProduct,
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
-import { isBackToWork, isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
+import { isRetiredEdit, isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: z.object({ view: z.enum(["style", "texture"]).optional().default("style"), group: z.string().optional() }),
   loader: () => getCollectionsWithProducts(),
   head: () => ({
     meta: [
-      { title: "Shop — MELANVÉE" },
+      { title: "Shop | MELANVÉE" },
       {
         name: "description",
-        content: "Shop MELANVÉE — U/V Part Wigs, Half Wigs, Crochet, Layered Wigs and Hot Tools.",
+        content: "Shop MELANVÉE | U/V Part Wigs, Half Wigs, Crochet, Layered Wigs and Hot Tools.",
       },
       { property: "og:title", content: "Shop MELANVÉE" },
       { property: "og:type", content: "website" },
@@ -41,7 +41,7 @@ function ShopPage() {
   const { text } = useSiteContent();
   const loadedCollections: ShopifyCollectionWithProducts[] = Route.useLoaderData();
   const collections = loadedCollections
-    .filter((collection) => !isBackToWork(`${collection.title} ${collection.handle}`))
+    .filter((collection) => !isRetiredEdit(`${collection.title} ${collection.handle}`))
     .map((collection) => ({ ...collection, products: isHotTools(collection) ? [] : visibleCatalog(collection.products) }))
     .filter((collection) => collection.products.length > 0 || isHotTools(collection));
   if (!collections.some((collection) => isHotTools(collection))) {

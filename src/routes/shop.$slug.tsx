@@ -30,9 +30,9 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} — MELANVÉE` },
+          { title: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} | MELANVÉE` },
           { name: "description", content: isHotTools(loaderData.product) ? "MELANVÉE Hot Tools are coming soon." : loaderData.product.description },
-          { property: "og:title", content: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} — MELANVÉE` },
+          { property: "og:title", content: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} | MELANVÉE` },
           { property: "og:description", content: isHotTools(loaderData.product) ? "MELANVÉE Hot Tools are coming soon." : loaderData.product.description },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
@@ -42,9 +42,9 @@ export const Route = createFileRoute("/shop/$slug")({
           ] : []),
         ]
       : [
-          { title: "Product unavailable — MELANVÉE" },
+          { title: "Product unavailable | MELANVÉE" },
           { name: "description", content: "This MELANVÉE product is currently unavailable." },
-          { property: "og:title", content: "Product unavailable — MELANVÉE" },
+          { property: "og:title", content: "Product unavailable | MELANVÉE" },
           { property: "og:description", content: "This MELANVÉE product is currently unavailable." },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
@@ -62,8 +62,9 @@ function ProductPage() {
 
 function AvailableProductPage() {
   const { text } = useSiteContent();
-  const { product, related }: { product: ShopifyProduct; related: ShopifyProduct[] } =
+  const { product: loadedProduct, related }: { product: ShopifyProduct; related: ShopifyProduct[] } =
     Route.useLoaderData();
+  const product = visibleCatalog([loadedProduct])[0] ?? loadedProduct;
   const { add } = useCart();
   const firstVariant =
     product.variants.edges.find(({ node }) => node.availableForSale)?.node ??

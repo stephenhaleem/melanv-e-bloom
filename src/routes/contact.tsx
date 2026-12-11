@@ -7,17 +7,17 @@ import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — MELANVÉE" },
+      { title: "Contact | MELANVÉE" },
       {
         name: "description",
-        content: "Reach MELANVÉE. WhatsApp us, email us, or send a message — we read every one.",
+        content: "Reach MELANVÉE. WhatsApp us, email us, or send a message, we read every one.",
       },
       { property: "og:title", content: "Contact MELANVÉE" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
-        content: "Reach MELANVÉE. WhatsApp us, email us, or send a message — we read every one.",
+        content: "Reach MELANVÉE. WhatsApp us, email us, or send a message, we read every one.",
       },
     ],
   }),
@@ -61,7 +61,7 @@ function ContactPage() {
           <p className="text-muted-foreground text-lg">
             {text(
               "contact.description",
-              "Texture matching, install help, returns, or just hello — our concierge replies within the hour, Mon–Sat.",
+              "Texture matching, install help, returns, or just hello, our concierge replies within the hour, Mon to Sat.",
             )}
           </p>
         </div>
@@ -76,7 +76,7 @@ function ContactPage() {
               <ContactRow
                 icon={Clock}
                 title="Reply time"
-                value={text("contact.reply-time", "Within 1 hour · Mon–Sat 9–6 GMT")}
+                value={text("contact.reply-time", "Within 1 hour · Mon to Sat 9 to 6 GMT")}
               />
             </div>
             <div className="bg-cocoa text-cream p-8 space-y-3">
@@ -89,7 +89,7 @@ function ContactPage() {
               <p className="text-cream/80 text-sm">
                 {text(
                   "contact.matching.description",
-                  "Send us a clear photo of your natural hair — we'll recommend the closest match from the house, free of charge.",
+                  "Send us a clear photo of your natural hair, we'll recommend the closest match from the house, free of charge.",
                 )}
               </p>
               <a

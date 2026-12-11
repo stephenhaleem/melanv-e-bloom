@@ -7,11 +7,11 @@ import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/collab")({
   head: () => ({
     meta: [
-      { title: "Collab with MELANVÉE — Creator & Brand Partnerships" },
+      { title: "Collab with MELANVÉE | Creator & Brand Partnerships" },
       {
         name: "description",
         content:
-          "Apply to collaborate with Melanvée. Creators, stylists, brands and muses — we'd love to hear from you.",
+          "Apply to collaborate with Melanvée. Creators, stylists, brands and muses, we'd love to hear from you.",
       },
       { property: "og:title", content: "Collab with MELANVÉE" },
       { property: "og:type", content: "website" },
@@ -85,7 +85,7 @@ function CollabPage() {
           <p className="text-muted-foreground text-lg max-w-xl mx-auto">
             {text(
               "collab.description",
-              "Creators, hair stylists, salons and complementary brands — we partner with people who share our taste for softness, realism and intention. Tell us about you.",
+              "Creators, hair stylists, salons and complementary brands, we partner with people who share our taste for softness, realism and intention. Tell us about you.",
             )}
           </p>
         </div>
@@ -97,12 +97,12 @@ function CollabPage() {
             <div className="bg-cocoa text-cream p-12 text-center space-y-4">
               <div className="eyebrow text-blush">{text("collab.success.eyebrow", "Received")}</div>
               <h2 className="font-serif text-3xl">
-                {text("collab.success.title", "Thank you — we'll be in touch.")}
+                {text("collab.success.title", "Thank you, we'll be in touch.")}
               </h2>
               <p className="text-cream/80 text-sm">
                 {text(
                   "collab.success.description",
-                  "Our partnerships team reviews every application personally. Expect a reply within 5–7 business days.",
+                  "Our partnerships team reviews every application personally. Expect a reply within 5 to 7 business days.",
                 )}
               </p>
             </div>

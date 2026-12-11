@@ -5,7 +5,7 @@ const HAIR_POINTS: [string, string][] = [
   ["Blend", "Chosen to match natural textured hair, so it blends with your own leave-out."],
   ["Styling", "Can be worn as it comes, stretched, or straightened on low to medium heat with a heat protectant."],
   ["Care", "Co-wash with a sulphate-free conditioner, detangle gently from the ends up and air dry."],
-  ["Shipping", "Ships within 1–3 business days. Free shipping on orders over £100."],
+  ["Shipping", "Ships within 1 to 3 business days. Free shipping on orders over £100."],
   ["Order notes", "Need something specific? Add a note in your bag before checkout and we'll read it before we pack your order."],
 ];
 
@@ -31,7 +31,7 @@ const BY_TYPE: Record<string, (name: string) => Details> = {
     points: [
       ["Heat", "Adjustable temperature settings."],
       ["Use", "Suitable for natural hair and for styling your Melanvée pieces."],
-      ["Shipping", "Ships within 1–3 business days. Free shipping on orders over £100."],
+      ["Shipping", "Ships within 1 to 3 business days. Free shipping on orders over £100."],
       ["Order notes", "Add a note in your bag before checkout if you need anything specific."],
     ],
   }),

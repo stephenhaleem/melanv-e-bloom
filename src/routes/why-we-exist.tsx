@@ -8,9 +8,9 @@ import { useSiteContent } from "@/lib/site-content";
 export const Route = createFileRoute("/why-we-exist")({
   head: () => ({
     meta: [
-      { title: "Why We Exist — MELANVÉE" },
+      { title: "Why We Exist | MELANVÉE" },
       { name: "description", content: "Our purpose: textured hair that celebrates who you are, with the freedom to change your look without changing yourself." },
-      { property: "og:title", content: "Why We Exist — MELANVÉE" },
+      { property: "og:title", content: "Why We Exist | MELANVÉE" },
       { property: "og:description", content: "Your texture. Your expression. Discover the purpose behind MELANVÉE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,10 +45,10 @@ function MissionPage() {
         <div className="space-y-6">
           <p className="eyebrow">02 / The purpose</p>
           <div className="space-y-5 leading-[1.8] text-foreground/80">
-            <p>Our curls, coils and kinks are part of us. They can be familiar, expressive, unpredictable and beautiful — sometimes all at once. Choosing a different hairstyle should never mean leaving that part of yourself behind.</p>
+            <p>Our curls, coils and kinks are part of us. They can be familiar, expressive, unpredictable and beautiful, sometimes all at once. Choosing a different hairstyle should never mean leaving that part of yourself behind.</p>
             <p>MELANVÉE exists for women who want more choice in how they wear their hair. More length, a fuller shape, a new look, or a protective style while their own hair rests. Hair that works with their texture, rather than asking them to change it.</p>
             <p>Through U/V part wigs, half wigs, crochet hair and bundles, we make room for different textures and different ways of being yourself. Whether you wear your natural hair every day or are finding your way back to it, you belong here.</p>
-            <p>Our purpose is simple: to help you enjoy your texture and explore your style, on your own terms. Not to tell you what beauty should look like — but to celebrate what it looks like on you.</p>
+            <p>Our purpose is simple: to help you enjoy your texture and explore your style, on your own terms. Not to tell you what beauty should look like, but to celebrate what it looks like on you.</p>
           </div>
           <Button asChild variant="link" className="h-auto p-0 text-burgundy">
             <Link to="/about">Our story <ArrowRight aria-hidden="true" /></Link>

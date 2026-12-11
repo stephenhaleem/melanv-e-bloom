@@ -190,7 +190,7 @@ export function ProductReviews({ productId }: { productId: string }) {
           </label>
           {status === "success" && (
             <p role="status" className="text-sm text-green-800">
-              Thank you — your review has been received.
+              Thank you, your review has been received.
             </p>
           )}
           {status === "error" && (

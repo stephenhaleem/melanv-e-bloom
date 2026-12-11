@@ -4,7 +4,7 @@ import { SiteLayout } from "@/components/site/Layout";
 import textureCloseup from "@/assets/texture-closeup.jpg";
 
 const ROWS = [
-  ["Curl pattern", "Matched to real 3C–4C texture", "Generic “afro” curl, one size fits all"],
+  ["Curl pattern", "Matched to real 3C to 4C texture", "Generic “afro” curl, one size fits all"],
   ["Blend", "Designed to melt into your leave-out", "Shine and texture that give it away"],
   ["Hairline", "Textures that match how our hair really grows", "Over-dense, flat, needs hours of work"],
   ["Blend", "Made to blend with your own leave-out", "Sits on top of your hair and looks like a wig"],
@@ -17,13 +17,13 @@ export const Route = createFileRoute("/why-our-curls")({
   beforeLoad: () => { throw redirect({ to: "/why-we-exist" }); },
   head: () => ({
     meta: [
-      { title: "Why Our Curls Blend — MELANVÉE" },
+      { title: "Why Our Curls Blend | MELANVÉE" },
       {
         name: "description",
         content:
-          "How Melanvée textured hair differs from other brands — blend, curl pattern, comfort and longevity compared.",
+          "How Melanvée textured hair differs from other brands, blend, curl pattern, comfort and longevity compared.",
       },
-      { property: "og:title", content: "Why Our Curls Blend — MELANVÉE" },
+      { property: "og:title", content: "Why Our Curls Blend | MELANVÉE" },
       {
         property: "og:description",
         content: "Ours vs theirs: what makes Melanvée curls blend like your own.",

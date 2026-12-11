@@ -75,7 +75,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MELANVÉE — Made to feel like yours" },
+      { title: "MELANVÉE | Made to feel like yours" },
       {
         name: "description",
         content:

@@ -51,7 +51,7 @@ export function NewsletterSignup({
       </button>
       {status === "success" && (
         <p role="status" className="basis-full text-sm">
-          You’re on the list — welcome.
+          You’re on the list, welcome.
         </p>
       )}
       {status === "duplicate" && (
