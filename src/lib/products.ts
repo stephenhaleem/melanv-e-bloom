@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = [
     drop: "Back to Work",
     hasLengths: true,
     blurb:
-      "Layered, bouncy, lifted at the root. A signature silhouette for autumn, body without effort.",
+      "Layered, bouncy, lifted at the root. Soft volume and movement, with a lifted finish.",
   },
 
   // Signature
@@ -280,7 +280,7 @@ export const SEGMENT_COPY: Record<Segment, { tagline: string; description: strin
   },
   "Layered Wigs": {
     tagline: "Sculpted shape, soft movement",
-    description: "Hand-cut layers for body, lift and silhouette, full wigs that look like a salon blowout.",
+    description: "Hand-cut layers for body, lift and shape, full wigs that look like a salon blowout.",
   },
   "Hot Tools": {
     tagline: "Salon-grade heat, kind to texture",

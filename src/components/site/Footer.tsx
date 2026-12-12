@@ -116,7 +116,7 @@ export function Footer() {
           />
 
           <FooterCol
-            title={text("footer.house.title", "House")}
+            title={text("footer.house.title", "About MELANVÉE")}
             labels={[
               "nav.whyWeExist",
               "nav.ourStory",

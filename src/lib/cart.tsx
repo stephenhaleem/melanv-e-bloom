@@ -128,7 +128,7 @@ export function CartDrawer() {
                 onClick={() => setOpen(false)}
                 className="inline-block border-b border-cocoa pb-1 text-[0.72rem] tracking-[0.25em] uppercase text-cocoa"
               >
-                Browse the house
+                Shop textured hair
               </Link>
             </div>
           ) : (

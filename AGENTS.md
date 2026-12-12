@@ -13,3 +13,4 @@
 - Keep translator initialization in the persistent footer; additional menu selectors reuse saved preferences without mounting another translator or navigation listener.
 - Use the shared storefront presentation filter on browsing, search and product views to keep upcoming categories hidden and retired campaign labels out of customer copy without changing catalog records.
 - Normalize saved storefront copy and catalog presentation text before rendering so retired punctuation cannot return through saved content.
+- Normalize retired fashion-house wording in shared storefront copy while retaining content keys; saved text must use textured-hair and team language without breaking existing content records.

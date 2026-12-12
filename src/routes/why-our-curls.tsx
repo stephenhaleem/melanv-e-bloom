@@ -10,7 +10,7 @@ const ROWS = [
   ["Blend", "Made to blend with your own leave-out", "Sits on top of your hair and looks like a wig"],
   ["Longevity", "Holds pattern wash after wash", "Frizzes and tangles within weeks"],
   ["Ready to wear", "Blends with your own leave-out", "Needs a stylist before it's wearable"],
-  ["Care", "Personal guidance from our concierge", "No help after checkout"],
+  ["Care", "Personal guidance from our team", "No help after checkout"],
 ];
 
 export const Route = createFileRoute("/why-our-curls")({

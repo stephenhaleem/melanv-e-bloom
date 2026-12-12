@@ -24,11 +24,11 @@ export const SITE_COPY_FIELDS = {
     value:
       "Textured wigs and protective styles, crafted with quiet luxury in mind, designed for the woman who values her time as much as her aesthetic.",
   },
-  "home.collections.eyebrow": { page: "Home", label: "Collections eyebrow", value: "Edits" },
+  "home.collections.eyebrow": { page: "Home", label: "Collections eyebrow", value: "Collections" },
   "home.collections.title": {
     page: "Home",
     label: "Collections heading",
-    value: "A wardrobe of textures. Yours to live in.",
+    value: "Find your kind of hair.",
   },
   "home.shop-spotlight.title": {
     page: "Shop",
@@ -206,7 +206,7 @@ export const SITE_COPY_FIELDS = {
   "home.faq.description": {
     page: "Home",
     label: "FAQ paragraph",
-    value: "Can't find what you need? Reach our concierge, we usually reply within an hour.",
+    value: "Can't find what you need? Reach our team, we usually reply within an hour.",
   },
   "home.faq.q1": {
     page: "Home",
@@ -269,7 +269,7 @@ export const SITE_COPY_FIELDS = {
   "home.faq.a6": {
     page: "Home",
     label: "Homepage FAQ 6 answer",
-    value: "We offer free texture matching with our concierge, message us on WhatsApp.",
+    value: "We offer free texture matching with our team, message us on WhatsApp.",
   },
   "home.newsletter.title": {
     page: "Home",
@@ -451,7 +451,7 @@ export const SITE_COPY_FIELDS = {
   "faq.group.3.a2": {
     page: "FAQ",
     label: "FAQ exchanges answer",
-    value: "Yes, within 14 days, subject to availability. Concierge will arrange.",
+    value: "Yes, within 14 days, subject to availability. Our team will arrange it.",
   },
   "faq.group.4.title": { page: "FAQ", label: "FAQ group 4 heading", value: "Payment & Plans" },
   "faq.group.4.q1": {
@@ -604,13 +604,13 @@ export const SITE_COPY_FIELDS = {
     label: "Install step 5",
     value: "Part, style, go. That's it.",
   },
-  "contact.eyebrow": { page: "Contact", label: "Contact eyebrow", value: "Concierge" },
+  "contact.eyebrow": { page: "Contact", label: "Contact eyebrow", value: "Our team" },
   "contact.title": { page: "Contact", label: "Contact heading", value: "We're here, softly." },
   "contact.description": {
     page: "Contact",
     label: "Contact paragraph",
     value:
-      "Texture matching, install help, returns, or just hello, our concierge replies within the hour, Mon to Sat.",
+      "Texture matching, install help, returns, or just hello, our team replies within the hour, Mon to Sat.",
   },
   "contact.matching.eyebrow": {
     page: "Contact",
@@ -626,7 +626,7 @@ export const SITE_COPY_FIELDS = {
     page: "Contact",
     label: "Texture matching paragraph",
     value:
-      "Send us a clear photo of your natural hair, we'll recommend the closest match from the house, free of charge.",
+      "Send us a clear photo of your natural hair, we'll recommend the closest match from our textured hair collection, free of charge.",
   },
   "contact.form.title": { page: "Contact", label: "Contact form heading", value: "Send a note" },
   "contact.reply-time": {
@@ -832,7 +832,7 @@ export const SITE_COPY_FIELDS = {
       "Our product images are professionally styled to showcase each texture at its best. As with all natural human hair, slight variations in shade or curl pattern between batches are completely normal and do not affect the quality of your hair.",
   },
   "shop.eyebrow": { page: "Shop", label: "Shop eyebrow", value: "The Collection" },
-  "shop.title": { page: "Shop", label: "Shop heading", value: "The house, in full." },
+  "shop.title": { page: "Shop", label: "Shop heading", value: "Explore our textured hair." },
   "shop.description": {
     page: "Shop",
     label: "Shop paragraph",
@@ -878,8 +878,8 @@ export const SITE_COPY_FIELDS = {
   "about.founder.signature": { page: "About", label: "Founder sign-off", value: "Vée, founder" },
   "faq.concierge.link": {
     page: "FAQ",
-    label: "Concierge link label",
-    value: "Talk to the concierge",
+    label: "Team contact link label",
+    value: "Talk to our team",
   },
   "footer.shop.title": { page: "Footer", label: "Shop links heading", value: "Shop" },
   "footer.shop.1": { page: "Footer", label: "Shop link 1", value: "Back to Work" },
@@ -892,12 +892,12 @@ export const SITE_COPY_FIELDS = {
   "footer.care.4": { page: "Footer", label: "Care link 4", value: "Shipping Policy" },
   "footer.care.5": { page: "Footer", label: "Care link 5", value: "Returns Policy" },
   "footer.care.6": { page: "Footer", label: "Care link 6", value: "Exchange Policy" },
-  "footer.house.title": { page: "Footer", label: "House links heading", value: "House" },
-  "footer.house.1": { page: "Footer", label: "House link 1", value: "About Us" },
-  "footer.house.2": { page: "Footer", label: "House link 2", value: "Collab With Us" },
-  "footer.house.3": { page: "Footer", label: "House link 3", value: "Contact" },
-  "footer.house.4": { page: "Footer", label: "House link 4", value: "Privacy Policy" },
-  "footer.house.5": { page: "Footer", label: "House link 5", value: "Terms of Service" },
+  "footer.house.title": { page: "Footer", label: "About links heading", value: "About MELANVÉE" },
+  "footer.house.1": { page: "Footer", label: "About link 1", value: "About Us" },
+  "footer.house.2": { page: "Footer", label: "About link 2", value: "Collab With Us" },
+  "footer.house.3": { page: "Footer", label: "About link 3", value: "Contact" },
+  "footer.house.4": { page: "Footer", label: "About link 4", value: "Privacy Policy" },
+  "footer.house.5": { page: "Footer", label: "About link 5", value: "Terms of Service" },
   "footer.newsletter.button": { page: "Footer", label: "Newsletter button", value: "Join" },
   "footer.description": {
     page: "Footer",

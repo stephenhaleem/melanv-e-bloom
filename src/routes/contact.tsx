@@ -54,14 +54,14 @@ function ContactPage() {
     <SiteLayout>
       <section className="container-luxe py-20 md:py-28">
         <div className="max-w-2xl mx-auto text-center space-y-5 mb-16 fade-up">
-          <div className="eyebrow">{text("contact.eyebrow", "Concierge")}</div>
+          <div className="eyebrow">{text("contact.eyebrow", "Our team")}</div>
           <h1 className="font-serif text-5xl md:text-6xl text-espresso text-balance">
             {text("contact.title", "We're here, softly.")}
           </h1>
           <p className="text-muted-foreground text-lg">
             {text(
               "contact.description",
-              "Texture matching, install help, returns, or just hello, our concierge replies within the hour, Mon to Sat.",
+              "Texture matching, install help, returns, or just hello, our team replies within the hour, Mon to Sat.",
             )}
           </p>
         </div>
@@ -89,7 +89,7 @@ function ContactPage() {
               <p className="text-cream/80 text-sm">
                 {text(
                   "contact.matching.description",
-                  "Send us a clear photo of your natural hair, we'll recommend the closest match from the house, free of charge.",
+                  "Send us a clear photo of your natural hair, we'll recommend the closest match from our textured hair collection, free of charge.",
                 )}
               </p>
               <a

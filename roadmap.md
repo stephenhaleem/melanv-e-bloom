@@ -7,3 +7,5 @@
 - [x] Remove Back to Work features and labels from the storefront.
 - [x] Show Hot Tools as coming soon without product images or purchase controls.
 - [x] Verify language switching and storefront changes on phone and desktop.
+- [x] Replace fashion-house wording with textured-hair and team wording, including saved copy.
+- [x] Check the contact page, FAQ, footer and empty bag in the running store.

@@ -145,7 +145,7 @@ function FAQPage() {
           <p className="text-muted-foreground">
             Still need a human?{" "}
             <Link to="/contact" className="border-b border-cocoa pb-0.5 text-cocoa">
-              Talk to the concierge
+              Talk to our team
             </Link>
             .
           </p>
