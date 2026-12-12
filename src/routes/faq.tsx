@@ -43,10 +43,6 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
         "Will I get tracking?",
         "Yes. Every order is tracked and you'll receive a tracking link by email as soon as it leaves us.",
       ],
-      [
-        "Will I pay customs or duties?",
-        "Orders outside the UK may be subject to local import duties or taxes, which are the customer's responsibility.",
-      ],
     ],
   },
   {
@@ -93,7 +89,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
       ],
       [
         "Can I colour my hair?",
-        "We recommend a professional colourist. Coloured or altered hair cannot be returned.",
+        "Yes, the hair can be coloured. We recommend using a professional colourist. Coloured or altered hair cannot be returned.",
       ],
     ],
   },
@@ -121,17 +117,17 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
     ],
   },
   {
-    title: "Payment & Currency",
+    title: "Payment, Currency & Language",
     items: [
-      ["Which payment methods do you accept?", "Major debit and credit cards, Apple Pay, Klarna and Clearpay."],
+      ["Which payment methods do you accept?", "Major debit and credit cards, Apple Pay, PayPal, Klarna and Clearpay."],
       ["Is my payment secure?", "Yes. Payments are processed through a secure, encrypted checkout."],
       [
         "Can I pay in instalments?",
-        "Yes, Klarna and Clearpay are available at checkout.",
+        "Yes, you can pay in instalments with Klarna, Clearpay, Shop Pay or PayPal. Availability depends on your location and the payment provider's eligibility checks.",
       ],
       [
-        "Can I shop in my currency?",
-        "Use the currency switcher at the top of the site to view prices in your currency. Payment is processed in GBP.",
+        "Can I change the currency and language?",
+        "Yes. Use the currency selector to view prices in your preferred currency and the language selector to translate the site. You can find both in the menu, with Language beneath Currency, or at the bottom of the page. Currency conversions are approximate and payment is processed in GBP.",
       ],
     ],
   },

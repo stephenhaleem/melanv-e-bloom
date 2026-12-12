@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const LANGUAGES = [
@@ -57,7 +57,8 @@ async function translatorSelect(): Promise<HTMLSelectElement> {
 }
 
 /** Translates the whole page using Google's website translator. */
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ initializeTranslation = true }: { initializeTranslation?: boolean }) {
+  const statusId = useId();
   const [lang, setLang] = useState("en");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -98,11 +99,12 @@ export function LanguageSwitcher() {
     try { saved = localStorage.getItem("melanvee-language") ?? saved; } catch { /* Use the cookie. */ }
     if (LANGUAGES.some(([code]) => code === saved)) {
       setLang(saved);
-      if (saved !== "en") {
+      if (saved !== "en" && initializeTranslation) {
         setCookie(saved);
         void applyLanguage(saved);
       }
     }
+    if (!initializeTranslation) return;
     // A fresh document on each destination keeps translated text out of React's
     // reconciliation and reapplies the saved language on every page.
     const navigateTranslated = (event: MouseEvent) => {
@@ -117,22 +119,22 @@ export function LanguageSwitcher() {
     };
     document.addEventListener("click", navigateTranslated, true);
     return () => document.removeEventListener("click", navigateTranslated, true);
-  }, []);
+  }, [initializeTranslation]);
 
   return (
     <div className="notranslate max-w-64" translate="no">
-      <div id="gt-holder" className="sr-only" aria-hidden="true" />
+      {initializeTranslation && <div id="gt-holder" className="sr-only" aria-hidden="true" />}
       <select
         aria-label="Change language"
         value={lang}
         aria-busy={busy}
-        aria-describedby={busy || error ? "language-status" : undefined}
+        aria-describedby={busy || error ? statusId : undefined}
         onChange={(e) => { void changeLanguage(e.target.value); }}
         className="max-w-full border border-cocoa/30 bg-cream px-4 py-2 text-sm font-medium text-espresso focus:border-cocoa focus:outline-none"
       >
         {LANGUAGES.map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
       </select>
-      {(busy || error) && <p id="language-status" role="status" className="mt-2 text-xs leading-relaxed text-espresso"><span>{busy ? "Changing language…" : error}</span></p>}
+      {(busy || error) && <p id={statusId} role="status" className="mt-2 text-xs leading-relaxed text-espresso"><span>{busy ? "Changing language…" : error}</span></p>}
       {error && <Button variant="link" className="h-auto px-0 py-2 text-xs" onClick={() => { setError(""); void applyLanguage(lang); }}>Try again</Button>}
     </div>
   );

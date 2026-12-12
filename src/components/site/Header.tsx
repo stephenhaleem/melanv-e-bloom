@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CurrencySwitcher } from "./CurrencySwitcher";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useCart } from "@/lib/cart";
 import { COLLAB_URL } from "@/lib/site";
 import { useSiteContent } from "@/lib/site-content";
@@ -133,8 +134,15 @@ export function Header() {
             <Link to="/contact" onClick={closeMenu} className="border-b border-border/40 py-2">
               {text("nav.contact", "Contact")}
             </Link>
-            <div className="pt-3">
-              <CurrencySwitcher />
+            <div className="space-y-4 pt-3 pb-2 normal-case tracking-normal">
+              <div className="space-y-2">
+                <p className="text-xs font-medium uppercase tracking-[0.14em]">Currency</p>
+                <CurrencySwitcher size="lg" />
+              </div>
+              <div className="space-y-2">
+                <p className="text-xs font-medium uppercase tracking-[0.14em]">Language</p>
+                <LanguageSwitcher initializeTranslation={false} />
+              </div>
             </div>
           </nav>
         </div>
