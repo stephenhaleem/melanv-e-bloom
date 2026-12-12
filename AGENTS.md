@@ -11,3 +11,4 @@
 - Header search uses the storefront catalog and shared browser-safe matching logic, not a separate product list, so results link to real product pages.
 - Apply saved languages to fresh documents through Google Translate, verify translation before clearing loading, and offer retry on failure; host-only cookies plus local storage preserve preferences without translated DOM reconciliation.
 - Use the shared storefront presentation filter on browsing, search and product views to keep upcoming categories hidden and retired campaign labels out of customer copy without changing catalog records.
+- Normalize saved storefront copy and catalog presentation text before rendering so retired punctuation cannot return through saved content.

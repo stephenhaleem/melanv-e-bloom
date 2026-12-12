@@ -14,6 +14,7 @@ import {
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
 import { isRetiredEdit, isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
+import { storefrontCopy } from "@/lib/storefront-copy";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: z.object({ view: z.enum(["style", "texture"]).optional().default("style"), group: z.string().optional() }),
@@ -122,11 +123,11 @@ function ShopPage() {
                     {isHotTools(collection) ? "Coming soon" : <>No.0{idx + 1} · {items.length} {items.length === 1 ? "piece" : "pieces"}</>}
                   </div>
                   <h2 className="font-serif text-4xl md:text-5xl text-espresso leading-[1.05]">
-                    {collection.title}.
+                    {storefrontCopy(collection.title)}.
                   </h2>
                   {collection.description && !isHotTools(collection) && (
                     <p className="text-muted-foreground text-sm md:text-base">
-                      {collection.description}
+                      {storefrontCopy(collection.description)}
                     </p>
                   )}
                 </div>

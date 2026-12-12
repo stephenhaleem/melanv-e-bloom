@@ -86,14 +86,12 @@ export function Footer() {
             labels={[
               "footer.shop.all",
               "footer.shop.2",
-              "footer.shop.3",
               "footer.shop.4",
               "footer.shop.toolsSoon",
             ]}
             links={[
               ["Shop All Hair", "/shop"],
               ["Signature Wigs", "/shop"],
-              ["Summer Edit", "/shop"],
               ["Crochet", "/shop"],
               ["Hot Tools, coming soon", "/shop?view=style&group=hot-tools"],
             ]}
@@ -104,7 +102,6 @@ export function Footer() {
             labels={[
               "footer.care.1",
               "footer.care.2",
-              "footer.care.3",
               "footer.care.4",
               "footer.care.5",
               "footer.care.6",
@@ -112,7 +109,6 @@ export function Footer() {
             links={[
               ["Hair Care Guide", "/hair-care"],
               ["FAQ", "/faq"],
-              ["Track Order", "/contact"],
               ["Shipping Policy", "/policies#shipping"],
               ["Returns Policy", "/policies#returns"],
               ["Exchange Policy", "/policies#exchanges"],

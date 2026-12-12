@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { isBackToWork, isHotTools, visibleCatalog } from "./storefront-presentation";
+import { isBackToWork, isHotTools, isRetiredEdit, visibleCatalog } from "./storefront-presentation";
 
 test("Hot Tools products are hidden from the visible catalog", () => {
   const tools = ["signature-straightener", "curling-iron", "2-in-1-straightener-curler", "automatic-curler"];
@@ -14,4 +14,12 @@ test("Back to Work labels and collections are removed without hiding the hair", 
   assert.equal(isBackToWork("Signature"), false);
   assert.deepEqual(visibleCatalog([{ title: "Zuri Kinky Straight", productType: "U/V Part Wigs", tags: ["Back to Work", "New"] }]),
     [{ title: "Zuri Kinky Straight", productType: "U/V Part Wigs", tags: ["New"] }]);
+});
+
+test("Summer Edit is retired without removing its hair products", () => {
+  assert.equal(isRetiredEdit("Summer Edit"), true);
+  assert.equal(isRetiredEdit("summer-edit"), true);
+  assert.equal(isRetiredEdit("Summer Crochet"), false);
+  assert.deepEqual(visibleCatalog([{ title: "Summer Crochet", productType: "Crochet", tags: ["Summer Edit", "Loved"] }]),
+    [{ title: "Summer Crochet", productType: "Crochet", tags: ["Loved"] }]);
 });
