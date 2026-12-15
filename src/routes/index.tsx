@@ -4,7 +4,6 @@ import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { Price } from "@/lib/currency";
 import { useCart } from "@/lib/cart";
 import {
-  getCollections,
   getProductImage,
   getProducts,
   getStartingPrice,
@@ -41,8 +40,17 @@ import { visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [products, collections] = await Promise.all([getProducts(4), getCollections()]);
-    return { products, collections };
+    const products = await getProducts(50);
+    const crochetProducts = visibleCatalog(products);
+    const crochetProduct =
+      crochetProducts.find(
+        (product) =>
+          /(?:kinky curl|burmese curly).*crochet/i.test(product.title) && getProductImage(product),
+      ) ??
+      crochetProducts.find((product) => /crochet/i.test(product.title) && getProductImage(product));
+    const crochetImage = crochetProduct ? getProductImage(crochetProduct) : undefined;
+
+    return { products, crochetImage };
   },
   head: () => ({
     meta: [
@@ -84,7 +92,7 @@ function HomePage() {
     <SiteLayout>
       <div className="home-editorial">
       <Hero />
-      <Collections />
+      <Collections crochetImage={loaded.crochetImage} />
       <ValueProps />
       <Bestsellers items={bestsellers} />
       <CommunityFilms />
@@ -252,7 +260,7 @@ const HOME_COLLECTIONS: { title: string; note: string; img: string; comingSoon?:
   { title: "Clip-Ins", note: "Texture, added your way", img: colTextured },
 ];
 
-function Collections() {
+function Collections({ crochetImage }: { crochetImage?: string }) {
   return (
     <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe">
@@ -268,7 +276,7 @@ function Collections() {
               <>
                 <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                   <img
-                    src={c.img}
+                    src={c.title === "Crochet Hair" ? crochetImage ?? c.img : c.img}
                     alt={c.title}
                     loading="lazy"
                     width={1000}
