@@ -3,12 +3,7 @@ import { SiteLayout } from "@/components/site/Layout";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { Price } from "@/lib/currency";
 import { useCart } from "@/lib/cart";
-import {
-  getProductImage,
-  getProducts,
-  getStartingPrice,
-  type ShopifyProduct,
-} from "@/lib/shopify";
+import { getProductImage, getProducts, getStartingPrice, type ShopifyProduct } from "@/lib/shopify";
 import {
   Gem,
   Star,
@@ -23,10 +18,11 @@ import {
 import { useRef, useState } from "react";
 import film from "@/assets/melanvee-texture-film.mp4.asset.json";
 import hero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
-import colUpart from "@/assets/collection-upart.jpg";
-import colTextured from "@/assets/collection-textured.jpg";
-import colPonytail from "@/assets/collection-ponytail.jpg";
+import colUpart from "@/assets/447469336440_s_whatsapp_net-3A2D747321F0F647FBB7.jpg";
+import colTextured from "@/assets/447469336440_s_whatsapp_net-3A4346D5CBCAB552BB15.jpg";
+import colPonytail from "@/assets/447469336440_s_whatsapp_net-3AEEFEA318EDF69D9568.jpg";
 import colBundles from "@/assets/collection-bundles.jpg";
+import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import textureCloseup from "@/assets/texture-closeup.jpg";
 import ugc1 from "@/assets/ugc-1.jpg";
 import ugc2 from "@/assets/ugc-2.jpg";
@@ -91,20 +87,20 @@ function HomePage() {
   return (
     <SiteLayout>
       <div className="home-editorial">
-      <Hero />
-      <Collections crochetImage={loaded.crochetImage} />
-      <ValueProps />
-      <Bestsellers items={bestsellers} />
-      <CommunityFilms />
-      <PerfectionPersonified product={bestsellers[0]?.product} />
-      <MuseStrip />
-      <Marquee />
-      <WhyMelanvee />
-      <Testimonials />
-      <HowItWorks />
-      <FAQSection />
-      <Promises />
-      <Newsletter />
+        <Hero />
+        <Collections crochetImage={loaded.crochetImage} />
+        <ValueProps />
+        <Bestsellers items={bestsellers} />
+        <CommunityFilms />
+        <PerfectionPersonified product={bestsellers[0]?.product} />
+        <MuseStrip />
+        <Marquee />
+        <WhyMelanvee />
+        <Testimonials />
+        <HowItWorks />
+        <FAQSection />
+        <Promises />
+        <Newsletter />
       </div>
     </SiteLayout>
   );
@@ -115,7 +111,10 @@ function Hero() {
   const { image } = useSiteContent();
   return (
     <>
-      <section className="film-opening relative isolate overflow-hidden bg-burgundy-deep" aria-label="MELANVÉE film">
+      <section
+        className="film-opening relative isolate overflow-hidden bg-burgundy-deep"
+        aria-label="MELANVÉE film"
+      >
         <TextureFilm poster={image("image.home.hero", hero)} />
       </section>
       <section className="bg-cream text-burgundy-deep">
@@ -123,14 +122,29 @@ function Hero() {
           <div>
             <h1 className="sr-only">MELANVÉE | textured hair, considered differently</h1>
             <p className="eyebrow mb-4">Textured hair, considered differently.</p>
-            <h2 className="font-display text-4xl leading-[1.12] text-balance md:text-5xl">The texture you love.<br /><em className="font-serif">The freedom to wear it your way.</em></h2>
+            <h2 className="font-display text-4xl leading-[1.12] text-balance md:text-5xl">
+              The texture you love.
+              <br />
+              <em className="font-serif">The freedom to wear it your way.</em>
+            </h2>
           </div>
           <div className="max-w-md">
-            <p className="text-sm leading-relaxed text-burgundy-deep/80">Discover textured wigs, crochet hair and bundles designed for natural-looking blends and more freedom in your hair routine.</p>
+            <p className="text-sm leading-relaxed text-burgundy-deep/80">
+              Discover textured wigs, crochet hair and bundles designed for natural-looking blends
+              and more freedom in your hair routine.
+            </p>
             <Button asChild className="mt-6 h-12 rounded-none px-7 text-xs uppercase">
-              <Link to="/shop">Shop textured hair <ArrowRight size={16} /></Link>
+              <Link to="/shop">
+                Shop textured hair <ArrowRight size={16} />
+              </Link>
             </Button>
-            <Link to="/shop" search={{ view: "style" }} className="mt-4 flex items-center gap-2 text-xs text-burgundy underline-offset-4 hover:underline">Not sure where to start? Find your style <ArrowRight size={14} /></Link>
+            <Link
+              to="/shop"
+              search={{ view: "style" }}
+              className="mt-4 flex items-center gap-2 text-xs text-burgundy underline-offset-4 hover:underline"
+            >
+              Not sure where to start? Find your style <ArrowRight size={14} />
+            </Link>
           </div>
         </div>
       </section>
@@ -209,23 +223,38 @@ function ValueProps() {
   const props = [
     {
       t: text("home.value.1.title", "Natural-looking blends"),
-      d: text("home.value.1.description", "Textures matched to real hair, so the blend with your leave-out looks like you."),
+      d: text(
+        "home.value.1.description",
+        "Textures matched to real hair, so the blend with your leave-out looks like you.",
+      ),
     },
     {
       t: text("home.value.2.title", "Your texture, honoured"),
-      d: text("home.value.2.description", "Kinky, coily, curly and bouncy patterns that reflect the hair we actually grow."),
+      d: text(
+        "home.value.2.description",
+        "Kinky, coily, curly and bouncy patterns that reflect the hair we actually grow.",
+      ),
     },
     {
       t: text("home.value.3.title", "Beginner friendly"),
-      d: text("home.value.3.description", "Simple constructions, U/V part, half wig, crochet and bundles, easy to learn and wear."),
+      d: text(
+        "home.value.3.description",
+        "Simple constructions, U/V part, half wig, crochet and bundles, easy to learn and wear.",
+      ),
     },
     {
       t: text("home.value.5.title", "Freedom to switch"),
-      d: text("home.value.5.description", "Wear it curly, stretched or straightened, style it your way, week to week."),
+      d: text(
+        "home.value.5.description",
+        "Wear it curly, stretched or straightened, style it your way, week to week.",
+      ),
     },
     {
       t: text("home.value.6.title", "Made with care"),
-      d: text("home.value.6.description", "Every piece is checked by us before it leaves, so what arrives is what you saw."),
+      d: text(
+        "home.value.6.description",
+        "Every piece is checked by us before it leaves, so what arrives is what you saw.",
+      ),
     },
   ];
   return (
@@ -233,15 +262,31 @@ function ValueProps() {
       <div className="container-luxe grid gap-7 py-9 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:py-12">
         <div className="md:pt-2">
           <p className="eyebrow mb-4">Why it's different</p>
-          <h2 className="max-w-sm font-display text-3xl leading-tight text-burgundy md:text-4xl">Made with intention,<br /><em className="font-serif">down to the strand.</em></h2>
-          <Link to="/why-we-exist" className="mt-6 inline-flex items-center gap-2 border-b border-burgundy/40 pb-1 text-xs font-medium text-burgundy">Discover our purpose <ArrowRight size={14} /></Link>
+          <h2 className="max-w-sm font-display text-3xl leading-tight text-burgundy md:text-4xl">
+            Made with intention,
+            <br />
+            <em className="font-serif">down to the strand.</em>
+          </h2>
+          <Link
+            to="/why-we-exist"
+            className="mt-6 inline-flex items-center gap-2 border-b border-burgundy/40 pb-1 text-xs font-medium text-burgundy"
+          >
+            Discover our purpose <ArrowRight size={14} />
+          </Link>
         </div>
         <div className="divide-y divide-burgundy/15">
           {props.map(({ t, d }, index) => (
-            <div key={t} className="grid grid-cols-[1.5rem_1fr] gap-3 py-4 first:pt-0 md:grid-cols-[1.5rem_0.85fr_1.15fr] md:gap-5 md:first:pt-4">
-              <span className="pt-1 text-[10px] font-medium text-muted-foreground">0{index + 1}</span>
+            <div
+              key={t}
+              className="grid grid-cols-[1.5rem_1fr] gap-3 py-4 first:pt-0 md:grid-cols-[1.5rem_0.85fr_1.15fr] md:gap-5 md:first:pt-4"
+            >
+              <span className="pt-1 text-[10px] font-medium text-muted-foreground">
+                0{index + 1}
+              </span>
               <h3 className="font-serif text-2xl leading-tight text-burgundy">{t}</h3>
-              <p className="col-start-2 text-sm leading-relaxed text-muted-foreground md:col-start-auto">{d}</p>
+              <p className="col-start-2 text-sm leading-relaxed text-muted-foreground md:col-start-auto">
+                {d}
+              </p>
             </div>
           ))}
         </div>
@@ -257,7 +302,7 @@ const HOME_COLLECTIONS: { title: string; note: string; img: string; comingSoon?:
   { title: "Crochet Hair", note: "Made for crochet installs", img: textureCloseup },
   { title: "4C Edges Wigs", note: "Edges that match yours", img: colPonytail, comingSoon: true },
   { title: "Bundles", note: "Raw textured weft", img: colBundles },
-  { title: "Clip-Ins", note: "Texture, added your way", img: colTextured },
+  { title: "Clip-Ins", note: "Texture, added your way", img: clipTextured },
 ];
 
 function Collections({ crochetImage }: { crochetImage?: string }) {
@@ -276,7 +321,7 @@ function Collections({ crochetImage }: { crochetImage?: string }) {
               <>
                 <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                   <img
-                    src={c.title === "Crochet Hair" ? crochetImage ?? c.img : c.img}
+                    src={c.title === "Crochet Hair" ? (crochetImage ?? c.img) : c.img}
                     alt={c.title}
                     loading="lazy"
                     width={1000}
@@ -305,9 +350,16 @@ function Collections({ crochetImage }: { crochetImage?: string }) {
             );
 
             return c.comingSoon ? (
-              <div key={c.title} aria-label={`${c.title}, coming soon`}>{content}</div>
+              <div key={c.title} aria-label={`${c.title}, coming soon`}>
+                {content}
+              </div>
             ) : (
-              <Link to="/shop" search={{ view: "style", group: c.title }} key={c.title} className="group block">
+              <Link
+                to="/shop"
+                search={{ view: "style", group: c.title }}
+                key={c.title}
+                className="group block"
+              >
                 {content}
               </Link>
             );
@@ -319,7 +371,11 @@ function Collections({ crochetImage }: { crochetImage?: string }) {
 }
 
 /* -------------------- BESTSELLERS -------------------- */
-function Bestsellers({ items }: { items: { name: string; product: ShopifyProduct | undefined }[] }) {
+function Bestsellers({
+  items,
+}: {
+  items: { name: string; product: ShopifyProduct | undefined }[];
+}) {
   const { text } = useSiteContent();
   const { add } = useCart();
   const [addingId, setAddingId] = useState<string | null>(null);
@@ -461,7 +517,7 @@ function WhyMelanvee() {
       <div className="container-luxe grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
         <div className="relative aspect-[4/5] overflow-hidden">
           <img
-            src={image("image.home.texture", textureCloseup)}
+            src="src/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg"
             alt="Close-up of natural curls"
             loading="lazy"
             width={1200}
@@ -475,7 +531,11 @@ function WhyMelanvee() {
             {text("home.why.title", "Hair that feels like you wrote it.")}
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed max-w-lg">
-            Growing up, she witnessed firsthand how hair could transform not just how a woman looked, but how she felt. The confidence that came with beautiful hair, the way it could light up a room. What started as a passion project has grown into Melanvée, a name trusted by thousands of women across the globe for premium, ethically sourced luxury hair.
+            Growing up, she witnessed firsthand how hair could transform not just how a woman
+            looked, but how she felt. The confidence that came with beautiful hair, the way it could
+            light up a room. What started as a passion project has grown into Melanvée, a name
+            trusted by thousands of women across the globe for premium, ethically sourced luxury
+            hair.
           </p>
           <ul className="space-y-3 text-cream/85">
             {[
@@ -504,7 +564,8 @@ function WhyMelanvee() {
 function CommunityFilms() {
   const { image } = useSiteContent();
   const track = useRef<HTMLDivElement>(null);
-  const showNext = () => track.current?.scrollBy({ left: track.current.clientWidth * 0.8, behavior: "smooth" });
+  const showNext = () =>
+    track.current?.scrollBy({ left: track.current.clientWidth * 0.8, behavior: "smooth" });
   const posters = [
     image("image.home.customer.1", ugc1),
     image("image.home.customer.2", ugc2),
@@ -519,17 +580,49 @@ function CommunityFilms() {
         <h2 className="font-serif text-4xl text-espresso text-balance md:text-5xl">
           Join Thousands of Melanvée Women Worldwide
         </h2>
-        <p className="text-muted-foreground">Tag us on Instagram &amp; TikTok for a chance to be featured.</p>
+        <p className="text-muted-foreground">
+          Tag us on Instagram &amp; TikTok for a chance to be featured.
+        </p>
         <div className="flex justify-center gap-4 text-[0.7rem] uppercase tracking-[0.25em]">
-          <a href="https://instagram.com/melanveeofficial" target="_blank" rel="noopener noreferrer" className="border-b border-cocoa pb-1 text-cocoa">Instagram</a>
-          <a href="https://tiktok.com/@melanvee" target="_blank" rel="noopener noreferrer" className="border-b border-cocoa pb-1 text-cocoa">TikTok</a>
+          <a
+            href="https://instagram.com/melanveeofficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-cocoa pb-1 text-cocoa"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://tiktok.com/@melanvee"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b border-cocoa pb-1 text-cocoa"
+          >
+            TikTok
+          </a>
         </div>
       </div>
       <div className="relative mt-8">
-        <div ref={track} className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:gap-5 md:px-10" aria-label="Community videos, swipe left to see more">
+        <div
+          ref={track}
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:gap-5 md:px-10"
+          aria-label="Community videos, swipe left to see more"
+        >
           {posters.map((poster, i) => (
-            <div key={i} className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72">
-              <video src={film.url} poster={poster} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
+            <div
+              key={i}
+              className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72"
+            >
+              <video
+                src={film.url}
+                poster={poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
             </div>
           ))}
         </div>
@@ -542,7 +635,9 @@ function CommunityFilms() {
           <ArrowRight size={20} aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs font-medium uppercase text-cocoa">Swipe left for more <ArrowRight size={14} aria-hidden="true" /></p>
+      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs font-medium uppercase text-cocoa">
+        Swipe left for more <ArrowRight size={14} aria-hidden="true" />
+      </p>
     </section>
   );
 }
@@ -557,12 +652,20 @@ function PerfectionPersonified({ product }: { product: ShopifyProduct | undefine
       </div>
       <div className="space-y-6">
         <div className="eyebrow">Kimi Curl</div>
-        <h2 className="font-serif text-5xl leading-[1.05] text-espresso md:text-6xl">Perfection personified.</h2>
+        <h2 className="font-serif text-5xl leading-[1.05] text-espresso md:text-6xl">
+          Perfection personified.
+        </h2>
         <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
-          Soft, defined curls that move like your own, the texture everyone asks about, and no one can tell apart.
+          Soft, defined curls that move like your own, the texture everyone asks about, and no one
+          can tell apart.
         </p>
-        <Button asChild className="h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light">
-          <Link to="/shop/$slug" params={{ slug: product?.handle ?? "kimi-curl" }}>Check now <ArrowRight /></Link>
+        <Button
+          asChild
+          className="h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light"
+        >
+          <Link to="/shop/$slug" params={{ slug: product?.handle ?? "kimi-curl" }}>
+            Check now <ArrowRight />
+          </Link>
         </Button>
       </div>
     </section>
@@ -579,17 +682,29 @@ function MuseStrip() {
       </div>
       <div className="overflow-hidden">
         <div className="marquee flex w-max gap-3 md:gap-5">
-          {[...Array(4)].flatMap(() => [
-            image("image.home.customer.1", ugc1),
-            image("image.home.customer.2", ugc2),
-            image("image.home.customer.3", ugc3),
-            image("image.home.customer.4", ugc4),
-          ]).map((src, i) => (
-            <div key={i} className="relative aspect-[3/4] w-48 shrink-0 overflow-hidden bg-sand md:w-72">
-              <img src={src} alt="Customer wearing Melanvée" loading="lazy" className="h-full w-full object-cover" />
-              <div className="absolute bottom-3 left-3 font-serif text-xs italic text-cream">@melanvee.muse</div>
-            </div>
-          ))}
+          {[...Array(4)]
+            .flatMap(() => [
+              image("image.home.customer.1", ugc1),
+              image("image.home.customer.2", ugc2),
+              image("image.home.customer.3", ugc3),
+              image("image.home.customer.4", ugc4),
+            ])
+            .map((src, i) => (
+              <div
+                key={i}
+                className="relative aspect-[3/4] w-48 shrink-0 overflow-hidden bg-sand md:w-72"
+              >
+                <img
+                  src={src}
+                  alt="Customer wearing Melanvée"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute bottom-3 left-3 font-serif text-xs italic text-cream">
+                  @melanvee.muse
+                </div>
+              </div>
+            ))}
         </div>
       </div>
     </section>
@@ -598,10 +713,22 @@ function MuseStrip() {
 
 /* -------------------- PROMISES -------------------- */
 const PROMISES = [
-  { icon: Gem, t: "100% Human Hair", d: "Only the finest, ethically sourced virgin hair. 100% natural human hair." },
-  { icon: Truck, t: "Fast and Reliable Delivery", d: "From our shelves to your crown, speedy worldwide shipping you can count on." },
+  {
+    icon: Gem,
+    t: "100% Human Hair",
+    d: "Only the finest, ethically sourced virgin hair. 100% natural human hair.",
+  },
+  {
+    icon: Truck,
+    t: "Fast and Reliable Delivery",
+    d: "From our shelves to your crown, speedy worldwide shipping you can count on.",
+  },
   { icon: Leaf, t: "Eco Friendly Packaging", d: "All packaging is recyclable and eco conscious." },
-  { icon: Droplets, t: "No Harsh Chemicals", d: "Never chemically processed, so your hair stays soft, healthy and true to its natural texture." },
+  {
+    icon: Droplets,
+    t: "No Harsh Chemicals",
+    d: "Never chemically processed, so your hair stays soft, healthy and true to its natural texture.",
+  },
 ];
 
 function Promises() {
@@ -618,7 +745,11 @@ function Promises() {
   return (
     <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe mx-auto max-w-3xl">
-        <div ref={track} onScroll={onScroll} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
+        <div
+          ref={track}
+          onScroll={onScroll}
+          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]"
+        >
           {PROMISES.map(({ icon: Icon, t, d }) => (
             <div key={t} className="w-full shrink-0 snap-center space-y-4 px-4 text-center">
               <Icon strokeWidth={1.2} size={34} className="mx-auto text-cocoa" />
@@ -629,8 +760,13 @@ function Promises() {
         </div>
         <div className="mt-8 flex justify-center gap-3">
           {PROMISES.map((p, i) => (
-            <button key={p.t} type="button" onClick={() => go(i)} aria-label={`Show ${p.t}`}
-              className={`h-2.5 rounded-full transition-all ${active === i ? "w-8 bg-cocoa" : "w-2.5 bg-cocoa/30"}`} />
+            <button
+              key={p.t}
+              type="button"
+              onClick={() => go(i)}
+              aria-label={`Show ${p.t}`}
+              className={`h-2.5 rounded-full transition-all ${active === i ? "w-8 bg-cocoa" : "w-2.5 bg-cocoa/30"}`}
+            />
           ))}
         </div>
       </div>
@@ -761,7 +897,17 @@ function FAQSection() {
   const faqs = Array.from({ length: 6 }, (_, index) => {
     const number = index + 1;
     return [text(`home.faq.q${number}`, ""), text(`home.faq.a${number}`, "")] as [string, string];
-  }).filter(([question]) => question).map(([question, answer]) => [question, /packs|bundles/i.test(question) ? `For crochet hair, choose ${HAIR_QUANTITIES.crochet.standard} packs, or ${HAIR_QUANTITIES.crochet.extra} for extra fullness. For bundles, choose ${HAIR_QUANTITIES.bundles.standard} or ${HAIR_QUANTITIES.bundles.extra}.` : answer] as [string, string]);
+  })
+    .filter(([question]) => question)
+    .map(
+      ([question, answer]) =>
+        [
+          question,
+          /packs|bundles/i.test(question)
+            ? `For crochet hair, choose ${HAIR_QUANTITIES.crochet.standard} packs, or ${HAIR_QUANTITIES.crochet.extra} for extra fullness. For bundles, choose ${HAIR_QUANTITIES.bundles.standard} or ${HAIR_QUANTITIES.bundles.extra}.`
+            : answer,
+        ] as [string, string],
+    );
   return (
     <section className="container-luxe py-12 md:py-16">
       <div className="grid md:grid-cols-3 gap-12">
