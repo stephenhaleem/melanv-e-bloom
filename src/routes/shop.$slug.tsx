@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Heart, ChevronLeft, Check, Truck, Sparkles, ShieldCheck } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { Price } from "@/lib/currency";
@@ -64,7 +64,10 @@ function AvailableProductPage() {
   const { text } = useSiteContent();
   const { product: loadedProduct, related }: { product: ShopifyProduct; related: ShopifyProduct[] } =
     Route.useLoaderData();
-  const product = visibleCatalog([loadedProduct])[0] ?? loadedProduct;
+  const product = useMemo(
+    () => visibleCatalog([loadedProduct])[0] ?? loadedProduct,
+    [loadedProduct],
+  );
   const { add } = useCart();
   const firstVariant =
     product.variants.edges.find(({ node }) => node.availableForSale)?.node ??
