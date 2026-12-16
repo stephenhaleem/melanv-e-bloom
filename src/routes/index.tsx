@@ -20,7 +20,7 @@ import hero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import colUpart from "@/assets/447469336440_s_whatsapp_net-3A2D747321F0F647FBB7.jpg";
 import colTextured from "@/assets/447469336440_s_whatsapp_net-3A4346D5CBCAB552BB15.jpg";
 import colPonytail from "@/assets/447469336440_s_whatsapp_net-3AEEFEA318EDF69D9568.jpg";
-import communityVideo1 from "@/assets/community-video-1.mp4";
+import communityVideo1 from "@/assets/5.mp4";
 import communityVideo2 from "@/assets/community-video-2.mp4";
 import communityVideo3 from "@/assets/community-video-3.mp4";
 import communityVideo4 from "@/assets/community-video-4.mp4";
@@ -698,10 +698,18 @@ function CommunityFilms() {
           <button
             type="button"
             onClick={() => setAutoScrollPaused((paused) => !paused)}
-            aria-label={autoScrollPaused ? "Resume automatic video scrolling" : "Pause automatic video scrolling"}
+            aria-label={
+              autoScrollPaused
+                ? "Resume automatic video scrolling"
+                : "Pause automatic video scrolling"
+            }
             className="inline-flex items-center gap-2 text-xs font-medium uppercase text-cocoa underline underline-offset-4"
           >
-            {autoScrollPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+            {autoScrollPaused ? (
+              <Play size={13} aria-hidden="true" />
+            ) : (
+              <Pause size={13} aria-hidden="true" />
+            )}
             {autoScrollPaused ? "Play" : "Pause"}
           </button>
         )}
