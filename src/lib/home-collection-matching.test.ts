@@ -9,6 +9,8 @@ const products = [
   { title: "Lola Bouncy", productType: "Layered Wigs" },
   { title: "Alima Bouncy", productType: "Half Wig" },
   { title: "Burmese Crochet", productType: "Crochet" },
+  { title: "Kinky Curl Crochet Hair", productType: "Crochet" },
+  { title: "Kinky Curl Crotchet Hair", productType: "Crochet" },
   { title: "Zuri Kinky Straight", productType: "U/V Part Wigs" },
 ];
 
@@ -22,6 +24,6 @@ test("U/V part and half-wig home groups show the shared featured wig set", () =>
 test("crochet home group shows crochet products only", () => {
   assert.deepEqual(
     products.filter((product) => matchesHomeStyleGroup(product, "crochet")).map((product) => product.title),
-    ["Burmese Crochet"],
+    ["Burmese Crochet", "Kinky Curl Crochet Hair", "Kinky Curl Crotchet Hair"],
   );
 });

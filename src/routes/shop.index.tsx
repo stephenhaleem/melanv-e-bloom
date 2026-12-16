@@ -45,7 +45,10 @@ export const Route = createFileRoute("/shop/")({
 function ShopPage() {
   const { text } = useSiteContent();
   const { collections: loadedCollections, products: loadedProducts } = Route.useLoaderData();
-  const visibleProducts = visibleCatalog(loadedProducts).filter((product) => !isHotTools(product));
+  const visibleProducts = visibleCatalog([
+    ...loadedProducts,
+    ...loadedCollections.flatMap((collection) => collection.products),
+  ]).filter((product) => !isHotTools(product));
   const collections = loadedCollections
     .filter((collection) => !isRetiredEdit(`${collection.title} ${collection.handle}`))
     .map((collection) => ({ ...collection, products: isHotTools(collection) ? [] : visibleCatalog(collection.products) }))

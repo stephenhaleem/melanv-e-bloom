@@ -7,7 +7,7 @@ type StorefrontProduct = {
 
 export function matchesHomeStyleGroup(product: StorefrontProduct, group: HomeStyleGroup): boolean {
   if (group === "crochet") {
-    return /crochet/i.test(`${product.title} ${product.productType}`);
+    return /cro(?:t)?chet/i.test(`${product.title} ${product.productType}`);
   }
 
   return /kimi curl|zora coil|bouncy/i.test(product.title);
