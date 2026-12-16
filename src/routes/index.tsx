@@ -32,10 +32,12 @@ import colBundles from "@/assets/collection-bundles.jpg";
 import whyMelanveeImage from "@/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg";
 import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import textureCloseup from "@/assets/texture-closeup.jpg";
-import ugc1 from "@/assets/ugc-1.jpg";
-import ugc2 from "@/assets/ugc-2.jpg";
-import ugc3 from "@/assets/ugc-3.jpg";
-import ugc4 from "@/assets/ugc-4.jpg";
+import ugc1 from "@/assets/muse.jpg";
+import ugc2 from "@/assets/muse3.jpg";
+import ugc3 from "@/assets/447469336440_s_whatsapp_net-3A3F17458458626B0C41.jpg";
+import ugc4 from "@/assets/447469336440_s_whatsapp_net-3A68E592FDACAE68CB1E.jpg";
+import ugc5 from "@/assets/447469336440_s_whatsapp_net-3A81FCBA5506D712999E.jpg";
+import ugc6 from "@/assets/447469336440_s_whatsapp_net-3AC6C4FEC0508828BDFA.jpg";
 import { TextureFilm } from "@/components/site/TextureFilm";
 import { Button } from "@/components/ui/button";
 import { HAIR_QUANTITIES } from "@/lib/hair-quantity";
@@ -828,6 +830,8 @@ function MuseStrip() {
               image("image.home.customer.2", ugc2),
               image("image.home.customer.3", ugc3),
               image("image.home.customer.4", ugc4),
+              image("image.home.customer.5", ugc5),
+              image("image.home.customer.6", ugc6),
             ])
             .map((src, i) => (
               <div
