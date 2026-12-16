@@ -297,13 +297,13 @@ function ValueProps() {
 }
 
 /* -------------------- COLLECTIONS -------------------- */
-const HOME_COLLECTIONS: { title: string; note: string; img: string; comingSoon?: boolean }[] = [
-  { title: "U/V Part Wigs", note: "Seamless leave-out", img: colUpart },
-  { title: "Half Wigs", note: "Half the install", img: colTextured },
-  { title: "Crochet Hair", note: "Made for crochet installs", img: textureCloseup },
-  { title: "4C Edges Wigs", note: "Edges that match yours", img: colPonytail, comingSoon: true },
-  { title: "Bundles", note: "Raw textured weft", img: colBundles },
-  { title: "Clip-Ins", note: "Texture, added your way", img: clipTextured },
+const HOME_COLLECTIONS: { title: string; group: string; note: string; img: string; comingSoon?: boolean }[] = [
+  { title: "U/V Part Wigs", group: "u-v-part-wigs", note: "Seamless leave-out", img: colUpart },
+  { title: "Half Wigs", group: "half-wigs", note: "Half the install", img: colTextured },
+  { title: "Crochet Hair", group: "crochet", note: "Made for crochet installs", img: textureCloseup },
+  { title: "4C Edges Wigs", group: "4c-edges-wigs", note: "Edges that match yours", img: colPonytail, comingSoon: true },
+  { title: "Bundles", group: "bundles", note: "Raw textured weft", img: colBundles },
+  { title: "Clip-Ins", group: "clip-ins", note: "Texture, added your way", img: clipTextured },
 ];
 
 function Collections({ crochetImage }: { crochetImage?: string }) {
@@ -357,7 +357,7 @@ function Collections({ crochetImage }: { crochetImage?: string }) {
             ) : (
               <Link
                 to="/shop"
-                search={{ view: "style", group: c.title }}
+                search={{ view: "style", group: c.group }}
                 key={c.title}
                 className="group block"
               >

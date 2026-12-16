@@ -3,13 +3,14 @@ import { SiteLayout } from "@/components/site/Layout";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TEXTURE_GROUPS } from "@/lib/shopping-groups";
+import { matchesHomeStyleGroup } from "@/lib/home-collection-matching";
 import { z } from "zod";
 import { Price } from "@/lib/currency";
 import {
   getCollectionsWithProducts,
+  getProducts,
   getProductImage,
   getStartingPrice,
-  type ShopifyCollectionWithProducts,
   type ShopifyProduct,
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
@@ -18,7 +19,10 @@ import { storefrontCopy } from "@/lib/storefront-copy";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: z.object({ view: z.enum(["style", "texture"]).optional().default("style"), group: z.string().optional() }),
-  loader: () => getCollectionsWithProducts(),
+  loader: async () => {
+    const [collections, products] = await Promise.all([getCollectionsWithProducts(), getProducts(50)]);
+    return { collections, products };
+  },
   head: () => ({
     meta: [
       { title: "Shop | MELANVÉE" },
@@ -40,7 +44,8 @@ export const Route = createFileRoute("/shop/")({
 
 function ShopPage() {
   const { text } = useSiteContent();
-  const loadedCollections: ShopifyCollectionWithProducts[] = Route.useLoaderData();
+  const { collections: loadedCollections, products: loadedProducts } = Route.useLoaderData();
+  const visibleProducts = visibleCatalog(loadedProducts).filter((product) => !isHotTools(product));
   const collections = loadedCollections
     .filter((collection) => !isRetiredEdit(`${collection.title} ${collection.handle}`))
     .map((collection) => ({ ...collection, products: isHotTools(collection) ? [] : visibleCatalog(collection.products) }))
@@ -59,19 +64,39 @@ function ShopPage() {
     }
     void navigate({ search });
   }
-  const products = Array.from(
-    new Map(
-      collections.flatMap((collection) => collection.products).map((p) => [p.id, p]),
-    ).values(),
-  );
+  const products = Array.from(new Map(visibleProducts.map((product) => [product.id, product])).values());
 
   const baseGroups = view === "texture"
     ? TEXTURE_GROUPS.map((texture) => ({ id: texture.handle, handle: texture.handle, title: texture.title, description: "", products: products.filter((product) => product.productType !== "Hot Tools" && texture.match.some((match) => product.title.toLowerCase().includes(match))) }))
     : collections;
-  const groups = view === "style" && group === "Clip-Ins" && !baseGroups.some((item) => item.title === "Clip-Ins")
-    ? [...baseGroups, { id: "clip-ins", handle: "clip-ins", title: "Clip-Ins", description: "Textured clip-in pieces for a seamless switch-up.", products: [] }]
+  const homeStyleGroups = [
+    { id: "u-v-part-wigs", handle: "u-v-part-wigs", title: "U/V Part Wigs", description: "Kimi Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "u-v-part-wigs")) },
+    { id: "half-wigs", handle: "half-wigs", title: "Half Wigs", description: "Kimi Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "half-wigs")) },
+    { id: "crochet", handle: "crochet", title: "Crochet Hair", description: "Protective crochet styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "crochet")) },
+  ];
+  const featuredGroups = [
+    { id: "bundles", handle: "bundles", title: "Bundles", description: "Raw textured weft.", products: [] },
+    { id: "clip-ins", handle: "clip-ins", title: "Clip-Ins", description: "Textured clip-in pieces for a seamless switch-up.", products: [] },
+  ];
+  const groups = view === "style"
+    ? [
+        ...homeStyleGroups,
+        ...baseGroups.filter((item) =>
+          !homeStyleGroups.some((featured) => item.handle === featured.handle || item.title === featured.title),
+        ),
+        ...featuredGroups.filter((featured) =>
+          !baseGroups.some((item) => item.handle === featured.handle || item.title === featured.title),
+        ),
+      ]
     : baseGroups;
-  const visibleGroups = group ? groups.filter((item) => item.handle === group || item.title === group) : groups;
+  const groupAliases: Record<string, string> = {
+    "Half Wigs": "half-wigs",
+    "Crochet Hair": "crochet",
+  };
+  const selectedGroup = groupAliases[group ?? ""] ?? group;
+  const visibleGroups = selectedGroup
+    ? groups.filter((item) => item.handle === selectedGroup || item.title === selectedGroup)
+    : groups;
 
   return (
     <SiteLayout>
@@ -143,6 +168,15 @@ function ShopPage() {
           </section>
         );
       })}
+
+      {group && visibleGroups.length === 0 && (
+        <section className="bg-ivory py-16">
+          <div className="container-luxe text-center">
+            <p role="status" className="text-muted-foreground">No collection found for this selection.</p>
+            <Button variant="link" onClick={() => changeView({ view })}>View all {view === "style" ? "styles" : "textures"}</Button>
+          </div>
+        </section>
+      )}
 
       <section className="bg-cocoa text-cream py-14">
         <div className="container-luxe flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
