@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { fetchReviews, submitReview, type Review } from "@/lib/reviews";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export function ProductReviews({ productId }: { productId: string }) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [loadError, setLoadError] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -97,12 +104,21 @@ export function ProductReviews({ productId }: { productId: string }) {
                 {(review.photoUrls.length > 0 || review.videoUrls.length > 0) && (
                   <div className="grid grid-cols-3 gap-2 mt-4">
                     {review.photoUrls.map((url) => (
-                      <img
+                      <button
                         key={url}
-                        src={url}
-                        alt={`Photo shared by ${review.name}`}
-                        className="aspect-square object-cover"
-                      />
+                        type="button"
+                        onClick={() =>
+                          setSelectedPhoto({ src: url, alt: `Photo shared by ${review.name}` })
+                        }
+                        aria-label={`View larger photo shared by ${review.name}`}
+                        className="aspect-square overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cocoa"
+                      >
+                        <img
+                          src={url}
+                          alt={`Photo shared by ${review.name}`}
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
                     ))}
                     {review.videoUrls.map((url) => (
                       <video key={url} src={url} controls className="aspect-square object-cover" />
@@ -207,6 +223,26 @@ export function ProductReviews({ productId }: { productId: string }) {
           </button>
         </form>
       </div>
+      <Dialog
+        open={selectedPhoto !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedPhoto(null);
+        }}
+      >
+        <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-none border-border bg-background p-6 shadow-xl">
+          <DialogTitle className="sr-only">Review photo</DialogTitle>
+          <DialogDescription className="sr-only">
+            {selectedPhoto?.alt ?? "Enlarged customer review photo"}
+          </DialogDescription>
+          {selectedPhoto && (
+            <img
+              src={selectedPhoto.src}
+              alt={selectedPhoto.alt}
+              className="mx-auto max-h-[calc(100dvh-8rem)] max-w-full object-contain"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

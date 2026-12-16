@@ -11,13 +11,29 @@ export function TextureFilm({ poster }: { poster: string }) {
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (
+      navigator as Navigator & {
+        connection?: {
+          saveData?: boolean;
+          effectiveType?: string;
+          addEventListener: (type: "change", listener: () => void) => void;
+          removeEventListener: (type: "change", listener: () => void) => void;
+        };
+      }
+    ).connection;
     const update = () => {
-      setEnabled(!preference.matches);
-      if (preference.matches) video.current?.pause();
+      const saveData = connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+      const shouldPlay = !preference.matches && !saveData;
+      setEnabled(shouldPlay);
+      if (!shouldPlay) video.current?.pause();
     };
     update();
     preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
+    connection?.addEventListener("change", update);
+    return () => {
+      preference.removeEventListener("change", update);
+      connection?.removeEventListener("change", update);
+    };
   }, []);
 
   async function toggle() {

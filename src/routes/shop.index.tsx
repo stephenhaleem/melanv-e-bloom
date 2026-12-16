@@ -5,12 +5,10 @@ import { Button } from "@/components/ui/button";
 import { TEXTURE_GROUPS } from "@/lib/shopping-groups";
 import { matchesHomeStyleGroup } from "@/lib/home-collection-matching";
 import { z } from "zod";
-import { Price } from "@/lib/currency";
 import {
   getCollectionsWithProducts,
   getProducts,
   getProductImage,
-  getStartingPrice,
   type ShopifyProduct,
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
@@ -233,12 +231,9 @@ function ProductCard({ product: p }: { product: ShopifyProduct }) {
             {p.title}
           </h3>
         </Link>
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-muted-foreground text-[0.7rem] tracking-[0.18em] uppercase">
-            {optionSummary || "Available now"}
-          </span>
-          <Price gbp={getStartingPrice(p)} className="text-cocoa font-medium" />
-        </div>
+        <p className="text-muted-foreground text-[0.7rem] tracking-[0.18em] uppercase">
+          {optionSummary || "Available now"}
+        </p>
       </div>
     </div>
   );

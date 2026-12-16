@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
-import { Price } from "@/lib/currency";
 import { useCart } from "@/lib/cart";
-import { getProductImage, getProducts, getStartingPrice, type ShopifyProduct } from "@/lib/shopify";
+import { getProductImage, getProducts, type ShopifyProduct } from "@/lib/shopify";
 import {
   Gem,
   Star,
@@ -11,16 +10,24 @@ import {
   ChevronDown,
   ArrowRight,
   Play,
+  Pause,
   Leaf,
   Truck,
   Droplets,
 } from "lucide-react";
-import { useRef, useState } from "react";
-import film from "@/assets/melanvee-texture-film.mp4.asset.json";
+import { useCallback, useEffect, useRef, useState } from "react";
 import hero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import colUpart from "@/assets/447469336440_s_whatsapp_net-3A2D747321F0F647FBB7.jpg";
 import colTextured from "@/assets/447469336440_s_whatsapp_net-3A4346D5CBCAB552BB15.jpg";
 import colPonytail from "@/assets/447469336440_s_whatsapp_net-3AEEFEA318EDF69D9568.jpg";
+import communityVideo1 from "@/assets/community-video-1.mp4";
+import communityVideo2 from "@/assets/community-video-2.mp4";
+import communityVideo3 from "@/assets/community-video-3.mp4";
+import communityVideo4 from "@/assets/community-video-4.mp4";
+import communityVideo5 from "@/assets/community-video-5.mp4";
+import communityVideo6 from "@/assets/1.mp4";
+import communityVideo7 from "@/assets/2.mp4";
+import communityVideo8 from "@/assets/3.mp4";
 import colBundles from "@/assets/collection-bundles.jpg";
 import whyMelanveeImage from "@/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg";
 import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
@@ -33,6 +40,7 @@ import { TextureFilm } from "@/components/site/TextureFilm";
 import { Button } from "@/components/ui/button";
 import { HAIR_QUANTITIES } from "@/lib/hair-quantity";
 import { useSiteContent } from "@/lib/site-content";
+import { getQuickAddVariant } from "@/lib/quick-add-variant";
 import { visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/")({
@@ -297,11 +305,28 @@ function ValueProps() {
 }
 
 /* -------------------- COLLECTIONS -------------------- */
-const HOME_COLLECTIONS: { title: string; group: string; note: string; img: string; comingSoon?: boolean }[] = [
+const HOME_COLLECTIONS: {
+  title: string;
+  group: string;
+  note: string;
+  img: string;
+  comingSoon?: boolean;
+}[] = [
   { title: "U/V Part Wigs", group: "u-v-part-wigs", note: "Seamless leave-out", img: colUpart },
   { title: "Half Wigs", group: "half-wigs", note: "Half the install", img: colTextured },
-  { title: "Crochet Hair", group: "crochet", note: "Made for crochet installs", img: textureCloseup },
-  { title: "4C Edges Wigs", group: "4c-edges-wigs", note: "Edges that match yours", img: colPonytail, comingSoon: true },
+  {
+    title: "Crochet Hair",
+    group: "crochet",
+    note: "Made for crochet installs",
+    img: textureCloseup,
+  },
+  {
+    title: "4C Edges Wigs",
+    group: "4c-edges-wigs",
+    note: "Edges that match yours",
+    img: colPonytail,
+    comingSoon: true,
+  },
   { title: "Bundles", group: "bundles", note: "Raw textured weft", img: colBundles },
   { title: "Clip-Ins", group: "clip-ins", note: "Texture, added your way", img: clipTextured },
 ];
@@ -384,7 +409,7 @@ function Bestsellers({
   const [errorId, setErrorId] = useState<string | null>(null);
 
   async function quickAdd(product: ShopifyProduct) {
-    const variant = product.variants.edges.find(({ node }) => node.availableForSale)?.node;
+    const variant = getQuickAddVariant(product);
     if (!variant) return;
     setAddingId(product.id);
     setErrorId(null);
@@ -463,14 +488,18 @@ function ProductCard({
   error: boolean;
   onQuickAdd: () => void;
 }) {
-  const variant = product.variants.edges.find(({ node }) => node.availableForSale)?.node;
+  const variant = getQuickAddVariant(product);
+  const hasAvailableVariant = product.variants.edges.some(({ node }) => node.availableForSale);
+  const hasLengthOption = product.options.some((option) =>
+    option.name.toLowerCase().includes("length"),
+  );
 
   return (
     <div className="group">
       <div className="relative aspect-[4/5] overflow-hidden bg-sand">
         <Link to="/shop/$slug" params={{ slug: product.handle }} className="block h-full">
           <img
-            src={getProductImage(product)}
+            src={getProductImage(product) || textureCloseup}
             alt={product.title}
             loading="lazy"
             width={1000}
@@ -489,17 +518,24 @@ function ProductCard({
           disabled={!variant || adding}
           className="absolute inset-x-3 bottom-3 h-10 rounded-none bg-cocoa text-cream text-[0.65rem] uppercase transition-all duration-300 hover:bg-espresso disabled:opacity-60 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
         >
-          {adding ? "Adding…" : added ? "Added" : variant ? "Quick add" : "Sold out"}
+          {adding
+            ? "Adding…"
+            : added
+              ? "Added"
+              : variant
+                ? hasLengthOption
+                  ? "Quick add · 20″"
+                  : "Quick add"
+                : hasAvailableVariant && hasLengthOption
+                  ? "20″ unavailable"
+                  : "Sold out"}
         </Button>
       </div>
       <div className="pt-4 space-y-1">
         <Link to="/shop/$slug" params={{ slug: product.handle }} className="block">
           <h3 className="font-serif text-lg text-espresso">{product.title}</h3>
         </Link>
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-muted-foreground">{product.productType || "The Collection"}</span>
-          <Price gbp={getStartingPrice(product)} className="text-cocoa font-medium" />
-        </div>
+        <p className="text-sm text-muted-foreground">{product.productType || "The Collection"}</p>
         {error && (
           <p role="alert" className="text-xs text-destructive">
             Couldn’t add to bag. Try again.
@@ -565,15 +601,37 @@ function WhyMelanvee() {
 function CommunityFilms() {
   const { image } = useSiteContent();
   const track = useRef<HTMLDivElement>(null);
-  const showNext = () =>
-    track.current?.scrollBy({ left: track.current.clientWidth * 0.8, behavior: "smooth" });
-  const posters = [
-    image("image.home.customer.1", ugc1),
-    image("image.home.customer.2", ugc2),
-    image("image.home.customer.3", ugc3),
-    image("image.home.customer.4", ugc4),
-    image("image.home.customer.2", ugc2),
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [autoScrollPaused, setAutoScrollPaused] = useState(false);
+  const [pointerOverTrack, setPointerOverTrack] = useState(false);
+  const showNext = useCallback(() => {
+    if (track.current) advanceCommunitySlider(track.current);
+  }, []);
+  const films = [
+    { src: communityVideo1, poster: image("image.home.customer.1", ugc1) },
+    { src: communityVideo2, poster: image("image.home.customer.2", ugc2) },
+    { src: communityVideo3, poster: image("image.home.customer.3", ugc3) },
+    { src: communityVideo4, poster: image("image.home.customer.4", ugc4) },
+    { src: communityVideo5, poster: image("image.home.customer.2", ugc2) },
+    { src: communityVideo6, poster: image("image.home.customer.1", ugc1) },
+    { src: communityVideo7, poster: image("image.home.customer.3", ugc3) },
+    { src: communityVideo8, poster: image("image.home.customer.4", ugc4) },
   ];
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const updateMotionPreference = () => setMotionAllowed(preference.matches);
+    updateMotionPreference();
+    preference.addEventListener("change", updateMotionPreference);
+    return () => preference.removeEventListener("change", updateMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (!motionAllowed || autoScrollPaused || pointerOverTrack) return;
+    const timer = window.setInterval(showNext, 5000);
+    return () => window.clearInterval(timer);
+  }, [autoScrollPaused, motionAllowed, pointerOverTrack, showNext]);
+
   return (
     <section className="bg-cream py-10 md:py-14">
       <div className="container-luxe mx-auto max-w-3xl space-y-4 text-center">
@@ -608,44 +666,137 @@ function CommunityFilms() {
           ref={track}
           className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:gap-5 md:px-10"
           aria-label="Community videos, swipe left to see more"
+          onMouseEnter={() => setPointerOverTrack(true)}
+          onMouseLeave={() => setPointerOverTrack(false)}
+          onPointerDown={() => setAutoScrollPaused(true)}
         >
-          {posters.map((poster, i) => (
-            <div
-              key={i}
-              className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72"
-            >
-              <video
-                src={film.url}
-                poster={poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                className="h-full w-full object-cover"
-              />
-            </div>
+          {[...films, ...films].map(({ src, poster }, index) => (
+            <CommunityFilmCard
+              key={`${src}-${index}`}
+              src={src}
+              poster={poster}
+              motionAllowed={motionAllowed}
+              ariaHidden={index >= films.length}
+            />
           ))}
         </div>
         <button
           type="button"
-          onClick={showNext}
+          onClick={() => {
+            setAutoScrollPaused(true);
+            showNext();
+          }}
           aria-label="Show more community videos"
           className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-cocoa/20 bg-ivory/95 text-burgundy shadow-lg transition-colors hover:bg-burgundy hover:text-cream md:right-6"
         >
           <ArrowRight size={20} aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs font-medium uppercase text-cocoa">
-        Swipe left for more <ArrowRight size={14} aria-hidden="true" />
-      </p>
+      <div className="mt-4 flex items-center justify-center gap-5">
+        <p className="flex items-center gap-2 text-center text-xs font-medium uppercase text-cocoa">
+          Swipe left for more <ArrowRight size={14} aria-hidden="true" />
+        </p>
+        {motionAllowed && (
+          <button
+            type="button"
+            onClick={() => setAutoScrollPaused((paused) => !paused)}
+            aria-label={autoScrollPaused ? "Resume automatic video scrolling" : "Pause automatic video scrolling"}
+            className="inline-flex items-center gap-2 text-xs font-medium uppercase text-cocoa underline underline-offset-4"
+          >
+            {autoScrollPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+            {autoScrollPaused ? "Play" : "Pause"}
+          </button>
+        )}
+      </div>
     </section>
   );
 }
 
+function CommunityFilmCard({
+  src,
+  poster,
+  motionAllowed,
+  ariaHidden = false,
+}: {
+  src: string;
+  poster: string;
+  motionAllowed: boolean;
+  ariaHidden?: boolean;
+}) {
+  const card = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+
+  useEffect(() => {
+    if (!motionAllowed) return;
+    const element = card.current;
+    if (!element) return;
+    if (!("IntersectionObserver" in window)) {
+      setNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => setNearViewport(entry.isIntersecting), {
+      rootMargin: "200px",
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [motionAllowed]);
+
+  return (
+    <div
+      ref={card}
+      aria-hidden={ariaHidden}
+      className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72"
+    >
+      {motionAllowed && nearViewport ? (
+        <>
+          <img
+            src={poster}
+            alt="Customer wearing MELANVÉE hair"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <video
+            src={src}
+            poster={poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="relative h-full w-full object-cover"
+          />
+        </>
+      ) : (
+        <img
+          src={poster}
+          alt="Customer wearing MELANVÉE hair"
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+      )}
+    </div>
+  );
+}
+
+function advanceCommunitySlider(track: HTMLDivElement) {
+  const firstCard = track.firstElementChild;
+  if (!(firstCard instanceof HTMLElement)) return;
+  const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+  const distance = firstCard.getBoundingClientRect().width + gap;
+  const maxScroll = track.scrollWidth - track.clientWidth;
+
+  if (maxScroll <= 0 || track.scrollLeft + distance > maxScroll + 1) {
+    track.scrollTo({ left: 0, behavior: "smooth" });
+  } else {
+    track.scrollBy({ left: distance, behavior: "smooth" });
+  }
+}
+
 /* -------------------- PERFECTION PERSONIFIED -------------------- */
 function PerfectionPersonified({ product }: { product: ShopifyProduct | undefined }) {
-  const img = product ? getProductImage(product) : ugc2;
+  const img = (product && getProductImage(product)) || ugc2;
   return (
     <section className="container-luxe grid items-center gap-12 py-12 md:grid-cols-2 md:py-16">
       <div className="aspect-[4/5] overflow-hidden bg-sand">
