@@ -599,7 +599,6 @@ function WhyMelanvee() {
 
 /* -------------------- COMMUNITY FILMS -------------------- */
 function CommunityFilms() {
-  const { image } = useSiteContent();
   const track = useRef<HTMLDivElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [autoScrollPaused, setAutoScrollPaused] = useState(false);
@@ -608,14 +607,14 @@ function CommunityFilms() {
     if (track.current) advanceCommunitySlider(track.current);
   }, []);
   const films = [
-    { src: communityVideo1, poster: image("image.home.customer.1", ugc1) },
-    { src: communityVideo2, poster: image("image.home.customer.2", ugc2) },
-    { src: communityVideo3, poster: image("image.home.customer.3", ugc3) },
-    { src: communityVideo4, poster: image("image.home.customer.4", ugc4) },
-    { src: communityVideo5, poster: image("image.home.customer.2", ugc2) },
-    { src: communityVideo6, poster: image("image.home.customer.1", ugc1) },
-    { src: communityVideo7, poster: image("image.home.customer.3", ugc3) },
-    { src: communityVideo8, poster: image("image.home.customer.4", ugc4) },
+    communityVideo6,
+    communityVideo7,
+    communityVideo8,
+    communityVideo1,
+    communityVideo2,
+    communityVideo3,
+    communityVideo4,
+    communityVideo5,
   ];
 
   useEffect(() => {
@@ -628,7 +627,7 @@ function CommunityFilms() {
 
   useEffect(() => {
     if (!motionAllowed || autoScrollPaused || pointerOverTrack) return;
-    const timer = window.setInterval(showNext, 5000);
+    const timer = window.setInterval(showNext, 3000);
     return () => window.clearInterval(timer);
   }, [autoScrollPaused, motionAllowed, pointerOverTrack, showNext]);
 
@@ -670,11 +669,10 @@ function CommunityFilms() {
           onMouseLeave={() => setPointerOverTrack(false)}
           onPointerDown={() => setAutoScrollPaused(true)}
         >
-          {[...films, ...films].map(({ src, poster }, index) => (
+          {[...films, ...films].map((src, index) => (
             <CommunityFilmCard
               key={`${src}-${index}`}
               src={src}
-              poster={poster}
               motionAllowed={motionAllowed}
               ariaHidden={index >= films.length}
             />
@@ -714,12 +712,10 @@ function CommunityFilms() {
 
 function CommunityFilmCard({
   src,
-  poster,
   motionAllowed,
   ariaHidden = false,
 }: {
   src: string;
-  poster: string;
   motionAllowed: boolean;
   ariaHidden?: boolean;
 }) {
@@ -748,31 +744,15 @@ function CommunityFilmCard({
       aria-hidden={ariaHidden}
       className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72"
     >
-      {motionAllowed && nearViewport ? (
-        <>
-          <img
-            src={poster}
-            alt="Customer wearing MELANVÉE hair"
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <video
-            src={src}
-            poster={poster}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            className="relative h-full w-full object-cover"
-          />
-        </>
-      ) : (
-        <img
-          src={poster}
-          alt="Customer wearing MELANVÉE hair"
-          loading="lazy"
+      {motionAllowed && nearViewport && (
+        <video
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
           className="h-full w-full object-cover"
         />
       )}
