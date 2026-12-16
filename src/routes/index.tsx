@@ -22,6 +22,7 @@ import colUpart from "@/assets/447469336440_s_whatsapp_net-3A2D747321F0F647FBB7.
 import colTextured from "@/assets/447469336440_s_whatsapp_net-3A4346D5CBCAB552BB15.jpg";
 import colPonytail from "@/assets/447469336440_s_whatsapp_net-3AEEFEA318EDF69D9568.jpg";
 import colBundles from "@/assets/collection-bundles.jpg";
+import whyMelanveeImage from "@/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg";
 import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
 import textureCloseup from "@/assets/texture-closeup.jpg";
 import ugc1 from "@/assets/ugc-1.jpg";
@@ -517,7 +518,7 @@ function WhyMelanvee() {
       <div className="container-luxe grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
         <div className="relative aspect-[4/5] overflow-hidden">
           <img
-            src="src/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg"
+            src={whyMelanveeImage}
             alt="Close-up of natural curls"
             loading="lazy"
             width={1200}
