@@ -844,9 +844,6 @@ function MuseStrip() {
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute bottom-3 left-3 font-serif text-xs italic text-cream">
-                  @melanvee.muse
-                </div>
               </div>
             ))}
         </div>
