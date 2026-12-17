@@ -54,6 +54,13 @@ function ShopPage() {
   if (!collections.some((collection) => isHotTools(collection))) {
     collections.push({ id: "hot-tools", handle: "hot-tools", title: "Hot Tools", description: "", products: [] });
   }
+  const textureStyleCollections = collections.filter((collection) => {
+    const title = collection.title.toLowerCase().trim();
+    const handle = collection.handle.toLowerCase().trim();
+    return /^(curly|bouncy|straight)(?:[\s-]+wigs)?$/.test(title)
+      || /^(curly|bouncy|straight)(?:-+wigs)?$/.test(handle);
+  });
+  const styleCollections = collections.filter((collection) => !textureStyleCollections.includes(collection));
   const { view, group } = Route.useSearch();
   const navigate = Route.useNavigate();
   function changeView(search: { view: "style" | "texture"; group?: string }) {
@@ -69,10 +76,10 @@ function ShopPage() {
 
   const baseGroups = view === "texture"
     ? TEXTURE_GROUPS.map((texture) => ({ id: texture.handle, handle: texture.handle, title: texture.title, description: "", products: products.filter((product) => product.productType !== "Hot Tools" && texture.match.some((match) => product.title.toLowerCase().includes(match))) }))
-    : collections;
+    : styleCollections;
   const homeStyleGroups = [
-    { id: "u-v-part-wigs", handle: "u-v-part-wigs", title: "U/V Part Wigs", description: "Kimi Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "u-v-part-wigs")) },
-    { id: "half-wigs", handle: "half-wigs", title: "Half Wigs", description: "Kimi Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "half-wigs")) },
+    { id: "u-v-part-wigs", handle: "u-v-part-wigs", title: "U/V Part Wigs", description: "Kimi Kinky Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "u-v-part-wigs")) },
+    { id: "half-wigs", handle: "half-wigs", title: "Half Wigs", description: "Kimi Kinky Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "half-wigs")) },
     { id: "crochet", handle: "crochet", title: "Crochet Hair", description: "Protective crochet styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "crochet")) },
   ];
   const featuredGroups = [

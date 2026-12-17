@@ -33,9 +33,9 @@ export function CatalogSearch() {
         <DialogDescription>Search the collection</DialogDescription>
         <div className="flex items-center gap-3 border-b border-burgundy pb-3">
           <Search size={18} className="shrink-0 text-burgundy" />
-          <input aria-label="Search the collection" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Kimi Curl, crochet, straight…" className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
+          <input aria-label="Search the collection" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try Kimi Kinky Curl, crochet, straight…" className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
         </div>
-        {!query.trim() ? <div className="flex flex-wrap gap-2">{["Kimi Curl", "Straight", "Crochet"].map((term) => <Button key={term} variant="ghost" className="rounded-none text-sm" onClick={() => setQuery(term)}>{term} <ArrowUpRight size={14} /></Button>)}</div>
+        {!query.trim() ? <div className="flex flex-wrap gap-2">{["Kimi Kinky Curl", "Straight", "Crochet"].map((term) => <Button key={term} variant="ghost" className="rounded-none text-sm" onClick={() => setQuery(term)}>{term} <ArrowUpRight size={14} /></Button>)}</div>
           : error ? <div role="alert" className="text-sm text-muted-foreground">The collection couldn’t load. <Button variant="link" onClick={() => setAttempt((value) => value + 1)}>Try again</Button></div>
           : products === null ? <p role="status" className="text-sm text-muted-foreground">Searching the collection…</p>
           : matches.length === 0 ? <div className="space-y-3"><p role="status" className="text-sm text-muted-foreground">No pieces found for “{query}”.</p><Button asChild variant="link" className="px-0"><Link to="/shop" onClick={() => setOpen(false)}>Explore the collection <ArrowUpRight size={16} /></Link></Button></div>

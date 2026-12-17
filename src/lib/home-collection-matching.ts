@@ -10,5 +10,5 @@ export function matchesHomeStyleGroup(product: StorefrontProduct, group: HomeSty
     return /cro(?:t)?chet/i.test(`${product.title} ${product.productType}`);
   }
 
-  return /kimi curl|zora coil|bouncy/i.test(product.title);
+  return /kimi (kinky )?curl|zora coil|bouncy/i.test(product.title);
 }

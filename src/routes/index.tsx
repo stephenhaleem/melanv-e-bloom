@@ -28,6 +28,14 @@ import communityVideo5 from "@/assets/community-video-5.mp4";
 import communityVideo6 from "@/assets/1.mp4";
 import communityVideo7 from "@/assets/2.mp4";
 import communityVideo8 from "@/assets/3.mp4";
+import communityPoster1 from "@/assets/community-poster-1.jpg";
+import communityPoster2 from "@/assets/community-poster-2.jpg";
+import communityPoster3 from "@/assets/community-poster-3.jpg";
+import communityPoster4 from "@/assets/community-poster-4.jpg";
+import communityPoster5 from "@/assets/community-poster-5.jpg";
+import communityPoster6 from "@/assets/community-poster-6.jpg";
+import communityPoster7 from "@/assets/community-poster-7.jpg";
+import communityPoster8 from "@/assets/community-poster-8.jpg";
 import colBundles from "@/assets/collection-bundles.jpg";
 import whyMelanveeImage from "@/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg";
 import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
@@ -81,7 +89,7 @@ export const Route = createFileRoute("/")({
 });
 
 const BESTSELLER_NAMES = [
-  { name: "Kimi Curl", match: ["kimi curl"] },
+  { name: "Kimi Kinky Curl", match: ["kimi kinky curl", "kimi curl"] },
   { name: "Kinky Curl Crochet Human Hair", match: ["kinky curl crochet", "kinky curl crotchet"] },
   { name: "Zuri Kinky Straight", match: ["zuri kinky straight", "zuri"] },
   { name: "Coco Curl", match: ["coco curl"] },
@@ -493,7 +501,7 @@ function ProductCard({
   const variant = getQuickAddVariant(product);
   const hasAvailableVariant = product.variants.edges.some(({ node }) => node.availableForSale);
   const hasLengthOption = product.options.some((option) =>
-    option.name.toLowerCase().includes("length"),
+    /length|size|pack|weight/i.test(option.name),
   );
 
   return (
@@ -529,7 +537,7 @@ function ProductCard({
                   ? "Quick add · 20″"
                   : "Quick add"
                 : hasAvailableVariant && hasLengthOption
-                  ? "20″ unavailable"
+                  ? "Choose length"
                   : "Sold out"}
         </Button>
       </div>
@@ -609,14 +617,14 @@ function CommunityFilms() {
     if (track.current) advanceCommunitySlider(track.current);
   }, []);
   const films = [
-    communityVideo6,
-    communityVideo7,
-    communityVideo8,
-    communityVideo1,
-    communityVideo2,
-    communityVideo3,
-    communityVideo4,
-    communityVideo5,
+    { src: communityVideo6, poster: communityPoster6 },
+    { src: communityVideo7, poster: communityPoster7 },
+    { src: communityVideo8, poster: communityPoster8 },
+    { src: communityVideo1, poster: communityPoster1 },
+    { src: communityVideo2, poster: communityPoster2 },
+    { src: communityVideo3, poster: communityPoster3 },
+    { src: communityVideo4, poster: communityPoster4 },
+    { src: communityVideo5, poster: communityPoster5 },
   ];
 
   useEffect(() => {
@@ -671,10 +679,11 @@ function CommunityFilms() {
           onMouseLeave={() => setPointerOverTrack(false)}
           onPointerDown={() => setAutoScrollPaused(true)}
         >
-          {[...films, ...films].map((src, index) => (
+          {[...films, ...films].map(({ src, poster }, index) => (
             <CommunityFilmCard
               key={`${src}-${index}`}
               src={src}
+              poster={poster}
               motionAllowed={motionAllowed}
               ariaHidden={index >= films.length}
             />
@@ -722,15 +731,18 @@ function CommunityFilms() {
 
 function CommunityFilmCard({
   src,
+  poster,
   motionAllowed,
   ariaHidden = false,
 }: {
   src: string;
+  poster: string;
   motionAllowed: boolean;
   ariaHidden?: boolean;
 }) {
   const card = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     if (!motionAllowed) return;
@@ -754,16 +766,28 @@ function CommunityFilmCard({
       aria-hidden={ariaHidden}
       className="relative aspect-[9/16] w-56 shrink-0 snap-center overflow-hidden bg-burgundy-deep md:w-72"
     >
+      <img
+        src={poster}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       {motionAllowed && nearViewport && (
         <video
           src={src}
+          poster={poster}
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
           aria-hidden="true"
-          className="h-full w-full object-cover"
+          onLoadedData={() => setVideoReady(true)}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
         />
       )}
     </div>
@@ -790,10 +814,15 @@ function PerfectionPersonified({ product }: { product: ShopifyProduct | undefine
   return (
     <section className="container-luxe grid items-center gap-12 py-12 md:grid-cols-2 md:py-16">
       <div className="aspect-[4/5] overflow-hidden bg-sand">
-        <img src={img} alt="Kimi Curl" loading="lazy" className="h-full w-full object-cover" />
+        <img
+          src={img}
+          alt="Kimi Kinky Curl"
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
       </div>
       <div className="space-y-6">
-        <div className="eyebrow">Kimi Curl</div>
+        <div className="eyebrow">Kimi Kinky Curl</div>
         <h2 className="font-serif text-5xl leading-[1.05] text-espresso md:text-6xl">
           Perfection personified.
         </h2>

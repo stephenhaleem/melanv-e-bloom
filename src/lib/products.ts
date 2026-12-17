@@ -83,7 +83,7 @@ export const PRODUCTS: Product[] = [
   // Signature
   {
     slug: "kimi-curl",
-    name: "Kimi Curl",
+    name: "Kimi Kinky Curl",
     price: 289,
     img: colTextured,
     rating: 4.9,

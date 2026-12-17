@@ -3,8 +3,8 @@ import type { ShopifyProduct, ShopifyVariant } from "./shopify";
 type QuickAddProduct = Pick<ShopifyProduct, "options" | "variants">;
 
 function isTwentyInchValue(value: string) {
-  const normalized = value.trim().toLowerCase().replace(/[\s-]+/g, "");
-  return /^20(?:"|″|in(?:ch(?:es)?)?)?$/.test(normalized);
+  const normalized = value.trim().toLowerCase().replace(/[\s/_()[\]-]+/g, "");
+  return /^20(?:$|[^0-9])/i.test(normalized);
 }
 
 export function getQuickAddVariant(product: QuickAddProduct): ShopifyVariant | undefined {
@@ -12,7 +12,7 @@ export function getQuickAddVariant(product: QuickAddProduct): ShopifyVariant | u
     .map(({ node }) => node)
     .filter((variant) => variant.availableForSale);
   const lengthOption = product.options.find((option) =>
-    option.name.toLowerCase().includes("length"),
+    /length|size|pack|weight/i.test(option.name),
   );
 
   if (!lengthOption) return availableVariants[0];

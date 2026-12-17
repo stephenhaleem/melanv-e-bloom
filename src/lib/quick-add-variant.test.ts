@@ -27,6 +27,14 @@ test("quick add selects the available 20-inch variant", () => {
   assert.equal(getQuickAddVariant(product([variant("18", '18"'), twenty])), twenty);
 });
 
+test("quick add recognizes 20-inch pack and weight option values", () => {
+  const twenty = variant("20-pack", "20 Inch / 1 Pack / 50g");
+  assert.equal(
+    getQuickAddVariant(product([variant("18", "18 Inch / 1 Pack / 50g"), twenty], "Size")),
+    twenty,
+  );
+});
+
 test("quick add does not substitute another length when 20 inches is unavailable", () => {
   assert.equal(
     getQuickAddVariant(product([variant("20", '20"', false), variant("22", '22"')])),
