@@ -163,11 +163,6 @@ function AvailableProductPage() {
             </h1>
           </div>
 
-          <Price
-            gbp={variant ? Number(variant.price.amount) : getStartingPrice(product)}
-            className="text-2xl font-serif text-espresso block"
-          />
-
           <p className="text-muted-foreground leading-relaxed max-w-md">
             {product.description || "Discover the MELANVÉE signature collection."}
           </p>
@@ -234,6 +229,11 @@ function AvailableProductPage() {
                 </div>
               </div>
             ))}
+
+          <Price
+            gbp={variant ? Number(variant.price.amount) : getStartingPrice(product)}
+            className="text-2xl font-serif text-espresso block"
+          />
 
           <div className="space-y-3">
             <span className="eyebrow">Quantity</span>
