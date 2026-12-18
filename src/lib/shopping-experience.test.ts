@@ -21,15 +21,15 @@ test("style listings remain separate by construction", () => {
   );
 });
 
-test("Zuri Kinky Straight is included in the U/V-part style group", () => {
+test("Zuri Kinky Straight is included in both the U/V-part and half-wig groups", () => {
   const listings = getStyleListings({
     title: "Zuri Kinky Straight",
-    productType: "Wig",
-    options: [{ name: "Length", values: ['18"', '20"'] }],
+    productType: "U/V Part Wigs",
+    options: [{ name: "Wig Construction", values: ["U-Part", "V-Part"] }],
   });
   assert.deepEqual(
     listings.map(({ listingConstruction }) => listingConstruction),
-    ["U/V-Part Wig"],
+    ["U/V-Part Wig", "Half Wig"],
   );
 });
 

@@ -59,6 +59,10 @@ export function getStyleListings<T extends ConstructionProduct>(product: T): Arr
     const construction = getConstruction(product);
     if (construction) constructions.push(construction);
   }
+  if (/\bzuri kinky straight\b/i.test(product.title)) {
+    if (!constructions.includes("Half Wig")) constructions.push("Half Wig");
+    if (!constructions.includes("U/V-Part Wig")) constructions.push("U/V-Part Wig");
+  }
   return constructions.map((listingConstruction) => ({
     ...product,
     listingConstruction,
