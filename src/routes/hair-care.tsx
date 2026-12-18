@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { Droplets, Sun, Wind, Sparkles, Flame, Box } from "lucide-react";
-import textureCloseup from "@/assets/texture-closeup.jpg";
+import textureCloseup from "@/assets/ex.jpg";
 import { useSiteContent } from "@/lib/site-content";
 
 export const Route = createFileRoute("/hair-care")({
@@ -24,9 +24,10 @@ export const Route = createFileRoute("/hair-care")({
 
 function HairCarePage() {
   const { text: siteText, image } = useSiteContent();
-  const text = (key: string, fallback: string) => siteText(key, fallback)
-    .replace(/\britual\b/gi, "care routine")
-    .replace(/\s*[—–]\s*/g, ", ");
+  const text = (key: string, fallback: string) =>
+    siteText(key, fallback)
+      .replace(/\britual\b/gi, "care routine")
+      .replace(/\s*[—–]\s*/g, ", ");
   const tips = [
     {
       icon: Droplets,

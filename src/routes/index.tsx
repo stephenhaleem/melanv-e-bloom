@@ -36,9 +36,10 @@ import communityPoster5 from "@/assets/community-poster-5.jpg";
 import communityPoster6 from "@/assets/community-poster-6.jpg";
 import communityPoster7 from "@/assets/community-poster-7.jpg";
 import communityPoster8 from "@/assets/community-poster-8.jpg";
-import colBundles from "@/assets/collection-bundles.jpg";
+import colBundles from "@/assets/bundles.jpg";
 import whyMelanveeImage from "@/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg";
 import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
+import col4c from "@/assets/4c.jpg";
 import textureCloseup from "@/assets/texture-closeup.jpg";
 import ugc1 from "@/assets/muse.jpg";
 import ugc2 from "@/assets/muse3.jpg";
@@ -322,8 +323,8 @@ const HOME_COLLECTIONS: {
   img: string;
   comingSoon?: boolean;
 }[] = [
-  { title: "U/V Part Wigs", group: "u-v-part-wigs", note: "Seamless leave-out", img: colUpart },
-  { title: "Half Wigs", group: "half-wigs", note: "Half the install", img: colTextured },
+  { title: "U/V Part Wigs", group: "u-v-part-wigs", note: "Seamless leave-out", img: colTextured },
+  { title: "Half Wigs", group: "half-wigs", note: "Half the install", img: colPonytail },
   {
     title: "Crochet Hair",
     group: "crochet",
@@ -334,11 +335,11 @@ const HOME_COLLECTIONS: {
     title: "4C Edges Wigs",
     group: "4c-edges-wigs",
     note: "Edges that match yours",
-    img: colPonytail,
+    img: col4c,
     comingSoon: true,
   },
   { title: "Bundles", group: "bundles", note: "Raw textured weft", img: colBundles },
-  { title: "Clip-Ins", group: "clip-ins", note: "Texture, added your way", img: clipTextured },
+  { title: "Clip-Ins", group: "clip-ins", note: "Texture, added your way", img: colUpart },
 ];
 
 function Collections({ crochetImage }: { crochetImage?: string }) {
@@ -534,7 +535,7 @@ function ProductCard({
               ? "Added"
               : variant
                 ? hasLengthOption
-                  ? "Quick add · 20″"
+                  ? "20 INCH (4 PACK/200G)"
                   : "Quick add"
                 : hasAvailableVariant && hasLengthOption
                   ? "Choose length"

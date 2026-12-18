@@ -14,7 +14,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { isRetiredEdit, isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
 import { storefrontCopy } from "@/lib/storefront-copy";
 import { getOriginalWigName, getStyleListingTitle, getStyleListings, type Construction } from "@/lib/shopping-experience";
-import { matchesHomeStyleGroup } from "@/lib/home-collection-matching";
+import { isCrochetStyleLabel, matchesHomeStyleGroup } from "@/lib/home-collection-matching";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: z.object({ view: z.enum(["style", "texture"]).optional().default("style"), group: z.string().optional() }),
@@ -108,7 +108,12 @@ function ShopPage() {
     ? [
         ...homeStyleGroups,
         ...baseGroups.filter((item) =>
-          !homeStyleGroups.some((featured) => item.handle === featured.handle || item.title === featured.title),
+          !homeStyleGroups.some(
+            (featured) =>
+              item.handle === featured.handle ||
+              item.title === featured.title ||
+              (featured.id === "crochet" && isCrochetStyleLabel(`${item.title} ${item.handle}`)),
+          ),
         ),
         ...featuredGroups.filter((featured) =>
           !baseGroups.some((item) => item.handle === featured.handle || item.title === featured.title),

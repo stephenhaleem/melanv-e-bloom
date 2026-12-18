@@ -38,6 +38,7 @@ export function getConstruction(product: ConstructionProduct): Construction | nu
   if (/v[- ]?part/.test(text)) return "V-Part Wig";
   if (/u[- ]?part/.test(text)) return "U-Part Wig";
   if (/\bhalf\s*wig\b/.test(text)) return "Half Wig";
+  if (/\bzuri kinky straight\b/.test(identity)) return "U/V-Part Wig";
   return null;
 }
 

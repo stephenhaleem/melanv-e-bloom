@@ -5,9 +5,13 @@ type StorefrontProduct = {
   productType: string;
 };
 
+export function isCrochetStyleLabel(label: string): boolean {
+  return /cro(?:t)?chet/i.test(label);
+}
+
 export function matchesHomeStyleGroup(product: StorefrontProduct, group: HomeStyleGroup): boolean {
   if (group === "crochet") {
-    return /cro(?:t)?chet/i.test(`${product.title} ${product.productType}`);
+    return isCrochetStyleLabel(`${product.title} ${product.productType}`);
   }
 
   return /kimi (kinky )?curl|zora coil|bouncy/i.test(product.title);
