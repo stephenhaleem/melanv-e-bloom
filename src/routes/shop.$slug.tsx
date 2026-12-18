@@ -16,8 +16,14 @@ import {
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
 import { isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
+import { getOriginalWigName, getVisibleVariantOptions, isConstructionOptionName, type Construction, type ShoppingView } from "@/lib/shopping-experience";
+import { z } from "zod";
 
 export const Route = createFileRoute("/shop/$slug")({
+  validateSearch: z.object({
+    view: z.enum(["style", "texture"]).optional(),
+    construction: z.enum(["Half Wig", "U/V-Part Wig"]).optional(),
+  }),
   loader: async ({ params }) => {
     const product = await getProductByHandle(params.slug);
     if (!product) throw notFound();
@@ -64,13 +70,18 @@ function AvailableProductPage() {
   const { text } = useSiteContent();
   const { product: loadedProduct, related }: { product: ShopifyProduct; related: ShopifyProduct[] } =
     Route.useLoaderData();
+  const { view = "style", construction } = Route.useSearch();
+  const shoppingView: ShoppingView = view;
+  const listingConstruction = construction;
   const product = useMemo(
     () => visibleCatalog([loadedProduct])[0] ?? loadedProduct,
     [loadedProduct],
   );
   const { add } = useCart();
   const firstVariant =
-    product.variants.edges.find(({ node }) => node.availableForSale)?.node ??
+    product.variants.edges.find(({ node }) =>
+      node.availableForSale && matchesListingConstruction(node.selectedOptions, listingConstruction),
+    )?.node ??
     product.variants.edges[0]?.node;
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>(() =>
     Object.fromEntries(
@@ -95,13 +106,15 @@ function AvailableProductPage() {
     setSelectedOptions(
       Object.fromEntries(
         (
-          product.variants.edges.find(({ node }) => node.availableForSale)?.node.selectedOptions ??
+          product.variants.edges.find(({ node }) =>
+            node.availableForSale && matchesListingConstruction(node.selectedOptions, listingConstruction),
+          )?.node.selectedOptions ??
           product.variants.edges[0]?.node.selectedOptions ??
           []
         ).map(({ name, value }) => [name, value]),
       ),
     );
-  }, [product]);
+  }, [product, listingConstruction]);
 
   const onAdd = async () => {
     if (!variant?.availableForSale) return;
@@ -159,7 +172,11 @@ function AvailableProductPage() {
           <div>
             <div className="eyebrow">{product.productType || "The Collection"}</div>
             <h1 className="font-serif text-4xl md:text-5xl text-espresso mt-3 leading-[1.05]">
-              {product.title}
+              {shoppingView === "texture"
+                ? getOriginalWigName(product.title)
+                : listingConstruction
+                  ? `${getOriginalWigName(product.title)} ${listingConstruction}`
+                  : product.title}
             </h1>
           </div>
 
@@ -199,8 +216,7 @@ function AvailableProductPage() {
             )}
           </p>
 
-          {product.options
-            .filter((option) => option.values.length > 1)
+          {getVisibleVariantOptions(product, shoppingView, listingConstruction)
             .map((option) => (
               <div key={option.name} className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -334,6 +350,18 @@ function AvailableProductPage() {
       )}
     </SiteLayout>
   );
+}
+
+function matchesListingConstruction(
+  selectedOptions: Array<{ name: string; value: string }>,
+  construction?: Construction,
+): boolean {
+  if (!construction) return true;
+  const value = selectedOptions.find(({ name }) => isConstructionOptionName(name))?.value;
+  if (!value) return true;
+  return construction === "Half Wig"
+    ? /\bhalf\s*wig\b/i.test(value)
+    : /^(?:U[- ]?Part|V[- ]?Part)(?:\s*Wig)?$/i.test(value);
 }
 
 function ProductNotFound() {

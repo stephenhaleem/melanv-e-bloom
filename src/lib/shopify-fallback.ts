@@ -79,20 +79,43 @@ function variantIdFor(product: Product, value: string): string {
 
 export function toShopifyProduct(product: Product): ShopifyProduct {
   const image = toImage(product.img, product.name);
-  const optionName = product.hasLengths ? "Length" : "Style";
-  const optionValues = product.hasLengths
+  const constructionValues = /u\/v-part/i.test(product.name)
+    ? ["U-Part", "V-Part"]
+    : /half wig/i.test(product.name)
+      ? ["Half Wig"]
+      : null;
+  const lengthValues = product.hasLengths
     ? LENGTHS.map((length) => `${length}"`)
     : ["Signature"];
+  const options: Array<{ name: string; values: string[] }> = [
+    ...(product.hasLengths ? [{ name: "Length", values: lengthValues }] : [{ name: "Style", values: ["Signature"] }]),
+    ...(constructionValues ? [{ name: "Construction", values: constructionValues }] : []),
+  ];
 
-  const variants: ShopifyVariant[] = optionValues.map((value) => ({
-    id: variantIdFor(product, value),
-    title: variantTitleFor(product, value),
-    availableForSale: true,
-    price: { amount: gbp(product.price), currencyCode: "GBP" },
-    compareAtPrice: null,
-    selectedOptions: [{ name: optionName, value }],
-    image,
-  }));
+  const variants: ShopifyVariant[] = constructionValues
+    ? lengthValues.flatMap((length) =>
+        constructionValues.map((construction) => ({
+          id: variantIdFor(product, `${length}:${construction}`),
+          title: `${length} / ${construction}`,
+          availableForSale: true,
+          price: { amount: gbp(product.price), currencyCode: "GBP" },
+          compareAtPrice: null,
+          selectedOptions: [
+            { name: "Length", value: length },
+            { name: "Construction", value: construction },
+          ],
+          image,
+        })),
+      )
+    : lengthValues.map((value) => ({
+        id: variantIdFor(product, value),
+        title: variantTitleFor(product, value),
+        availableForSale: true,
+        price: { amount: gbp(product.price), currencyCode: "GBP" },
+        compareAtPrice: null,
+        selectedOptions: [{ name: product.hasLengths ? "Length" : "Style", value }],
+        image,
+      }));
 
   return {
     id: `local:product:${product.slug}`,
@@ -108,7 +131,7 @@ export function toShopifyProduct(product: Product): ShopifyProduct {
     },
     images: { edges: [{ node: image }] },
     variants: { edges: variants.map((node) => ({ node })) },
-    options: [{ name: optionName, values: optionValues }],
+    options,
   };
 }
 

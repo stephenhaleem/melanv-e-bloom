@@ -3,7 +3,6 @@ import { SiteLayout } from "@/components/site/Layout";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TEXTURE_GROUPS } from "@/lib/shopping-groups";
-import { matchesHomeStyleGroup } from "@/lib/home-collection-matching";
 import { z } from "zod";
 import {
   getCollectionsWithProducts,
@@ -14,6 +13,8 @@ import {
 import { useSiteContent } from "@/lib/site-content";
 import { isRetiredEdit, isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
 import { storefrontCopy } from "@/lib/storefront-copy";
+import { getOriginalWigName, getStyleListingTitle, getStyleListings, type Construction } from "@/lib/shopping-experience";
+import { matchesHomeStyleGroup } from "@/lib/home-collection-matching";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: z.object({ view: z.enum(["style", "texture"]).optional().default("style"), group: z.string().optional() }),
@@ -73,13 +74,30 @@ function ShopPage() {
     void navigate({ search });
   }
   const products = Array.from(new Map(visibleProducts.map((product) => [product.id, product])).values());
+  const styleListings = products.flatMap((product) => getStyleListings(product));
 
   const baseGroups = view === "texture"
-    ? TEXTURE_GROUPS.map((texture) => ({ id: texture.handle, handle: texture.handle, title: texture.title, description: "", products: products.filter((product) => product.productType !== "Hot Tools" && texture.match.some((match) => product.title.toLowerCase().includes(match))) }))
-    : styleCollections;
+    ? TEXTURE_GROUPS.map((texture) => {
+        const textureProducts = products.filter((product) =>
+          product.productType !== "Hot Tools" &&
+          texture.match.some((match) => `${product.title} ${product.productType}`.toLowerCase().includes(match)),
+        );
+        const unique = Array.from(new Map(textureProducts.map((product) => [
+          getOriginalWigName(product.title).toLowerCase(),
+          { ...product, title: getOriginalWigName(product.title) },
+        ])).values());
+        return { id: texture.handle, handle: texture.handle, title: texture.title, description: "", products: unique };
+      })
+    : styleCollections.map((collection) => ({
+        ...collection,
+        products: collection.products.map((product) => ({
+          ...product,
+          title: getStyleListingTitle(product),
+        })),
+      }));
   const homeStyleGroups = [
-    { id: "u-v-part-wigs", handle: "u-v-part-wigs", title: "U/V Part Wigs", description: "Kimi Kinky Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "u-v-part-wigs")) },
-    { id: "half-wigs", handle: "half-wigs", title: "Half Wigs", description: "Kimi Kinky Curl, Zora Coil and bouncy styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "half-wigs")) },
+    { id: "u-v-part-wigs", handle: "u-v-part-wigs", title: "U/V Part Wigs", description: "Exact U/V-Part listings.", products: styleListings.filter((product) => product.listingConstruction === "U/V-Part Wig") },
+    { id: "half-wigs", handle: "half-wigs", title: "Half Wigs", description: "Exact Half Wig listings.", products: styleListings.filter((product) => product.listingConstruction === "Half Wig") },
     { id: "crochet", handle: "crochet", title: "Crochet Hair", description: "Protective crochet styles.", products: products.filter((product) => matchesHomeStyleGroup(product, "crochet")) },
   ];
   const featuredGroups = [
@@ -169,7 +187,7 @@ function ShopPage() {
                {items.length === 0 && <p className="text-muted-foreground">{isHotTools(collection) ? "Coming soon." : "New pieces arriving soon."}</p>}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
                 {items.map((p) => (
-                  <ProductCard key={p.handle} product={p} />
+                  <ProductCard key={p.handle} product={p} shoppingView={view} />
                 ))}
               </div>
             </div>
@@ -208,7 +226,7 @@ function ShopPage() {
   );
 }
 
-function ProductCard({ product: p }: { product: ShopifyProduct }) {
+function ProductCard({ product: p, shoppingView }: { product: ShopifyProduct & { listingConstruction?: Construction }; shoppingView: "style" | "texture" }) {
   const image = getProductImage(p);
   const optionSummary = p.options
     .map((option) => option.name)
@@ -220,6 +238,7 @@ function ProductCard({ product: p }: { product: ShopifyProduct }) {
       <Link
         to="/shop/$slug"
         params={{ slug: p.handle }}
+        search={{ view: shoppingView, ...(p.listingConstruction ? { construction: p.listingConstruction } : {}) }}
         className="block relative aspect-[4/5] overflow-hidden bg-sand"
       >
         <img
@@ -233,7 +252,7 @@ function ProductCard({ product: p }: { product: ShopifyProduct }) {
         </span>
       </Link>
       <div className="pt-4 space-y-1">
-        <Link to="/shop/$slug" params={{ slug: p.handle }} className="block">
+        <Link to="/shop/$slug" params={{ slug: p.handle }} search={{ view: shoppingView, ...(p.listingConstruction ? { construction: p.listingConstruction } : {}) }} className="block">
           <h3 className="font-serif text-lg text-espresso hover:text-cocoa transition">
             {p.title}
           </h3>

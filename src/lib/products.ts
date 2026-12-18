@@ -82,6 +82,32 @@ export const PRODUCTS: Product[] = [
 
   // Signature
   {
+    slug: "kinky-coil-half-wig",
+    name: "Kinky Coil Half Wig",
+    price: 295,
+    img: textureCloseup,
+    rating: 4.9,
+    reviews: 0,
+    tag: null,
+    segment: "Half Wig",
+    drop: "Signature",
+    hasLengths: true,
+    blurb: "Defined kinky coils on a half-wig base for natural leave-out styling.",
+  },
+  {
+    slug: "kinky-coil-uv-part-wig",
+    name: "Kinky Coil U/V-Part Wig",
+    price: 305,
+    img: textureCloseup,
+    rating: 4.9,
+    reviews: 0,
+    tag: null,
+    segment: "U/V Part Wigs",
+    drop: "Signature",
+    hasLengths: true,
+    blurb: "Defined kinky coils with U-Part or V-Part construction options.",
+  },
+  {
     slug: "kimi-curl",
     name: "Kimi Kinky Curl",
     price: 289,
@@ -96,8 +122,8 @@ export const PRODUCTS: Product[] = [
       "Our most-loved curl pattern. A soft 3B coil with bounce and shine, built into a seamless U-part.",
   },
   {
-    slug: "zora-coil",
-    name: "Zora Coil",
+    slug: "zora-coil-half-wig",
+    name: "Zora Coil Half Wig",
     price: 305,
     img: textureCloseup,
     rating: 4.9,
@@ -108,6 +134,20 @@ export const PRODUCTS: Product[] = [
     hasLengths: true,
     blurb:
       "A defined 4A coil on a half-wig base. Designed to blend with your natural leave-out for an undetectable finish.",
+  },
+  {
+    slug: "zora-coil-uv-part-wig",
+    name: "Zora Coil U/V-Part Wig",
+    price: 305,
+    img: textureCloseup,
+    rating: 4.9,
+    reviews: 244,
+    tag: null,
+    segment: "U/V Part Wigs",
+    drop: "Signature",
+    hasLengths: true,
+    blurb:
+      "A defined 4A coil with U-Part or V-Part construction options.",
   },
   {
     slug: "lola-bouncy",
