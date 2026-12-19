@@ -8,12 +8,7 @@ import toolCurler from "@/assets/tool-curler.jpg";
 import toolHybrid from "@/assets/tool-hybrid.jpg";
 import toolAutoCurler from "@/assets/tool-auto-curler.jpg";
 
-export type Segment =
-  | "U/V Part Wigs"
-  | "Half Wig"
-  | "Crochet"
-  | "Layered Wigs"
-  | "Hot Tools";
+export type Segment = "U/V Part Wigs" | "Half Wig" | "Crochet" | "Layered Wigs" | "Hot Tools";
 
 export type Drop = "Back to Work" | "Summer Edit" | "Signature" | "Tools";
 
@@ -76,8 +71,7 @@ export const PRODUCTS: Product[] = [
     segment: "Layered Wigs",
     drop: "Back to Work",
     hasLengths: true,
-    blurb:
-      "Layered, bouncy, lifted at the root. Soft volume and movement, with a lifted finish.",
+    blurb: "Layered, bouncy, lifted at the root. Soft volume and movement, with a lifted finish.",
   },
 
   // Signature
@@ -108,8 +102,8 @@ export const PRODUCTS: Product[] = [
     blurb: "Defined kinky coils with U-Part or V-Part construction options.",
   },
   {
-    slug: "kimi-curl",
-    name: "Kimi Kinky Curl",
+    slug: "kimi-coil",
+    name: "Kimi Coil",
     price: 289,
     img: colTextured,
     rating: 4.9,
@@ -146,8 +140,7 @@ export const PRODUCTS: Product[] = [
     segment: "U/V Part Wigs",
     drop: "Signature",
     hasLengths: true,
-    blurb:
-      "A defined 4A coil with U-Part or V-Part construction options.",
+    blurb: "A defined 4A coil with U-Part or V-Part construction options.",
   },
   {
     slug: "lola-bouncy",
@@ -204,8 +197,7 @@ export const PRODUCTS: Product[] = [
     segment: "U/V Part Wigs",
     drop: "Summer Edit",
     hasLengths: true,
-    blurb:
-      "Loose, fluid water wave on a U-part. Wet-set or air-dry, both look unreal.",
+    blurb: "Loose, fluid water wave on a U-part. Wet-set or air-dry, both look unreal.",
   },
 
   // Crochet
@@ -278,8 +270,7 @@ export const PRODUCTS: Product[] = [
     segment: "Hot Tools",
     drop: "Tools",
     hasLengths: false,
-    blurb:
-      "One tool, two finishes. Silk-press or soft curl, flip the switch, change the look.",
+    blurb: "One tool, two finishes. Silk-press or soft curl, flip the switch, change the look.",
   },
   {
     slug: "automatic-curler",
@@ -308,19 +299,23 @@ export const SEGMENTS: Segment[] = [
 export const SEGMENT_COPY: Record<Segment, { tagline: string; description: string }> = {
   "U/V Part Wigs": {
     tagline: "Seamless leave-out, undetectable finish",
-    description: "U-part and V-part constructions for women who want speed, blend and zero compromise.",
+    description:
+      "U-part and V-part constructions for women who want speed, blend and zero compromise.",
   },
   "Half Wig": {
     tagline: "Half the install, all the impact",
-    description: "Slip on, blend with your own leave-out, go. Built for ease and effortless realism.",
+    description:
+      "Slip on, blend with your own leave-out, go. Built for ease and effortless realism.",
   },
   Crochet: {
     tagline: "Protective styling, premium texture",
-    description: "Pre-looped crochet hair, soft enough to wear long-term and luxe enough to feel signature.",
+    description:
+      "Pre-looped crochet hair, soft enough to wear long-term and luxe enough to feel signature.",
   },
   "Layered Wigs": {
     tagline: "Sculpted shape, soft movement",
-    description: "Hand-cut layers for body, lift and shape, full wigs that look like a salon blowout.",
+    description:
+      "Hand-cut layers for body, lift and shape, full wigs that look like a salon blowout.",
   },
   "Hot Tools": {
     tagline: "Salon-grade heat, kind to texture",

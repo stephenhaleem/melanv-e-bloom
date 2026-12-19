@@ -7,6 +7,34 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+function getInitials(name: string) {
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+  return initials || "C";
+}
+
+function getRelativeReviewDate(createdAt: string) {
+  const created = new Date(createdAt);
+  if (Number.isNaN(created.getTime())) return "";
+
+  const elapsedDays = Math.max(0, Math.floor((Date.now() - created.getTime()) / 86_400_000));
+  if (elapsedDays < 1) return "Today";
+  if (elapsedDays < 7) return `${elapsedDays} day${elapsedDays === 1 ? "" : "s"} ago`;
+
+  const weeks = Math.floor(elapsedDays / 7);
+  if (weeks < 5) return `${weeks} week${weeks === 1 ? "" : "s"} ago`;
+
+  const months = Math.floor(elapsedDays / 30);
+  if (months < 12) return `${months} month${months === 1 ? "" : "s"} ago`;
+
+  const years = Math.floor(elapsedDays / 365);
+  return `${years} year${years === 1 ? "" : "s"} ago`;
+}
+
 export function ProductReviews({ productId }: { productId: string }) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
@@ -88,19 +116,44 @@ export function ProductReviews({ productId }: { productId: string }) {
           <div className="space-y-6 mt-6">
             {reviews.map((review) => (
               <article key={review.id} className="border-b border-border pb-6">
-                <div className="flex justify-between gap-4">
-                  <h3 className="font-serif text-lg text-espresso">
-                    {review.title || "Customer review"}
-                  </h3>
-                  <span className="text-cocoa" aria-label={`${review.rating} out of 5 stars`}>
+                <div className="flex items-start gap-3">
+                  <div
+                    aria-hidden="true"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f4d9e3] text-sm font-medium text-[#9b3d55]"
+                  >
+                    {getInitials(review.name)}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-sm font-medium text-[#a56d78]">
+                        {review.name}
+                      </h3>
+                      <span className="inline-flex items-center border border-[#d6a94f] px-1.5 py-0.5 text-[0.58rem] font-medium uppercase leading-none tracking-[0.08em] text-[#b68a2d]">
+                        <span aria-hidden="true" className="mr-1">✓</span>
+                        Verified purchase
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[0.65rem] font-medium uppercase leading-none tracking-[0.14em] text-[#b4893c]">
+                      {getRelativeReviewDate(review.createdAt)}
+                    </p>
+                  </div>
+                </div>
+                {review.title && (
+                  <div className="mt-4 flex items-center justify-between gap-4">
+                    <h4 className="font-serif text-lg text-espresso">{review.title}</h4>
+                    <span className="shrink-0 text-cocoa" aria-label={`${review.rating} out of 5 stars`}>
+                      {"★".repeat(review.rating)}
+                      {"☆".repeat(5 - review.rating)}
+                    </span>
+                  </div>
+                )}
+                {!review.title && (
+                  <div className="mt-4 text-cocoa" aria-label={`${review.rating} out of 5 stars`}>
                     {"★".repeat(review.rating)}
                     {"☆".repeat(5 - review.rating)}
-                  </span>
-                </div>
+                  </div>
+                )}
                 <p className="text-sm text-muted-foreground mt-2">{review.body}</p>
-                <p className="text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground mt-3">
-                  {review.name} · {new Date(review.createdAt).toLocaleDateString()}
-                </p>
                 {(review.photoUrls.length > 0 || review.videoUrls.length > 0) && (
                   <div className="grid grid-cols-3 gap-2 mt-4">
                     {review.photoUrls.map((url) => (

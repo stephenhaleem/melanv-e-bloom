@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TEXTURE_GROUPS } from "@/lib/shopping-groups";
+import { matchesTextureGroup, TEXTURE_GROUPS } from "@/lib/shopping-groups";
 import { z } from "zod";
 import {
   getCollectionsWithProducts,
@@ -79,8 +79,7 @@ function ShopPage() {
   const baseGroups = view === "texture"
     ? TEXTURE_GROUPS.map((texture) => {
         const textureProducts = products.filter((product) =>
-          product.productType !== "Hot Tools" &&
-          texture.match.some((match) => `${product.title} ${product.productType}`.toLowerCase().includes(match)),
+          product.productType !== "Hot Tools" && matchesTextureGroup(product, texture),
         );
         const unique = Array.from(new Map(textureProducts.map((product) => [
           getOriginalWigName(product.title).toLowerCase(),

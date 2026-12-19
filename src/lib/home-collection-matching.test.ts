@@ -3,7 +3,7 @@ import { strict as assert } from "node:assert";
 import { isCrochetStyleLabel, matchesHomeStyleGroup } from "./home-collection-matching.ts";
 
 const products = [
-  { title: "Kimi Kinky Curl", productType: "U/V Part Wigs" },
+  { title: "Kimi Coil", productType: "U/V Part Wigs" },
   { title: "Zora Coil", productType: "Half Wig" },
   { title: "ISI Bouncy", productType: "Layered Wigs" },
   { title: "Lola Bouncy", productType: "Layered Wigs" },
@@ -15,7 +15,7 @@ const products = [
 ];
 
 test("U/V part and half-wig home groups show the shared featured wig set", () => {
-  const expected = ["Kimi Kinky Curl", "Zora Coil", "ISI Bouncy", "Lola Bouncy", "Alima Bouncy"];
+  const expected = ["Kimi Coil", "Zora Coil", "ISI Bouncy", "Lola Bouncy", "Alima Bouncy"];
   for (const group of ["u-v-part-wigs", "half-wigs"] as const) {
     assert.deepEqual(
       products

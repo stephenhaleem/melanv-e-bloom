@@ -6,7 +6,7 @@ import { getProductImage, getProducts, getStartingPrice } from "@/lib/shopify";
 const TEXTURES = [
   {
     id: "curly",
-    name: "Curly",
+    name: "Curls",
     line: "Defined curls with real bounce and body.",
     match: ["curl", "wave"],
   },
@@ -23,15 +23,17 @@ const TEXTURES = [
     match: ["bouncy", "bob"],
   },
   {
-    id: "coily",
-    name: "Coily",
-    line: "Tight, springy coils true to 4-type texture.",
-    match: ["coil", "kinky curl", "crochet"],
+    id: "coils",
+    name: "Coils",
+    line: "Defined Kimi and Zora coil textures.",
+    match: ["Kimi Coil", "kimi coil", "zora coil"],
   },
 ];
 
 export const Route = createFileRoute("/textures")({
-  beforeLoad: () => { throw redirect({ to: "/shop", search: { view: "texture" } }); },
+  beforeLoad: () => {
+    throw redirect({ to: "/shop", search: { view: "texture" } });
+  },
   loader: async () => ({ products: await getProducts(50) }),
   head: () => ({
     meta: [
@@ -80,8 +82,7 @@ function TexturesPage() {
       {TEXTURES.map((t, i) => {
         const list = products.filter(
           (p) =>
-            p.productType !== "Hot Tools" &&
-            t.match.some((m) => p.title.toLowerCase().includes(m)),
+            p.productType !== "Hot Tools" && t.match.some((m) => p.title.toLowerCase().includes(m)),
         );
         return (
           <section

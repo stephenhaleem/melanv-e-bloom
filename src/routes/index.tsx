@@ -90,7 +90,7 @@ export const Route = createFileRoute("/")({
 });
 
 const BESTSELLER_NAMES = [
-  { name: "Kimi Kinky Curl", match: ["kimi kinky curl", "kimi curl"] },
+  { name: "Kimi Coil", match: ["kimi coil", "kimi curl"] },
   { name: "Kinky Curl Crochet Human Hair", match: ["kinky curl crochet", "kinky curl crotchet"] },
   { name: "Zuri Kinky Straight", match: ["zuri kinky straight", "zuri"] },
   { name: "Coco Curl", match: ["coco curl"] },
@@ -815,15 +815,10 @@ function PerfectionPersonified({ product }: { product: ShopifyProduct | undefine
   return (
     <section className="container-luxe grid items-center gap-12 py-12 md:grid-cols-2 md:py-16">
       <div className="aspect-[4/5] overflow-hidden bg-sand">
-        <img
-          src={img}
-          alt="Kimi Kinky Curl"
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
+        <img src={img} alt="Kimi Coil" loading="lazy" className="h-full w-full object-cover" />
       </div>
       <div className="space-y-6">
-        <div className="eyebrow">Kimi Kinky Curl</div>
+        <div className="eyebrow">Kimi Coil</div>
         <h2 className="font-serif text-5xl leading-[1.05] text-espresso md:text-6xl">
           Perfection personified.
         </h2>
@@ -835,7 +830,7 @@ function PerfectionPersonified({ product }: { product: ShopifyProduct | undefine
           asChild
           className="h-12 rounded-none bg-burgundy px-8 text-xs uppercase text-cream hover:bg-burgundy-light"
         >
-          <Link to="/shop/$slug" params={{ slug: product?.handle ?? "kimi-curl" }}>
+          <Link to="/shop/$slug" params={{ slug: product?.handle ?? "kimi-coil" }}>
             Check now <ArrowRight />
           </Link>
         </Button>
@@ -955,7 +950,7 @@ function Testimonials() {
         "I've worn it for three weeks straight and forgot it wasn't mine. The hairline blends into my actual skin.",
       ),
       name: text("home.testimonial.1.name", "Amara O."),
-      style: text("home.testimonial.1.style", 'Cocoa Curl 22"'),
+      style: text("home.testimonial.1.style", 'Zora Coil 22"'),
     },
     {
       quote: text(
@@ -963,7 +958,7 @@ function Testimonials() {
         "Genuinely the softest unit I've ever owned. I cried a little. No notes.",
       ),
       name: text("home.testimonial.2.name", "Joelle K."),
-      style: text("home.testimonial.2.style", "Honey Body Wave"),
+      style: text("home.testimonial.2.style", "Kimi Coil"),
     },
     {
       quote: text(
@@ -971,7 +966,7 @@ function Testimonials() {
         "Installed it in 4 minutes before a meeting. People kept asking what I changed.",
       ),
       name: text("home.testimonial.3.name", "Bisi A."),
-      style: text("home.testimonial.3.style", "Ivory Straight U-part"),
+      style: text("home.testimonial.3.style", "Coco Curl"),
     },
   ];
   return (

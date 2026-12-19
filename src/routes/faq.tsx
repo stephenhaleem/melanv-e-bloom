@@ -56,7 +56,7 @@ const GROUPS: { title: string; items: [string, string][] }[] = [
       ["Can I see the hair before I buy?", "Message us on WhatsApp and we can share extra photos or videos of the texture."],
       [
         "Which texture should I choose?",
-        "Pick the texture closest to your natural hair for the most seamless blend. In Shop, choose Shop by Texture to browse into Curly, Straight, Bouncy and Coily.",
+        "Pick the texture closest to your natural hair for the most seamless blend. In Shop, choose Shop by Texture to browse All, Curls, Coils, Straight and Bouncy.",
       ],
       [
         "What's the difference between a U/V part wig and a half wig?",

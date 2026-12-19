@@ -16,6 +16,7 @@ import {
 } from "@/lib/shopify";
 import { useSiteContent } from "@/lib/site-content";
 import { isHotTools, visibleCatalog } from "@/lib/storefront-presentation";
+import { storefrontCopy } from "@/lib/storefront-copy";
 import { getOriginalWigName, getVisibleVariantOptions, isConstructionOptionName, type Construction, type ShoppingView } from "@/lib/shopping-experience";
 import { z } from "zod";
 
@@ -36,9 +37,9 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} | MELANVÉE` },
+          { title: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${storefrontCopy(loaderData.product.title)} | MELANVÉE` },
           { name: "description", content: isHotTools(loaderData.product) ? "MELANVÉE Hot Tools are coming soon." : loaderData.product.description },
-          { property: "og:title", content: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${loaderData.product.title} | MELANVÉE` },
+          { property: "og:title", content: isHotTools(loaderData.product) ? "Hot Tools, coming soon | MELANVÉE" : `${storefrontCopy(loaderData.product.title)} | MELANVÉE` },
           { property: "og:description", content: isHotTools(loaderData.product) ? "MELANVÉE Hot Tools are coming soon." : loaderData.product.description },
           { property: "og:type", content: "website" },
           { name: "twitter:card", content: "summary_large_image" },
