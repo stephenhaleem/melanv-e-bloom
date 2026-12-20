@@ -47,11 +47,17 @@ import ugc3 from "@/assets/447469336440_s_whatsapp_net-3A3F17458458626B0C41.jpg"
 import ugc4 from "@/assets/447469336440_s_whatsapp_net-3A68E592FDACAE68CB1E.jpg";
 import ugc5 from "@/assets/447469336440_s_whatsapp_net-3A81FCBA5506D712999E.jpg";
 import ugc6 from "@/assets/447469336440_s_whatsapp_net-3AC6C4FEC0508828BDFA.jpg";
+import ugc7 from "@/assets/447469336440_s_whatsapp_net-3AD99101F96F3F5725AA.jpg";
+import ugc8 from "@/assets/447469336440_s_whatsapp_net-3A2423DCD04F271ECD7D.jpg";
+import ugc9 from "@/assets/447469336440_s_whatsapp_net-3A78E5F12B757DFC898A.jpg";
 import { TextureFilm } from "@/components/site/TextureFilm";
 import { Button } from "@/components/ui/button";
 import { HAIR_QUANTITIES } from "@/lib/hair-quantity";
 import { useSiteContent } from "@/lib/site-content";
-import { getQuickAddVariant } from "@/lib/quick-add-variant";
+import {
+  getQuickAddVariant,
+  isKinkyCurlCrochetPackProduct,
+} from "@/lib/quick-add-variant";
 import { visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/")({
@@ -324,7 +330,7 @@ const HOME_COLLECTIONS: {
   comingSoon?: boolean;
 }[] = [
   { title: "U/V Part Wigs", group: "u-v-part-wigs", note: "Seamless leave-out", img: colTextured },
-  { title: "Half Wigs", group: "half-wigs", note: "Half the install", img: colPonytail },
+  { title: "Half Wigs", group: "half-wigs", note: "Half the install", img: colUpart },
   {
     title: "Crochet Hair",
     group: "crochet",
@@ -335,11 +341,11 @@ const HOME_COLLECTIONS: {
     title: "4C Edges Wigs",
     group: "4c-edges-wigs",
     note: "Edges that match yours",
-    img: col4c,
+    img: colPonytail,
     comingSoon: true,
   },
   { title: "Bundles", group: "bundles", note: "Raw textured weft", img: colBundles },
-  { title: "Clip-Ins", group: "clip-ins", note: "Texture, added your way", img: colUpart },
+  { title: "Clip-Ins", group: "clip-ins", note: "Texture, added your way", img: col4c },
 ];
 
 function Collections({ crochetImage }: { crochetImage?: string }) {
@@ -500,6 +506,7 @@ function ProductCard({
   onQuickAdd: () => void;
 }) {
   const variant = getQuickAddVariant(product);
+  const isKinkyCurlCrochetPack = isKinkyCurlCrochetPackProduct(product);
   const hasAvailableVariant = product.variants.edges.some(({ node }) => node.availableForSale);
   const hasLengthOption = product.options.some((option) =>
     /length|size|pack|weight/i.test(option.name),
@@ -534,7 +541,7 @@ function ProductCard({
             : added
               ? "Added"
               : variant
-                ? hasLengthOption
+                ? isKinkyCurlCrochetPack
                   ? "20 INCH (4 PACK/200G)"
                   : "Quick add"
                 : hasAvailableVariant && hasLengthOption
@@ -857,6 +864,9 @@ function MuseStrip() {
               image("image.home.customer.4", ugc4),
               image("image.home.customer.5", ugc5),
               image("image.home.customer.6", ugc6),
+              image("image.home.customer.7", ugc7),
+              image("image.home.customer.8", ugc8),
+              image("image.home.customer.9", ugc9),
             ])
             .map((src, i) => (
               <div

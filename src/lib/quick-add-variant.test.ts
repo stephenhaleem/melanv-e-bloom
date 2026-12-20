@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import type { ShopifyProduct, ShopifyVariant } from "./shopify.ts";
-import { getQuickAddVariant } from "./quick-add-variant.ts";
+import {
+  getQuickAddVariant,
+  isKinkyCurlCrochetPackProduct,
+} from "./quick-add-variant.ts";
 
 function variant(id: string, length: string, availableForSale = true): ShopifyVariant {
   return {
@@ -82,4 +85,17 @@ test("quick add uses the first available variant when the product has no length 
     getQuickAddVariant(product([variant("sold-out", "Signature", false), oneSize], "Style")),
     oneSize,
   );
+});
+
+test("only kinky curl crochet products use the 4/pack label", () => {
+  assert.equal(
+    isKinkyCurlCrochetPackProduct({ title: "Kinky Curl Crochet Human Hair" }),
+    true,
+  );
+  assert.equal(
+    isKinkyCurlCrochetPackProduct({ title: "Kinky Curl Crotchet Human Hair" }),
+    true,
+  );
+  assert.equal(isKinkyCurlCrochetPackProduct({ title: "Zuri Kinky Straight" }), false);
+  assert.equal(isKinkyCurlCrochetPackProduct({ title: "Coco Curl" }), false);
 });

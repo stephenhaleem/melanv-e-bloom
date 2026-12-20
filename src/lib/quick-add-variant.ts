@@ -20,6 +20,12 @@ function isTwentyInchFourPackTwoHundredGramVariant(variant: ShopifyVariant) {
   return hasTwentyInch && /4pack/.test(allValues) && /200g/.test(allValues);
 }
 
+export function isKinkyCurlCrochetPackProduct(
+  product: Pick<ShopifyProduct, "title">,
+) {
+  return /\bkinky\b.*\b(?:crochet|crotchet)\b/i.test(product.title);
+}
+
 export function getQuickAddVariant(product: QuickAddProduct): ShopifyVariant | undefined {
   const availableVariants = product.variants.edges
     .map(({ node }) => node)
