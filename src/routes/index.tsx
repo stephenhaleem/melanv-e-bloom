@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import hero from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
-import colUpart from "@/assets/447469336440_s_whatsapp_net-3A2D747321F0F647FBB7.jpg";
+import colUpart from "@/assets/ex.jpg";
 import colTextured from "@/assets/447469336440_s_whatsapp_net-3A4346D5CBCAB552BB15.jpg";
 import colPonytail from "@/assets/447469336440_s_whatsapp_net-3AEEFEA318EDF69D9568.jpg";
 import communityVideo1 from "@/assets/5.mp4";
@@ -39,7 +39,7 @@ import communityPoster8 from "@/assets/community-poster-8.jpg";
 import colBundles from "@/assets/bundles.jpg";
 import whyMelanveeImage from "@/assets/447469336440_s_whatsapp_net-3AC301E2DD5370445665.jpg";
 import clipTextured from "@/assets/3AAB18E63E27A2827D03-IMG_7567.png";
-import col4c from "@/assets/4c.jpg";
+import col4c from "@/assets/447469336440_s_whatsapp_net-3A2D747321F0F647FBB7.jpg";
 import textureCloseup from "@/assets/texture-closeup.jpg";
 import ugc1 from "@/assets/muse.jpg";
 import ugc2 from "@/assets/muse3.jpg";
@@ -54,10 +54,7 @@ import { TextureFilm } from "@/components/site/TextureFilm";
 import { Button } from "@/components/ui/button";
 import { HAIR_QUANTITIES } from "@/lib/hair-quantity";
 import { useSiteContent } from "@/lib/site-content";
-import {
-  getQuickAddVariant,
-  isKinkyCurlCrochetPackProduct,
-} from "@/lib/quick-add-variant";
+import { getQuickAddVariant, isKinkyCurlCrochetPackProduct } from "@/lib/quick-add-variant";
 import { visibleCatalog } from "@/lib/storefront-presentation";
 
 export const Route = createFileRoute("/")({
