@@ -85,28 +85,8 @@ export function isConstructionOptionName(name: string): boolean {
 
 export function getVisibleVariantOptions(
   product: ConstructionProduct,
-  view: ShoppingView,
-  listingConstruction?: Construction,
+  _view: ShoppingView,
+  _listingConstruction?: Construction,
 ) {
-  const construction = listingConstruction ?? getConstruction(product);
-  return (product.options ?? [])
-    .map((option) => {
-      if (!isConstructionOptionName(option.name)) return option;
-      if (view === "style" && construction === "Half Wig") return null;
-      if (view === "style" && construction === "U/V-Part Wig") {
-        return {
-          ...option,
-          values: option.values.filter((value) => /^(?:U[- ]?Part(?:\s*Wig)?|V[- ]?Part(?:\s*Wig)?)$/i.test(value)),
-        };
-      }
-      if (view === "texture") {
-        return {
-          ...option,
-          values: option.values.filter((value) => !/length|size/i.test(value)),
-        };
-      }
-      return option;
-    })
-    .filter((option): option is NonNullable<typeof option> => Boolean(option))
-    .filter((option) => option.values.length > 1);
+  return (product.options ?? []).filter((option) => option.values.length > 1);
 }

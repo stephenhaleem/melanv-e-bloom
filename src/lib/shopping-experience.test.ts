@@ -48,7 +48,7 @@ test("construction variants produce separate style listings", () => {
   );
 });
 
-test("half-wig style PDP hides construction variants", () => {
+test("construction selector appears only when multiple construction variants exist", () => {
   const product = {
     title: "Kinky Coil Half Wig",
     productType: "Half Wig",
@@ -60,7 +60,7 @@ test("half-wig style PDP hides construction variants", () => {
   );
 });
 
-test("U/V style PDP only offers U-Part and V-Part", () => {
+test("construction selector offers every available construction variant", () => {
   const product = {
     title: "Kinky Coil U/V-Part Wig",
     productType: "U/V Part Wigs",
@@ -68,6 +68,6 @@ test("U/V style PDP only offers U-Part and V-Part", () => {
   };
   assert.deepEqual(
     getVisibleVariantOptions(product, "style"),
-    [{ name: "Construction", values: ["U-Part", "V-Part"] }],
+    [{ name: "Construction", values: ["Half Wig", "U-Part", "V-Part"] }],
   );
 });

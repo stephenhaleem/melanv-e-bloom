@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Heart, ChevronLeft, Check, Truck, Sparkles, ShieldCheck } from "lucide-react";
+import { Heart, ChevronLeft, Check, Truck, Sparkles, ShieldCheck, Play } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { Price } from "@/lib/currency";
 import { useCart } from "@/lib/cart";
@@ -23,7 +23,7 @@ import { z } from "zod";
 export const Route = createFileRoute("/shop/$slug")({
   validateSearch: z.object({
     view: z.enum(["style", "texture"]).optional(),
-    construction: z.enum(["Half Wig", "U/V-Part Wig"]).optional(),
+    construction: z.enum(["Half Wig", "U-Part Wig", "V-Part Wig", "U/V-Part Wig"]).optional(),
   }),
   loader: async ({ params }) => {
     const product = await getProductByHandle(params.slug);
@@ -95,7 +95,9 @@ function AvailableProductPage() {
   const [addError, setAddError] = useState(false);
   const [selectedImage, setSelectedImage] = useState(getProductImage(product));
   const variant = findVariant(product, selectedOptions);
-  const images = product.images.edges.map(({ node }) => node);
+  const gallery = getProductGallery(product);
+  const selectedMedia = gallery.find((item) => item.src === selectedImage) ?? gallery[0];
+  const selectedConstruction = Object.entries(selectedOptions).find(([name]) => isConstructionOptionName(name))?.[1];
   const customizationNote = text(
     "product.customization.note",
     "Looking to customize your order? Message hello@melanvee.com.",
@@ -103,7 +105,7 @@ function AvailableProductPage() {
   const customizationParts = customizationNote.split("hello@melanvee.com");
 
   useEffect(() => {
-    setSelectedImage(getProductImage(product));
+    setSelectedImage(getProductImage(product) || getProductGallery(product)[0]?.src || "");
     setSelectedOptions(
       Object.fromEntries(
         (
@@ -146,27 +148,49 @@ function AvailableProductPage() {
 
       <section className="container-luxe py-8 md:py-12 grid md:grid-cols-2 gap-8 md:gap-16">
         {/* Image */}
-        <div className="space-y-3">
-          <div className="aspect-[4/5] bg-sand overflow-hidden">
-            <img src={selectedImage} alt={product.title} className="w-full h-full object-cover" />
-          </div>
-          <div className="grid grid-cols-4 gap-3">
-            {images.map((image) => (
-              <button
-                key={image.url}
-                type="button"
-                onClick={() => setSelectedImage(image.url)}
-                className={`aspect-square bg-sand overflow-hidden transition ${selectedImage === image.url ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
-              >
-                <img
-                  src={image.url}
-                  alt={image.altText ?? product.title}
-                  className="w-full h-full object-cover"
+        {gallery.length > 0 && (
+          <div className="space-y-3">
+            <div className="aspect-[4/5] bg-sand overflow-hidden">
+              {selectedMedia?.kind === "video" ? (
+                <video
+                  src={selectedMedia.src}
+                  poster={selectedMedia.poster}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${product.title} installation video`}
+                  className="h-full w-full object-cover"
                 />
-              </button>
-            ))}
+              ) : selectedMedia ? (
+                <img src={selectedMedia.src} alt={selectedMedia.alt || product.title} className="w-full h-full object-cover" />
+              ) : null}
+            </div>
+            {gallery.length > 1 && (
+              <div className="grid grid-cols-4 gap-3">
+                {gallery.map((item) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setSelectedImage(item.src)}
+                    aria-label={item.kind === "video" ? "View installation video" : `View ${item.alt || "product"} photo`}
+                    className={`relative aspect-square bg-sand overflow-hidden transition ${selectedImage === item.src ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
+                  >
+                    {item.poster ? (
+                      <img src={item.poster} alt={item.kind === "video" ? "" : item.alt || product.title} className="h-full w-full object-cover" />
+                    ) : item.kind === "image" ? (
+                      <img src={item.src} alt={item.alt || product.title} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="flex h-full items-center justify-center bg-cocoa text-cream">
+                        <Play size={18} />
+                      </span>
+                    )}
+                    {item.kind === "video" && <span className="absolute bottom-1 left-1 bg-cocoa/80 px-1.5 py-0.5 text-[0.6rem] text-cream">Video</span>}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-        </div>
+        )}
 
         {/* Details */}
         <div className="space-y-7 md:py-4">
@@ -175,31 +199,17 @@ function AvailableProductPage() {
             <h1 className="font-serif text-4xl md:text-5xl text-espresso mt-3 leading-[1.05]">
               {shoppingView === "texture"
                 ? getOriginalWigName(product.title)
-                : listingConstruction
-                  ? `${getOriginalWigName(product.title)} ${listingConstruction}`
-                  : product.title}
+                : selectedConstruction
+                  ? `${getOriginalWigName(product.title)} ${selectedConstruction}`
+                  : listingConstruction
+                    ? `${getOriginalWigName(product.title)} ${listingConstruction}`
+                    : product.title}
             </h1>
           </div>
 
-          <p className="text-muted-foreground leading-relaxed max-w-md">
+          <p className="text-muted-foreground leading-relaxed max-w-md whitespace-pre-line">
             {product.description || "Discover the MELANVÉE signature collection."}
           </p>
-          {(() => {
-            const d = getProductDetails(product.title, product.productType);
-            return (
-              <div className="space-y-4 max-w-md">
-                <p className="text-sm text-muted-foreground leading-relaxed">{d.intro}</p>
-                <dl className="divide-y divide-border border-y border-border text-sm">
-                  {d.points.map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 py-3">
-                      <dt className="eyebrow pt-0.5">{k}</dt>
-                      <dd className="text-muted-foreground">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            );
-          })()}
           <p className="text-sm text-muted-foreground">
             {customizationParts.length > 1 ? (
               <>
@@ -221,7 +231,9 @@ function AvailableProductPage() {
             .map((option) => (
               <div key={option.name} className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="eyebrow">{option.name}</span>
+                  <span className="eyebrow">
+                    {isConstructionOptionName(option.name) ? "Construction" : option.name}
+                  </span>
                   <span className="text-[0.7rem] text-muted-foreground">
                     {selectedOptions[option.name]}
                   </span>
@@ -247,10 +259,17 @@ function AvailableProductPage() {
               </div>
             ))}
 
-          <Price
-            gbp={variant ? Number(variant.price.amount) : getStartingPrice(product)}
-            className="text-2xl font-serif text-espresso block"
-          />
+          <div>
+            <Price
+              gbp={variant ? Number(variant.price.amount) : getStartingPrice(product)}
+              className="text-2xl font-serif text-espresso"
+            />
+            <p className="mt-1 text-sm text-muted-foreground">
+              4 interest-free payments of{" "}
+              <Price gbp={(variant ? Number(variant.price.amount) : getStartingPrice(product)) / 4} />{" "}
+              with Klarna/Clearpay, subject to eligibility.
+            </p>
+          </div>
 
           <div className="space-y-3">
             <span className="eyebrow">Quantity</span>
@@ -299,17 +318,31 @@ function AvailableProductPage() {
             </p>
           )}
 
-          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-border text-[0.7rem] tracking-[0.18em] uppercase text-cocoa">
-            <li className="flex items-center gap-2">
-              <Truck size={14} /> Free over £100
-            </li>
-            <li className="flex items-center gap-2">
-              <Sparkles size={14} /> Hand-finished
-            </li>
-            <li className="flex items-center gap-2">
-              <ShieldCheck size={14} /> 30-day care
-            </li>
+          <ul className="space-y-2 border-t border-border pt-5 text-sm text-cocoa">
+            <li className="flex items-center gap-2"><Truck size={15} /> Free worldwide shipping on orders over £100</li>
+            <li className="flex items-center gap-2"><Sparkles size={15} /> 100% virgin human hair</li>
+            <li className="flex items-center gap-2"><ShieldCheck size={15} /> Dispatch 1-3 business days</li>
           </ul>
+          <details className="border-y border-border py-4">
+            <summary className="cursor-pointer font-serif text-lg text-espresso">Product details</summary>
+            <dl className="mt-3 divide-y divide-border text-sm">
+              {getProductDetails(product.title, product.productType, product.options).points.map(([label, value]) => (
+                <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-3">
+                  <dt className="eyebrow pt-0.5">{label}</dt>
+                  <dd className="text-muted-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <details className="border-b border-border pb-4">
+            <summary className="cursor-pointer font-serif text-lg text-espresso">Shipping and returns</summary>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              <li>Free worldwide shipping on orders over £100</li>
+              <li>Dispatch: 1-3 business days</li>
+              <li>Delivery: UK/USA 3-5 business days; rest of world 3-8 business days</li>
+              <li>Returns: within 7 days if unworn; please see our <a href="/policies#returns" className="text-cocoa underline underline-offset-4">returns policy</a>.</li>
+            </ul>
+          </details>
         </div>
       </section>
 
@@ -353,6 +386,36 @@ function AvailableProductPage() {
   );
 }
 
+function getProductGallery(product: ShopifyProduct): {
+  kind: "image" | "video";
+  src: string;
+  poster?: string;
+  alt: string;
+}[] {
+  const media = product.media?.edges.flatMap(({ node }) => {
+    if (node.mediaContentType === "IMAGE" && node.image?.url.trim()) {
+      return [{ kind: "image" as const, src: node.image.url, alt: node.alt || node.image.altText || "" }];
+    }
+    if (node.mediaContentType === "VIDEO") {
+      const source = node.sources?.find((item) => item.mimeType.startsWith("video/")) ?? node.sources?.[0];
+      if (source?.url.trim()) {
+        return [{
+          kind: "video" as const,
+          src: source.url,
+          poster: node.previewImage?.url,
+          alt: node.alt || "",
+        }];
+      }
+    }
+    return [];
+  }) ?? [];
+  if (media.length > 0) return media;
+  return product.images.edges
+    .map(({ node }) => node)
+    .filter((image) => image.url.trim())
+    .map((image) => ({ kind: "image" as const, src: image.url, alt: image.altText || "" }));
+}
+
 function matchesListingConstruction(
   selectedOptions: Array<{ name: string; value: string }>,
   construction?: Construction,
@@ -360,9 +423,10 @@ function matchesListingConstruction(
   if (!construction) return true;
   const value = selectedOptions.find(({ name }) => isConstructionOptionName(name))?.value;
   if (!value) return true;
-  return construction === "Half Wig"
-    ? /\bhalf\s*wig\b/i.test(value)
-    : /^(?:U[- ]?Part|V[- ]?Part)(?:\s*Wig)?$/i.test(value);
+  if (construction === "Half Wig") return /\bhalf\s*wig\b/i.test(value);
+  if (construction === "U-Part Wig") return /^U[- ]?Part(?:\s*Wig)?$/i.test(value);
+  if (construction === "V-Part Wig") return /^V[- ]?Part(?:\s*Wig)?$/i.test(value);
+  return /^(?:U\s*\/\s*V[- ]?Part|U[- ]?Part|V[- ]?Part)(?:\s*Wig)?$/i.test(value);
 }
 
 function ProductNotFound() {

@@ -53,7 +53,7 @@ export function CatalogSearch() {
             aria-label="Search the collection"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try Kimi Coil, crochet, straight…"
+            placeholder="Try 4A, 4B, coil, kinky, yaki, bouncy…"
             className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
         </div>

@@ -279,7 +279,7 @@ export const SITE_COPY_FIELDS = {
   "home.newsletter.description": {
     page: "Home",
     label: "Newsletter paragraph",
-    value: "Restock alerts, early access to drops, and a £15 welcome credit on your first order.",
+    value: "Restock alerts, early access to drops, and 10% off your first order.",
   },
   "about.eyebrow": { page: "About", label: "Story eyebrow", value: "Our story" },
   "about.title": { page: "About", label: "Story heading", value: "Built quietly. Worn loudly." },

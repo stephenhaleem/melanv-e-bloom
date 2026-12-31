@@ -64,6 +64,8 @@ export function ProductReviews({ productId }: { productId: string }) {
     };
   }, [productId]);
 
+  if (loading || (!loadError && reviews.length === 0)) return null;
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("submitting");
@@ -102,15 +104,9 @@ export function ProductReviews({ productId }: { productId: string }) {
         <div>
           <div className="eyebrow">Customer notes</div>
           <h2 className="font-serif text-3xl text-espresso mt-2">Worn and loved.</h2>
-          {loading && <p className="text-sm text-muted-foreground mt-6">Loading reviews…</p>}
           {loadError && (
             <p className="text-sm text-destructive mt-6">
               Reviews could not be loaded. Please refresh and try again.
-            </p>
-          )}
-          {!loading && !loadError && reviews.length === 0 && (
-            <p className="text-sm text-muted-foreground mt-6">
-              No reviews yet. Be the first to share yours.
             </p>
           )}
           <div className="space-y-6 mt-6">
@@ -183,7 +179,7 @@ export function ProductReviews({ productId }: { productId: string }) {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-cream p-6 md:p-8 space-y-4">
+        {!loadError && reviews.length > 0 && <form onSubmit={handleSubmit} className="bg-cream p-6 md:p-8 space-y-4">
           <h3 className="font-serif text-2xl text-espresso">Leave a review</h3>
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="space-y-1 text-[0.7rem] tracking-[0.2em] uppercase text-cocoa">
@@ -274,7 +270,7 @@ export function ProductReviews({ productId }: { productId: string }) {
           >
             {status === "submitting" ? "Submitting…" : "Submit review"}
           </button>
-        </form>
+        </form>}
       </div>
       <Dialog
         open={selectedPhoto !== null}

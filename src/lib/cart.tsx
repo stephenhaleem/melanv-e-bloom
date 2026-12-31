@@ -200,8 +200,14 @@ export function CartDrawer() {
             </div>
             <p className="text-[0.7rem] text-muted-foreground">
               {subtotal >= 100
-                ? "Complimentary shipping unlocked."
-                : `Add ${formatPrice(100 - subtotal, currency)} for complimentary shipping.`}
+                ? "Free worldwide shipping unlocked."
+                : `Add ${formatPrice(100 - subtotal, currency)} to unlock free worldwide shipping on orders over £100.`}
+            </p>
+            <p className="text-[0.7rem] text-muted-foreground">
+              Estimated delivery: UK/USA 3-5 business days; rest of world 3-8 business days after dispatch.
+            </p>
+            <p className="text-[0.7rem] text-muted-foreground">
+              4 interest-free payments of {formatPrice(subtotal / 4, currency)} with Klarna/Clearpay, subject to eligibility.
             </p>
             <label className="block space-y-2 text-[0.7rem] tracking-[0.18em] uppercase text-cocoa">
               Order note (optional)

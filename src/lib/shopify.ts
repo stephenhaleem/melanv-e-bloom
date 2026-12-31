@@ -80,6 +80,14 @@ export type ShopifyVariant = {
   image: ShopifyImage | null;
 };
 
+export type ShopifyProductMedia = {
+  mediaContentType: "IMAGE" | "VIDEO" | string;
+  alt: string | null;
+  image?: ShopifyImage | null;
+  previewImage?: ShopifyImage | null;
+  sources?: { url: string; mimeType: string; format: string }[];
+};
+
 export type ShopifyProduct = {
   id: string;
   handle: string;
@@ -90,6 +98,7 @@ export type ShopifyProduct = {
   productType: string;
   priceRange: ShopifyPriceRange;
   images: { edges: { node: ShopifyImage }[] };
+  media?: { edges: { node: ShopifyProductMedia }[] };
   variants: { edges: { node: ShopifyVariant }[] };
   options: ShopifyProductOption[];
 };
@@ -138,6 +147,19 @@ const PRODUCT_FRAGMENT = `
     }
     images(first: 10) {
       edges { node { url altText width height } }
+    }
+    media(first: 20) {
+      edges {
+        node {
+          mediaContentType
+          alt
+          ... on MediaImage { image { url altText width height } }
+          ... on Video {
+            sources { url mimeType format }
+            previewImage { url altText width height }
+          }
+        }
+      }
     }
     options { name values }
     variants(first: 250) {

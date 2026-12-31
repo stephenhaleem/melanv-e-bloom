@@ -71,7 +71,7 @@ function ContactPage() {
             <div className="bg-cream p-8 space-y-5">
               <ContactRow icon={Mail} title="Email" value="customercare@melanvee.com" />
               <ContactRow icon={MessageCircle} title="WhatsApp" value="+44 7760 317 678" />
-              <ContactRow icon={Instagram} title="Instagram" value="@melanvee" />
+              <ContactRow icon={Instagram} title="Instagram" value="@melanveeofficial" />
 
               <ContactRow
                 icon={Clock}

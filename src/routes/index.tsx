@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { useCart } from "@/lib/cart";
-import { getProductImage, getProducts, type ShopifyProduct } from "@/lib/shopify";
+import { getProductImage, getProducts, getStartingPrice, type ShopifyProduct } from "@/lib/shopify";
+import { Price } from "@/lib/currency";
 import {
   Gem,
   Star,
@@ -56,6 +57,8 @@ import { HAIR_QUANTITIES } from "@/lib/hair-quantity";
 import { useSiteContent } from "@/lib/site-content";
 import { getQuickAddVariant, isKinkyCurlCrochetPackProduct } from "@/lib/quick-add-variant";
 import { visibleCatalog } from "@/lib/storefront-presentation";
+import { cleanProductTitle, getProductCardDescriptor } from "@/lib/storefront-products";
+import { storefrontCopy } from "@/lib/storefront-copy";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -457,8 +460,7 @@ function Bestsellers({
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-        {items.map(({ name, product }) =>
-          product ? (
+        {items.filter((item): item is { name: string; product: ShopifyProduct } => Boolean(item.product)).map(({ name, product }) => (
             <ProductCard
               key={name}
               product={product}
@@ -467,23 +469,7 @@ function Bestsellers({
               error={errorId === product.id}
               onQuickAdd={() => void quickAdd(product)}
             />
-          ) : (
-            <Link to="/shop" key={name} className="group block">
-              <div className="aspect-[4/5] overflow-hidden bg-sand">
-                <img
-                  src={name.includes("Crochet") ? textureCloseup : ugc2}
-                  alt={name}
-                  loading="lazy"
-                  className="h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-[1200ms]"
-                />
-              </div>
-              <div className="pt-4">
-                <h3 className="font-serif text-lg text-espresso">{name}</h3>
-                <span className="text-sm text-muted-foreground">Coming to the shop soon</span>
-              </div>
-            </Link>
-          ),
-        )}
+        ))}
       </div>
     </section>
   );
@@ -513,18 +499,24 @@ function ProductCard({
     <div className="group">
       <div className="relative aspect-[4/5] overflow-hidden bg-sand">
         <Link to="/shop/$slug" params={{ slug: product.handle }} className="block h-full">
-          <img
-            src={getProductImage(product) || textureCloseup}
-            alt={product.title}
-            loading="lazy"
-            width={1000}
-            height={1300}
-            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1200ms]"
-          />
+          {getProductImage(product) ? (
+            <img
+              src={getProductImage(product)}
+              alt={cleanProductTitle(product.title)}
+              loading="lazy"
+              width={1000}
+              height={1300}
+              className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1200ms]"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+              Photos coming soon
+            </div>
+          )}
         </Link>
-        {product.tags[0] && (
+        {product.tags[0] && !/^(?:style|length|title|color|colour)$/i.test(product.tags[0].trim()) && (
           <span className="absolute top-3 left-3 bg-ivory/90 backdrop-blur px-3 py-1 text-[0.6rem] tracking-[0.2em] uppercase text-cocoa">
-            {product.tags[0]}
+            {storefrontCopy(product.tags[0])}
           </span>
         )}
         <Button
@@ -548,9 +540,10 @@ function ProductCard({
       </div>
       <div className="pt-4 space-y-1">
         <Link to="/shop/$slug" params={{ slug: product.handle }} className="block">
-          <h3 className="font-serif text-lg text-espresso">{product.title}</h3>
+          <h3 className="font-serif text-lg text-espresso">{cleanProductTitle(storefrontCopy(product.title))}</h3>
         </Link>
-        <p className="text-sm text-muted-foreground">{product.productType || "The Collection"}</p>
+        <p className="text-sm text-muted-foreground">{getProductCardDescriptor(product.title, product.productType)}</p>
+        <p className="text-sm text-espresso">From <Price gbp={getStartingPrice(product)} /></p>
         {error && (
           <p role="alert" className="text-xs text-destructive">
             Couldn’t add to bag. Try again.
@@ -1143,10 +1136,10 @@ function Newsletter() {
           {text("home.newsletter.title", "Join the Melanvée community.")}
         </h2>
         <p className="text-muted-foreground">
-          {text(
+          {storefrontCopy(text(
             "home.newsletter.description",
-            "Restock alerts, early access to drops, and a £15 welcome credit on your first order.",
-          )}
+            "Restock alerts, early access to drops, and 10% off your first order.",
+          ))}
         </p>
         <NewsletterSignup
           className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2"

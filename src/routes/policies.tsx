@@ -109,10 +109,7 @@ function PoliciesPage() {
                   },
                   {
                     topic: "Eligibility",
-                    detail: text(
-                      "policies.returns.li1",
-                      "Returns are accepted within 7 days of delivery on unopened, unworn pieces in their original packaging.",
-                    ),
+                    detail: "Returns are accepted within 7 days of delivery if the piece is unworn and in its original packaging.",
                   },
                   {
                     topic: "Inspection",
@@ -314,20 +311,14 @@ function PolicySection({
   );
 }
 
-const SHIP_ZONES = [
-  { region: "United Kingdom", time: "3 to 5 business days" },
-  { region: "USA & Canada", time: "2 to 6 business days" },
-  { region: "Europe", time: "3 to 7 business days" },
-  { region: "Rest of the world", time: "3 to 8 business days" },
-];
-
 function ShippingPolicy() {
   return (
     <PolicyTable
       rows={[
-        { topic: "Processing", detail: "All orders ship within 1 to 3 business days." },
-        ...SHIP_ZONES.map((z) => ({ topic: z.region, detail: `${z.time} after dispatch.` })),
-        { topic: "Complimentary shipping", detail: "Free shipping on all orders over £100." },
+        { topic: "Dispatch", detail: "Orders are dispatched within 1-3 business days." },
+        { topic: "United Kingdom and USA", detail: "Delivery takes 3-5 business days after dispatch." },
+        { topic: "Rest of the world", detail: "Delivery takes 3-8 business days after dispatch." },
+        { topic: "Complimentary shipping", detail: "Free worldwide shipping on orders over £100." },
         { topic: "Tracking", detail: "Every order is tracked. You'll receive a tracking link by email once it ships." },
         { topic: "Duties & taxes", detail: "Orders outside the UK may be subject to local import duties or taxes, which are the customer's responsibility." },
         { topic: "Questions", detail: "Email customercare@melanvee.com and we'll help." },
